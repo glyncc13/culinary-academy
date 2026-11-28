@@ -1,0 +1,240 @@
+[
+  {
+    "lesson_title": "Kitchen hygiene fundamentals",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A chef returns from a break. What should happen before preparation?",
+    "options": [
+      "Put on gloves without washing",
+      "Wash hands at the designated basin",
+      "Wipe hands on apron"
+    ],
+    "correct_index": 1,
+    "feedback": "Gloves do not replace handwashing."
+  },
+  {
+    "lesson_title": "Preventing cross-contamination",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Where should raw ingredients be stored relative to ready-to-eat food?",
+    "options": [
+      "Above uncovered salad",
+      "Separately, below ready-to-eat food",
+      "Together in one open container"
+    ],
+    "correct_index": 1,
+    "feedback": "Separation reduces contamination risk."
+  },
+  {
+    "lesson_title": "Personal hygiene and illness reporting",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A colleague reports vomiting. What is the appropriate first action?",
+    "options": [
+      "Continue food handling",
+      "Tell the manager and follow the illness reporting policy",
+      "Hide the symptoms"
+    ],
+    "correct_index": 1,
+    "feedback": "Management must assess fitness for food handling."
+  },
+  {
+    "lesson_title": "Temperature monitoring",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A probe reading does not meet the approved cooking limit. What next?",
+    "options": [
+      "Record a guessed acceptable reading",
+      "Follow the kitchen corrective-action procedure",
+      "Serve without checking"
+    ],
+    "correct_index": 1,
+    "feedback": "Use the approved procedure and record actual results."
+  },
+  {
+    "lesson_title": "Cleaning and disinfection",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Where should you find the disinfectant contact time?",
+    "options": [
+      "A colleague's guess",
+      "Product instructions",
+      "The expiry label on food"
+    ],
+    "correct_index": 1,
+    "feedback": "Use the approved product according to its instructions."
+  },
+  {
+    "lesson_title": "Knife skills and safety",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A knife falls from the worktop. What should you do?",
+    "options": [
+      "Try to catch it",
+      "Step clear and let it fall",
+      "Reach underneath it"
+    ],
+    "correct_index": 1,
+    "feedback": "Avoid attempting to catch a falling blade."
+  },
+  {
+    "lesson_title": "Precision vegetable cuts",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Two batches of vegetables cook unevenly. What could improve consistency?",
+    "options": [
+      "Mix large and small pieces",
+      "Prepare evenly sized pieces",
+      "Ignore the difference"
+    ],
+    "correct_index": 1,
+    "feedback": "Even sizes support consistent cooking."
+  },
+  {
+    "lesson_title": "Knife selection and maintenance",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A knife handle is loose. What is the correct choice?",
+    "options": [
+      "Use it quickly",
+      "Remove it from use and report it",
+      "Leave it for another student"
+    ],
+    "correct_index": 1,
+    "feedback": "Damaged equipment should not be used."
+  },
+  {
+    "lesson_title": "Vegetable preparation and yield",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "500 g purchased produces 400 g usable. What is the yield?",
+    "options": [
+      "125%",
+      "80%",
+      "20%"
+    ],
+    "correct_index": 1,
+    "feedback": "400 ÷ 500 × 100 = 80%."
+  },
+  {
+    "lesson_title": "Mise en place",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "What should you do before starting a new recipe?",
+    "options": [
+      "Begin cooking without checking quantities",
+      "Read the recipe and organise ingredients",
+      "Gather equipment after cooking begins"
+    ],
+    "correct_index": 1,
+    "feedback": "Mise en place supports an organised workflow."
+  },
+  {
+    "lesson_title": "Planning a preparation list",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Which preparation task should be prioritised?",
+    "options": [
+      "The easiest task regardless of timing",
+      "A task that other tasks depend on",
+      "A task not needed for service"
+    ],
+    "correct_index": 1,
+    "feedback": "Dependencies influence preparation order."
+  },
+  {
+    "lesson_title": "Weighing and recipe scaling",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A recipe serves four and you need six. What multiplier applies?",
+    "options": [
+      "2",
+      "1.5",
+      "0.5"
+    ],
+    "correct_index": 1,
+    "feedback": "Divide target portions by original portions."
+  },
+  {
+    "lesson_title": "Receiving and storing ingredients",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "A delivery has damaged packaging. What should happen?",
+    "options": [
+      "Accept without checking",
+      "Follow the rejection or quarantine procedure",
+      "Remove the label and store it"
+    ],
+    "correct_index": 1,
+    "feedback": "Inspect deliveries and document issues."
+  },
+  {
+    "lesson_title": "Essential cooking methods",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Which cooking method typically promotes dry-heat browning?",
+    "options": [
+      "Steaming",
+      "Roasting",
+      "Boiling"
+    ],
+    "correct_index": 1,
+    "feedback": "Roasting uses dry heat."
+  },
+  {
+    "lesson_title": "Egg cookery",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "What helps prevent tough scrambled eggs?",
+    "options": [
+      "Maximum heat throughout",
+      "Gentle controlled cooking",
+      "Ignoring the texture"
+    ],
+    "correct_index": 1,
+    "feedback": "Controlled heat helps manage texture."
+  },
+  {
+    "lesson_title": "Rice and pasta",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Cooked rice is not being served immediately. What should you do?",
+    "options": [
+      "Leave it warm indefinitely",
+      "Follow the validated cooling and storage procedure",
+      "Ignore the storage time"
+    ],
+    "correct_index": 1,
+    "feedback": "Use approved time and temperature controls."
+  },
+  {
+    "lesson_title": "Soups and simple dishes",
+    "level": 1,
+    "status": "draft",
+    "type": "scenario",
+    "prompt": "Why prepare soup vegetables in similar sizes?",
+    "options": [
+      "To make cooking unpredictable",
+      "To support even cooking",
+      "To avoid checking tenderness"
+    ],
+    "correct_index": 1,
+    "feedback": "Similar sizes help ingredients cook consistently."
+  }
+]
