@@ -42,6 +42,27 @@ exports.handler=async event=>{
  if(x.action==='queue')return json(200,{rows:await db('academy_practical_submissions?select=*&status=eq.pending&order=created_at.asc&limit=100')});
  return json(400,{error:'Invalid administrator operation'});
  }
+ if(x.action==='formativeDashboard'){
+ if(process.env.ACADEMY_ENABLE_LEVEL1_FORMATIVE!=='true')return json(200,{enabled:false});
+ const paid=await db('subscriptions?select=user_id&user_id=eq.'+u.id+'&status=in.(active,trialing)&current_period_end=gt.'+encodeURIComponent(new Date().toISOString())+'&limit=1');
+ if(!paid.length)return json(403,{error:'Membership required'});
+ const visible=await db('lessons?select=id,title,academy_catalogue!inner(lesson_id)&status=eq.published&limit=1000');
+ const approved=await db('academy_curriculum_drafts?select=lesson_id,content&approved=eq.true&limit=1000');
+ const saved=await db('academy_formative_progress?select=lesson_id,bank_version,answers,score,updated_at&user_id=eq.'+u.id+'&limit=1000');
+ const formative=require('../../curriculum/level-1-formative-bank.json');
+ const lessons=require('../../curriculum/level-1.json');
+ const progress=lessons.map(l=>{
+ const matches=approved.filter(a=>a.content?.level===1&&a.content.title===l.title&&visible.some(v=>v.id===a.lesson_id));
+ const id=matches.length===1?matches[0].lesson_id:null;
+ const practice=formative.filter(q=>q.lesson_title===l.title).map(({prompt,options,correct_index,feedback})=>({prompt,options,correct_index,feedback}));
+ const version=require('node:crypto').createHash('sha256').update(JSON.stringify(practice)).digest('hex');
+ const row=id&&saved.find(r=>r.lesson_id===id&&r.bank_version===version);
+ const score=row?practice.filter((q,i)=>q.correct_index===row.answers[i]).length:0;
+ return {id,title:l.title,module:l.module,available:!!id,score,mastered:score===5,revision:row?practice.filter((q,i)=>row.answers[i]!=null&&row.answers[i]!==q.correct_index).map(q=>q.prompt):[]};
+ });
+ const mastered=progress.filter(p=>p.mastered).length;
+ return json(200,{enabled:true,mastered,total:progress.length,xp:mastered*50,badges:[...(mastered>=1?['First lesson']:[]),...(mastered>=5?['Five lessons']:[]),...(mastered>=9?['Halfway']:[]),...(mastered===17?['Foundation practice mastery']:[])],lessons:progress,next:progress.find(p=>p.available&&!p.mastered)?.id||null});
+ }
  if(['content','saveFormative'].includes(x.action)&&uuid(x.lesson_id)){
  const paid=await db('subscriptions?select=user_id&user_id=eq.'+u.id+'&status=in.(active,trialing)&current_period_end=gt.'+encodeURIComponent(new Date().toISOString())+'&limit=1');
  if(!paid.length)return json(403,{error:'Membership required'});
