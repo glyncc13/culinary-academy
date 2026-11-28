@@ -42,7 +42,7 @@ exports.handler=async event=>{
  if(x.action==='queue')return json(200,{rows:await db('academy_practical_submissions?select=*&status=eq.pending&order=created_at.asc&limit=100')});
  return json(400,{error:'Invalid administrator operation'});
  }
- if(x.action==='content'&&uuid(x.lesson_id)){
+ if(['content','saveFormative'].includes(x.action)&&uuid(x.lesson_id)){
  const paid=await db('subscriptions?select=user_id&user_id=eq.'+u.id+'&status=in.(active,trialing)&current_period_end=gt.'+encodeURIComponent(new Date().toISOString())+'&limit=1');
  if(!paid.length)return json(403,{error:'Membership required'});
  const visible=await db('lessons?select=id,academy_catalogue!inner(lesson_id)&id=eq.'+x.lesson_id+'&status=eq.published');
@@ -55,7 +55,20 @@ exports.handler=async event=>{
  const formative=require('../../curriculum/level-1-formative-bank.json');
  practice=formative.filter(q=>q.lesson_title===content.title).map(({prompt,options,correct_index,feedback})=>({prompt,options,correct_index,feedback}));
  }
- return json(200,{content,practice});
+ if(x.action==='saveFormative'&&practice.length!==5)return json(403,{error:'Formative practice unavailable'});
+ let saved=null;
+ if(practice.length===5){
+ const bankVersion=require('node:crypto').createHash('sha256').update(JSON.stringify(practice)).digest('hex');
+ const filter='academy_formative_progress?user_id=eq.'+u.id+'&lesson_id=eq.'+x.lesson_id+'&bank_version=eq.'+bankVersion+'&select=answers,score,updated_at';
+ if(x.action==='saveFormative'){
+ if(!Array.isArray(x.answers)||x.answers.length!==5||!x.answers.every((v,i)=>v===null||Number.isInteger(v)&&v>=0&&v<practice[i].options.length))return json(400,{error:'Invalid answers'});
+ const score=practice.filter((q,i)=>q.correct_index===x.answers[i]).length;
+ await db('academy_formative_progress?on_conflict=user_id,lesson_id,bank_version',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:u.id,lesson_id:x.lesson_id,bank_version:bankVersion,answers:x.answers,score,updated_at:new Date().toISOString()})});
+ return json(200,{score,answers:x.answers});
+ }
+ saved=(await db(filter))[0]||null;
+ }
+ return json(200,{content,practice,saved});
  }
  if(x.action==='competency'){
  const levels=await Promise.all([1,2,3].map(async level=>({level,practicalEligible:await rpc('academy_practical_eligible',{p_user:u.id,p_level:level})===true})));
