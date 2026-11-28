@@ -115,3 +115,29 @@ test('failed invoice queues only current unpaid academy invoice before recording
   assert.match(writes.at(-1)[0],/^stripe_webhook_events/);
  }
 });
+
+test('formative dashboard is disabled by default',async()=>{
+ const h=load('academy-learning',{json,currentUser:async()=>({id:'student'}),db:async()=>{throw Error('no database read expected')}});
+ assert.deepEqual(JSON.parse((await h(event({action:'formativeDashboard'}))).body),{enabled:false});
+});
+test('formative save is scoped to authenticated student and computes score server side',async()=>{
+ const id='12345678-1234-1234-1234-123456789abc';
+ const lesson=require('../curriculum/level-1.json')[0];
+ const questions=require('../curriculum/level-1-formative-bank.json').filter(q=>q.lesson_title===lesson.title);
+ const writes=[];
+ const h=load('academy-learning',{json,currentUser:async()=>({id:'student'}),db:async(p,o)=>{
+ if(p.startsWith('subscriptions?'))return [{}];
+ if(p.startsWith('lessons?'))return [{id}];
+ if(p.startsWith('academy_curriculum_drafts?'))return [{content:lesson}];
+ if(o?.method==='POST'){writes.push(JSON.parse(o.body));return null}
+ return [];
+ }},{},{ACADEMY_ENABLE_LEVEL1_FORMATIVE:'true'});
+ const result=await h(event({action:'saveFormative',lesson_id:id,user_id:'other',score:999,answers:questions.map(q=>q.correct_index)}));
+ assert.equal(result.statusCode,200);assert.equal(writes.length,1);assert.equal(writes[0].user_id,'student');assert.equal(writes[0].score,5);
+ assert.equal((await h(event({action:'saveFormative',lesson_id:id,answers:[99,99,99,99,99]}))).statusCode,400);
+ assert.equal(writes.length,1);
+});
+test('formative practice requires active membership',async()=>{
+ const h=load('academy-learning',{json,currentUser:async()=>({id:'student'}),db:async()=>[]},{},{ACADEMY_ENABLE_LEVEL1_FORMATIVE:'true'});
+ assert.equal((await h(event({action:'formativeDashboard'}))).statusCode,403);
+});
