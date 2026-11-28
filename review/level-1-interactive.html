@@ -8,7 +8,11 @@ function simulation(l,a){
 const activities={
  'Kitchen hygiene fundamentals':{title:'Kitchen Explorer',items:[['Uncovered cut on a hand','Report and follow dressing procedure'],['Phone on preparation surface','Remove it and follow cleaning and handwashing procedure'],['Clean apron and handwash supplies','Ready for the next station check']]},
  'Preventing cross-contamination':{title:'Virtual Fridge',items:[['Sealed raw meat','Separate lower storage zone'],['Covered ready-to-eat salad','Ready-to-eat storage zone'],['Unlabelled container','Hold for identification and follow workplace procedure']]},
- 'Knife selection and maintenance':{title:'Equipment Explorer',items:[['Slice a loaf of bread','Bread knife'],['Remove vegetable peel','Peeler'],['Measure ingredient weight','Scales']]}
+ 'Knife selection and maintenance':{title:'Equipment Explorer',items:[['Slice a loaf of bread','Bread knife'],['Remove vegetable peel','Peeler'],['Measure ingredient weight','Scales']]},
+ 'Temperature monitoring':{title:'Temperature Challenge',items:[['Probe reading below the approved cooking limit','Follow the validated corrective-action procedure'],['Probe accuracy check fails','Remove probe from use and report'],['Reading meets the validated limit','Record the actual reading and follow the next approved step']]},
+ 'Precision vegetable cuts':{title:'Vegetable Cut Identification',items:[['▰ ▰ ▰ Long thin rectangular pieces','Batons'],['▪ ▪ ▪ Small cube-shaped pieces','Dice'],['▱ ▱ ▱ Flat rectangular pieces','Slabs']]},
+ 'Planning a preparation list':{title:'Virtual Kitchen Service',items:[['Task needed before two other tasks can start','Prioritise the dependency'],['Forecast changes before preparation begins','Recalculate required portions'],['A colleague finishes their allocated tasks','Check progress and agree the next task']]},
+ 'Essential cooking methods':{title:'Cooking Studio',items:[['Vegetables immersed in heated water','Boiling'],['Vegetables cooked using rising steam','Steaming'],['Vegetables cooked using dry oven heat','Roasting']]}
 };
 const sim=activities[l.title];if(!sim)return;
 const panel=node('section',undefined,a);node('h3',sim.title,panel);node('p','Choose the matching action or equipment for each card.',panel);
