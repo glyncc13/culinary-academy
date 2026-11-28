@@ -48,7 +48,14 @@ exports.handler=async event=>{
  const visible=await db('lessons?select=id,academy_catalogue!inner(lesson_id)&id=eq.'+x.lesson_id+'&status=eq.published');
  if(!visible.length)return json(404,{error:'Lesson unavailable'});
  const rows=await db('academy_curriculum_drafts?select=content&approved=eq.true&lesson_id=eq.'+x.lesson_id);
- return json(200,{content:rows[0]?.content||null});
+ const content=rows[0]?.content||null;
+ // Formative resources remain disabled until separate content review and approval.
+ let practice=[];
+ if(process.env.ACADEMY_ENABLE_LEVEL1_FORMATIVE==='true'&&content?.level===1&&typeof content.title==='string'){
+ const formative=require('../../curriculum/level-1-formative-bank.json');
+ practice=formative.filter(q=>q.lesson_title===content.title).map(({prompt,options,correct_index,feedback})=>({prompt,options,correct_index,feedback}));
+ }
+ return json(200,{content,practice});
  }
  if(x.action==='competency'){
  const levels=await Promise.all([1,2,3].map(async level=>({level,practicalEligible:await rpc('academy_practical_eligible',{p_user:u.id,p_level:level})===true})));
