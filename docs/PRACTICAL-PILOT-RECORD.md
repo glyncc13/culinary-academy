@@ -1,6 +1,6 @@
 # Internal assessment pilot record
 
-Draft reviewer worksheet for Units 702, 703, 704 and 715. Use the [internal practice packs](../curriculum/qualification-practice-packs.json) and the [assessor and IQA guide](ASSESSOR-IQA-GUIDE.md). Hold all learner evidence in the approved evidence channel. Use fictional examples in the local reviewer and cite evidence by reference in this worksheet.
+Draft reviewer worksheet for Units 702–705 and 715. Use the [internal practice packs](../curriculum/qualification-practice-packs.json) and the [assessor and IQA guide](ASSESSOR-IQA-GUIDE.md). Hold all learner evidence in the approved evidence channel. Use fictional examples in the local reviewer and cite evidence by reference in this worksheet.
 
 | Record field | Reviewer entry |
 | --- | --- |
@@ -31,6 +31,12 @@ Draft reviewer worksheet for Units 702, 703, 704 and 715. Use the [internal prac
 - A chef or food-safety reviewer confirms the recipes, current ingredient specifications and supervised practical setup. A qualified curriculum reviewer checks the nutrition rationale, dietary scenarios and the scope of the practical before use.
 - Verify the worked salt comparison independently. A 120 g portion gives 1.08 g from the standard sauce and 0.42 g from the alternative, a difference of 0.66 g. The fictional figures describe the sauce contribution.
 - Observe the learner explaining balance across the menu, comparing cooked results and stopping the fictional milk-allergy order when the specification or cross-contact controls leave doubt. Record remaining coverage gaps against the prescribed assessment. [The Eatwell Guide](https://www.gov.uk/government/publications/the-eatwell-guide) · [Food Standards Agency allergen guidance](https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses)
+
+## Unit 705 catering operations and menu costing pilot
+
+- Verify the fictional service brief, oven capacity and cost assumptions independently. Two batches require 40 minutes of oven access. The 30-minute window cannot accommodate them before finishing checks.
+- Reconcile the 32 saleable portions with £77.20 ingredient cost, £320.00 net sales and £242.80 ingredient gross profit. Verify the £142.80 balance after the stated labour and overhead. Ask the learner to explain which costs are still outside the exercise.
+- Observe the briefing for workflow, owner assignments, safe alternatives, and the stock or waste check. Record evidence against the full unit before using the pack beyond internal practice. [City & Guilds handbook v1.6, Unit 705](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)
 
 ## Unit 715 product and recipe review
 

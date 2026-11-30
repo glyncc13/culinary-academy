@@ -20,6 +20,6 @@ The Level 3 review at `/review/level-2-practice.html?level=3` uses the same safe
 
 Use the [Level 2 qualification crosswalk](../docs/QUALIFICATION-CROSSWALK.md) to review the gap between the Academy draft activities and the candidate 7100-12 route. The [assessor and IQA guide](../docs/ASSESSOR-IQA-GUIDE.md) provides draft observation, sampling and corrective-action records for internal use.
 
-Open `/review/level-2-practice.html?packs=1` for the internal employability (702), workplace health and safety (703), healthier foods and special diets (704), and biscuit, cake and sponge production (715) practice packs. The reviewer supports instructions, feedback, evidence prompts and reassessment. These drafts do not form part of the regulated assessment.
+Open `/review/level-2-practice.html?packs=1` for the internal employability (702), workplace health and safety (703), healthier foods and special diets (704), catering operations and menu costing (705), and biscuit, cake and sponge production (715) practice packs. The reviewer supports instructions, feedback, evidence prompts and reassessment. These drafts do not form part of the regulated assessment.
 
 Use the [pilot review record](../docs/PRACTICAL-PILOT-RECORD.md) to review the pack versions, recipe approvals, evidence and follow-up actions before an internal pilot.

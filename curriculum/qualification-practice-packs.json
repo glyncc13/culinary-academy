@@ -103,6 +103,41 @@
     "reassessment": "Use a new fictional menu or change the specification and sauce portion. Reassess the missed criterion and preserve the original attempt in the internal pilot record."
   },
   {
+    "unit": 705,
+    "lesson_title": "Planning and costing a 32-cover lunch",
+    "status": "draft",
+    "objectives": [
+      "Compare a fixed lunch offer with à la carte service and explain how the choice affects workflow and staffing.",
+      "Build a menu, ordering and production plan that fits a stated equipment capacity and a timed handover.",
+      "Calculate ingredient costs, net sales and gross margin, then explain the effect of labour, overhead and waste."
+    ],
+    "practical": "Plan a fictional fixed-price lunch for 32 pre-booked covers. Prepare the menu, cost sheet, station schedule and handover. Discuss the plan in a mock pre-service briefing.",
+    "resources": [
+      "The order book shows 20 portions of herb chicken tray bake and 12 portions of lentil and vegetable stew. Both are sold for £10.00 net per portion. Use supervisor-approved recipe and ingredient specifications if carrying out any kitchen observation.",
+      "The chicken recipe yields 10 saleable portions at £26.00 per batch. The stew recipe yields 6 saleable portions at £12.60 per batch. These fictional costs cover all ingredients and accompaniments for each main.",
+      "The oven fits 10 chicken portions per batch. Each batch occupies it for 20 minutes in the simulation. It becomes available 30 minutes before the scheduled handover. These timings describe fictional capacity, and the supervisor must verify any kitchen cooking times and controls.",
+      "Budget two kitchen staff for three hours each at £12.00 per hour, plus £28.00 in allocated overhead. Use a blank costing sheet, floor plan and service schedule. No purchases or work with real customer records are required."
+    ],
+    "tasks": [
+      "Write both menu descriptions and explain why a fixed offer suits the booking. Compare it with à la carte service. Check ingredient, garnish and allergen information with the responsible person.",
+      "Calculate the batches, ingredient cost per portion and total ingredient cost. Show net sales, ingredient gross profit and gross margin. Deduct the stated labour and overhead from the ingredient gross profit and explain what the resulting balance represents.",
+      "Plan ordering, prep, cooking and handover in time order. Allocate roles for the cookline, checks and pass communication. Identify the oven constraint before accepting the timing and propose an approved alternative or a revised service schedule.",
+      "Brief the mock team and record one cost control, such as tracking portions discarded or checking actual yield against the recipe. Explain who will record it and how the result will inform the next service."
+    ],
+    "scenario": "The oven becomes available only 30 minutes before handover. Can both chicken batches finish in time? With all 32 meals sold, what are total ingredient cost, gross margin and the balance after the stated labour and overhead?",
+    "feedback": "Two chicken batches need 40 minutes of oven access, so the plan is at least 10 minutes short before allowing for checks and finishing. Agree earlier access, another approved cooking route, or a revised handover. Total ingredient cost is £77.20 and net sales are £320.00. Ingredient gross profit is £242.80, or 75.9% of net sales rounded to one decimal place. After £72.00 labour and £28.00 allocated overhead, the balance is £142.80 before any other costs.",
+    "assessment_evidence": "Collect the two-dish menu and specifications, batch and portion cost calculations, timed schedule with capacity decision, station responsibilities and briefing record, and one proposed stock or waste check.",
+    "practical_rubric": {
+      "safety": "Verifies ingredient and allergen information and rejects any capacity workaround that cannot meet the approved cooking, holding or handover controls.",
+      "criteria": [
+        "Matches menu, batch quantities and station duties to the bookings and explains the service model.",
+        "Reconciles portion costs, total cost, ingredient gross profit, gross margin and the balance after listed labour and overhead.",
+        "Identifies the capacity shortfall, proposes a safe revised plan and gives the team a clear handover with a cost or waste check."
+      ]
+    },
+    "reassessment": "Change one cost, cover count or equipment constraint. Reassess the missed criterion against the revised brief and keep the first decision in the internal pilot record."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",
