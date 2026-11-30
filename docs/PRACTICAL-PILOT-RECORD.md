@@ -1,6 +1,6 @@
 # Internal assessment pilot record
 
-Draft reviewer worksheet for Units 702, 703 and 715. Use the [internal practice packs](../curriculum/qualification-practice-packs.json) and the [assessor and IQA guide](ASSESSOR-IQA-GUIDE.md). Hold all learner evidence in the approved evidence channel. Use fictional examples in the local reviewer and cite evidence by reference in this worksheet.
+Draft reviewer worksheet for Units 702, 703, 704 and 715. Use the [internal practice packs](../curriculum/qualification-practice-packs.json) and the [assessor and IQA guide](ASSESSOR-IQA-GUIDE.md). Hold all learner evidence in the approved evidence channel. Use fictional examples in the local reviewer and cite evidence by reference in this worksheet.
 
 | Record field | Reviewer entry |
 | --- | --- |
@@ -25,6 +25,12 @@ Draft reviewer worksheet for Units 702, 703 and 715. Use the [internal practice 
 - Review the floor plan, hazard cards, venue emergency procedures and reporting responsibilities with the competent person before use. Conduct the exercise as a tabletop simulation.
 - Sample identification of hazards, control priorities, signage or PPE, and the response to a fictional incident. Check that learners can distinguish internal reporting from a decision on statutory reporting.
 - Stop the exercise if the setup invites unsafe action. Record gaps in the scenario, range or observed evidence and agree a correction. [HSE catering risk guidance](https://www.hse.gov.uk/catering/risk.htm) · [HSE catering responsibilities](https://www.hse.gov.uk/pubns/cais25.pdf)
+
+## Unit 704 nutrition and dietary adaptation pilot
+
+- A chef or food-safety reviewer confirms the recipes, current ingredient specifications and supervised practical setup. A qualified curriculum reviewer checks the nutrition rationale, dietary scenarios and the scope of the practical before use.
+- Verify the worked salt comparison independently. A 120 g portion gives 1.08 g from the standard sauce and 0.42 g from the alternative, a difference of 0.66 g. The fictional figures describe the sauce contribution.
+- Observe the learner explaining balance across the menu, comparing cooked results and stopping the fictional milk-allergy order when the specification or cross-contact controls leave doubt. Record remaining coverage gaps against the prescribed assessment. [The Eatwell Guide](https://www.gov.uk/government/publications/the-eatwell-guide) · [Food Standards Agency allergen guidance](https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses)
 
 ## Unit 715 product and recipe review
 

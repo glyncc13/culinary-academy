@@ -127,9 +127,9 @@ test('the 7100-12 planning crosswalk covers each mandatory unit and references e
   assert.ok(fs.existsSync(path.join(__dirname, '../docs/ASSESSOR-IQA-GUIDE.md')));
 });
 
-test('internal bridge packs include instructions, observation criteria and reassessment for units 702, 703 and 715', () => {
+test('internal bridge packs include instructions, observation criteria and reassessment for units 702, 703, 704 and 715', () => {
   const packs = readCurriculum('qualification-practice-packs');
-  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 715]);
+  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 715]);
   for (const pack of packs) {
     assert.equal(pack.status, 'draft');
     assert.equal(pack.practical_rubric.criteria.length, 3);

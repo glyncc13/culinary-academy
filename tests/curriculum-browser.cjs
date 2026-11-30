@@ -100,8 +100,8 @@ async function run() {
           .getByRole('combobox').count(), 4);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         await page.getByRole('link', {name: 'Qualification practice packs'}).click();
-        await page.getByText('3 internal packs available.').waitFor();
-        assert.equal(await selector.locator('option').count(), 3);
+        await page.getByText('4 internal packs available.').waitFor();
+        assert.equal(await selector.locator('option').count(), 4);
         await page.getByText('Practical observation rubric').press('Enter');
         const conduct = page.getByLabel(/^Professional conduct check/);
         await conduct.selectOption('stop');
@@ -110,6 +110,13 @@ async function run() {
         await page.getByText('Benchmark unit 703 · Draft internal practice').waitFor();
         await page.getByText('Reveal suggested response').press('Enter');
         await page.getByText(/summon the designated first aider/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        await page.getByLabel(/^Safety check/).selectOption('stop');
+        await page.getByText(/Stop and reassess/).waitFor();
+        await selector.selectOption({label: 'Planning a balanced menu and adapting a dish'});
+        await page.getByText('Benchmark unit 704 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/1.08 g salt.*0.42 g/).waitFor();
         await page.getByText('Practical observation rubric').press('Enter');
         await page.getByLabel(/^Safety check/).selectOption('stop');
         await page.getByText(/Stop and reassess/).waitFor();

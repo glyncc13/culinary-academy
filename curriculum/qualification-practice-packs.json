@@ -69,6 +69,40 @@
     "reassessment": "Use a different combination of hazard cards and a new fictional incident. Observe the missed criterion again and keep both records for the internal pilot."
   },
   {
+    "unit": 704,
+    "lesson_title": "Planning a balanced menu and adapting a dish",
+    "status": "draft",
+    "objectives": [
+      "Use current UK healthy eating guidance to explain the balance of a fictional weekly lunch menu and identify sources of key nutrients.",
+      "Adapt a dish for a vegan brief and compare changes to ingredients, preparation, cooked yield and quality.",
+      "Explain how a dietary preference, an allergy and other dietary requirements affect menu planning and kitchen decisions."
+    ],
+    "practical": "Plan three lunches for a fictional adult staff canteen. In a supervised kitchen, compare a standard creamy vegetable and bean dish with an adapted plant-based version, using approved recipes and specifications.",
+    "resources": [
+      "Use the UK Eatwell Guide, two approved recipe cards, fictional client briefs and a current specification sheet for each ingredient and garnish.",
+      "For the calculation only, use two fictional sauce labels: standard sauce 0.90 g salt per 100 g, alternative sauce 0.35 g per 100 g. Both briefs specify a 120 g sauce portion.",
+      "Use suitable scales, labelled portions, a comparison sheet and the venue’s approved cooking, chilling and allergen procedures. Agree comparable portion sizes and a tasting plan with the supervisor."
+    ],
+    "tasks": [
+      "Draft three varied lunches. Explain how they contribute to balance over the week, identify food sources of protein, fibre and two micronutrients, and describe one general health rationale for the changes.",
+      "Adapt the dish for the vegan brief. Verify ingredients, stock and garnish. Calculate the salt contribution of each sauce portion from the supplied labels and distinguish it from the total for the meal.",
+      "Set up and produce both comparison portions under supervision. Record the recipe, method, cooked yield and texture. Explain one change in cooking method or composition and how it may affect taste, fibre or nutrient retention.",
+      "Use a fictional handover to explain which checks apply to a vegan request, a milk allergy, and a cultural or medically directed brief. Confirm requirements with the responsible person and refer individual clinical questions to an appropriate professional."
+    ],
+    "scenario": "The sauce swap meets the vegan ingredient brief. The supplier also states “may contain milk”. The fictional guest now reports a milk allergy. What do you say, and what is the salt contribution of each sauce portion?",
+    "feedback": "The sauce label requires a separate milk-allergy decision. Hold the order, verify the current specification and cross-contact controls with the responsible person, and follow the venue procedure if safe service cannot be assured. The standard 120 g sauce contributes 1.08 g salt and the alternative contributes 0.42 g. The difference is 0.66 g for the sauce portion. These figures exclude the rest of the dish.",
+    "assessment_evidence": "Retain the three-lunch plan, a food-group and nutrient rationale, both recipe and specification references, the portion-level salt calculation, a cooked comparison record, and the fictional dietary handover.",
+    "practical_rubric": {
+      "safety": "Verifies current ingredient and garnish specifications, follows approved preparation controls and stops when the milk-allergy request cannot be verified or safely managed.",
+      "criteria": [
+        "Uses current healthy eating guidance to explain the menu balance and identifies appropriate food sources and a health rationale.",
+        "Adapts the dish to the stated brief, calculates both salt contributions accurately, and documents a controlled quality comparison.",
+        "Distinguishes the checks for a dietary preference, an allergy and other dietary requirements, and gives a clear supervised handover."
+      ]
+    },
+    "reassessment": "Use a new fictional menu or change the specification and sauce portion. Reassess the missed criterion and preserve the original attempt in the internal pilot record."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",
