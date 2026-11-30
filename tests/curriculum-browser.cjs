@@ -16,7 +16,7 @@ async function run() {
       try {
         await context.route('**/*', async route => {
           const url = new URL(route.request().url());
-          if (url.origin !== origin || !/^\/(review\/[a-z0-9-]+\.html|curriculum\/[a-z0-9-]+\.json)$/.test(url.pathname)) {
+          if (url.origin !== origin || !/^\/(review\/[a-z0-9-]+\.(html|mjs)|curriculum\/[a-z0-9-]+\.json)$/.test(url.pathname)) {
             return route.abort();
           }
           const file = path.join(root, url.pathname);
@@ -62,6 +62,22 @@ async function run() {
         await page.getByText(/Pause the addition/).waitFor();
         await selector.selectOption({label: 'Stocks and reduction sauces'});
         assert.equal(await response.inputValue(), 'Check the seasoning before reducing further.');
+
+        const rubric = page.locator('details').filter({has: page.getByText('Practical observation rubric')});
+        await rubric.locator('summary').press('Enter');
+        const safety = rubric.getByLabel(/^Safety check/);
+        await safety.selectOption('met');
+        await rubric.getByText(/Record the safety check/).waitFor();
+        for (const control of (await rubric.getByRole('combobox').all()).slice(1)) {
+          await control.selectOption('2');
+        }
+        await rubric.getByText(/Draft outcome: competent/).waitFor();
+        await safety.selectOption('stop');
+        await rubric.getByText(/Stop and reassess/).waitFor();
+        await selector.selectOption({label: 'Roux and thickened sauces'});
+        await selector.selectOption({label: 'Stocks and reduction sauces'});
+        await rubric.locator('summary').press('Enter');
+        await rubric.getByText(/Stop and reassess/).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         assert.deepEqual(errors, []);
         console.log(device + ': all Level 1 lessons and Level 2 practice passed');

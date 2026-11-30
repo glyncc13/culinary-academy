@@ -9,3 +9,5 @@ Serve the repository root locally over HTTP, for example with `python -m http.se
 
 - `level-1-practical-review.json` adds observation criteria, a stop condition and follow-up revision for all 17 lessons.
 - `level-2-practice-bank.json` adds a kitchen decision, suggested response and practical evidence prompt for each of the 18 intermediate lessons. Draft a response before opening the suggested response. Draft responses last for the current page session.
+
+The Level 2 practice page also includes a draft observation rubric for every lesson. A critical safety stop requires reassessment, even when technique scores are high. Reviewers must record the safety decision and three observed ratings. A draft competent outcome requires at least 2 out of 3 on every criterion. Ratings remain in page memory and carry no assessment or certificate credit.

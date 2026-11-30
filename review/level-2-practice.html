@@ -23,6 +23,7 @@ select,textarea{display:block;margin:.5rem 0 1rem}textarea{width:100%}summary{cu
 <article id="practice"></article>
 </main>
 <script type="module">
+import {practicalOutcome,ratings} from "./practical-rubric.mjs";
 const choice=document.getElementById('lessonChoice');
 const practice=document.getElementById('practice');
 const status=document.getElementById('status');
@@ -38,6 +39,40 @@ const load=async name=>{
   return response.json();
 };
 const responses=new Map();
+const observations=new Map();
+
+function renderRubric(parent,rubric,lessonTitle){
+  const panel=add(parent,'details');
+  add(panel,'summary','Practical observation rubric');
+  add(panel,'p','Reviewer practice only. Ratings stay in this page session and do not issue a qualification.');
+  const state=observations.get(lessonTitle)??{safety:'',scores:rubric.criteria.map(()=>NaN)};
+  const safetyLabel=add(panel,'label','Safety check');
+  add(safetyLabel,'span',' — '+rubric.safety);
+  const safety=add(safetyLabel,'select');
+  for(const [value,label] of [['','Choose an observation'],['met','Safety check met'],['stop','Stop: safety check failed']]){
+    safety.add(new Option(label,value));
+  }
+  safety.value=state.safety;
+  add(panel,'h4','Technique and evidence');
+  const outcome=document.createElement('p');
+  outcome.setAttribute('role','status');
+  const update=()=>{
+    observations.set(lessonTitle,state);
+    outcome.textContent=practicalOutcome(state.safety,state.scores);
+  };
+  safety.onchange=()=>{state.safety=safety.value;update()};
+  rubric.criteria.forEach((criterion,index)=>{
+    const label=add(panel,'label',criterion);
+    const select=add(label,'select');
+    select.add(new Option('Choose a rating',''));
+    ratings.forEach((rating,score)=>select.add(new Option(rating,String(score))));
+    if(Number.isInteger(state.scores[index]))select.value=String(state.scores[index]);
+    select.onchange=()=>{state.scores[index]=select.value===''?NaN:Number(select.value);update()};
+  });
+  panel.append(outcome);
+  update();
+}
+
 try{
   const [lessons,bank]=await Promise.all([load('level-2'),load('level-2-practice-bank')]);
   const cases=new Map(bank.map(entry=>[entry.lesson_title,entry]));
@@ -65,6 +100,7 @@ try{
     add(feedback,'p',activity.feedback);
     add(practice,'h3','Evidence to collect');
     add(practice,'p',activity.assessment_evidence);
+    renderRubric(practice,activity.practical_rubric,lesson.title);
     return heading;
   };
   choice.onchange=()=>render().focus();

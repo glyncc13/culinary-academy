@@ -53,6 +53,11 @@ test('draft practice resources cover every Level 1 and Level 2 lesson', () => {
   for (const row of scenarios) {
     assert.equal(row.status, 'draft');
     assert.ok([row.scenario, row.feedback, row.assessment_evidence].every(value => typeof value === 'string' && value.trim()));
+    assert.ok(row.practical_rubric.safety.trim(), row.lesson_title);
+    assert.equal(row.practical_rubric.criteria.length, 3, row.lesson_title);
+    assert.equal(new Set(row.practical_rubric.criteria).size, 3, row.lesson_title);
+    assert.ok(row.practical_rubric.criteria.every(value => value.trim()), row.lesson_title);
+
   }
 });
 
@@ -67,4 +72,14 @@ test('the Level 1 review can load five formative questions for each lesson', () 
       assert.ok(question.feedback.trim());
     }
   }
+});
+
+test('practical rubric requires all evidence and a passed safety observation', async () => {
+  const {practicalOutcome} = await import('../review/practical-rubric.mjs');
+  assert.match(practicalOutcome('stop', [3, 3, 3]), /Stop and reassess/);
+  assert.match(practicalOutcome('met', [3, NaN, 3]), /Record the safety check/);
+  assert.match(practicalOutcome('met', []), /Record the safety check/);
+  assert.match(practicalOutcome('', [3, 3, 3]), /Record the safety check/);
+  assert.match(practicalOutcome('met', [2, 1, 2]), /More evidence/);
+  assert.match(practicalOutcome('met', [2, 3, 2]), /Draft outcome: competent/);
 });

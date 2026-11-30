@@ -46,3 +46,43 @@ Here are two sauces made with different amounts of flour. They’re at the same 
 Make two labelled batches. Record the flour quantity, what you see on the spoon, and which texture suits the dish.”
 
 **Visual direction:** Frame the pan and whisk from above. Cut to two labelled samples and show the spoon coatings side by side. Describe the visible differences in the spoken track. Display the wheat and milk check and include it in the transcript. Confirm the recipe and heat controls with the reviewing chef before filming.
+
+### Fish preparation
+
+**Spoken script**
+
+“Run a clean gloved fingertip lightly over the fillet if your workplace procedure allows it. You’re checking for the raised tips of pin bones. Once you locate a bone, use clean fish tweezers to draw it out in the direction it lies. Check the fillet again before portioning. If the flesh tears, look at your grip and pulling direction before trying the next one.
+
+Weigh your portions and check them against the tolerance you agreed with your supervisor. Record any usable trim. Keep to the workplace controls for chilled storage, fish allergens and cooking.”
+
+**Visual direction:** Start with a close view of the fillet and point out the direction of a visible bone. Use a close-up of extraction and a wide shot of the separate preparation station. Show the two portion weights with their agreed tolerance. Confirm the demonstration method with the reviewing chef.
+
+### Vegetable cookery and texture
+
+**Spoken script**
+
+“If you want to compare steaming with roasting, give both methods the same starting point. Cut the vegetables to a consistent size and weigh both batches before cooking. Keep the roast batch in a single layer, and record the amount of oil you use.
+
+Taste the cooked samples using the same texture criteria. Check the centres and the surfaces. Then weigh the batches again. Which method gives you the texture you want and enough portions for service? Record one reason, and name a variable you would control if you repeated the comparison.”
+
+**Visual direction:** Show identical raw portions on scales, then the steamer and a single-layer tray. Use a fork and a split cross-section to show differences in the cooked samples. Label each sample in frame and explain the labels aloud.
+
+### Shortcrust pastry fundamentals
+
+**Spoken script**
+
+“A tart shell can shrink before the filling ever goes in. When you line the tin, ease the pastry down into the corners. If you pull it tight to cover the sides, you’ve changed the test before it reaches the oven.
+
+For a fair comparison, prepare two labelled samples from your approved recipe. Keep the lining thickness and baking conditions consistent. Compare the height of the baked edges and the texture after cooling. Record whether rest made a difference and what you would change when lining the next shell.”
+
+**Visual direction:** Show easing the pastry into the tin from above and close up. Display a comparison sample beside the rested sample, with a ruler beside the cooled edges. Confirm wheat and dairy specifications before filming.
+
+### Managing allergen orders
+
+**Spoken script**
+
+“The guest changes their order by asking for a different garnish. Pause. Read the request back to the person responsible for allergen checks, then verify the garnish and all other components against the current specifications. A familiar ingredient name is not enough. The supplier or recipe may have changed.
+
+Follow the kitchen’s cross-contact controls and confirm the final plate at handover. If any ingredient or preparation step can’t be verified, tell the service team what you couldn’t confirm and follow the venue’s procedure for declining the order.”
+
+**Visual direction:** Use a mock ticket and two fictional ingredient specification cards with different version numbers. Show a pause at the pass, followed by the verification and read-back. Keep the exact order request visible in captions and on the ticket. Use fictional names and records only.

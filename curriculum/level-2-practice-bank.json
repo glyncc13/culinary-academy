@@ -5,7 +5,15 @@
     "status": "draft",
     "scenario": "A reduced stock tastes too salty before service.",
     "feedback": "Stop reducing; compare with the unseasoned base and rebalance using a suitable unsalted liquid if the recipe permits.",
-    "assessment_evidence": "Measure starting and finishing volume, demonstrate safe straining, and explain when to season."
+    "assessment_evidence": "Measure starting and finishing volume, demonstrate safe straining, and explain when to season.",
+    "practical_rubric": {
+      "safety": "Controls hot liquid during straining and follows the approved handling and cooling procedure.",
+      "criteria": [
+        "Records starting and reduced volumes in consistent units",
+        "Strains the stock without carrying visible sediment into the sample",
+        "Compares both samples at the same tasting temperature and explains the effect of reduction."
+      ]
+    }
   },
   {
     "lesson_title": "Roux and thickened sauces",
@@ -13,7 +21,15 @@
     "status": "draft",
     "scenario": "A flour-thickened sauce forms lumps as the liquid is added.",
     "feedback": "Pause the addition, whisk while checking heat and texture, then add the remainder gradually. Evaluate the recovery before serving.",
-    "assessment_evidence": "Prepare two labelled batches; compare consistency at the same temperature and explain the effect of flour quantity."
+    "assessment_evidence": "Prepare two labelled batches; compare consistency at the same temperature and explain the effect of flour quantity.",
+    "practical_rubric": {
+      "safety": "Confirms the wheat and milk specifications and handles hot pans according to workplace procedures.",
+      "criteria": [
+        "Records flour and liquid quantities for both labelled batches",
+        "Incorporates liquid without leaving visible lumps or scorching the base",
+        "Compares spoon coating at the same temperature and gives a reason for the preferred texture."
+      ]
+    }
   },
   {
     "lesson_title": "Emulsified sauces",
@@ -21,7 +37,15 @@
     "status": "draft",
     "scenario": "The oil pools at the edge of an egg emulsion.",
     "feedback": "Stop adding oil and diagnose rate, mixing and temperature. Under supervision, rebuild with a fresh approved base and apply its time and temperature controls.",
-    "assessment_evidence": "Demonstrate gradual incorporation, identify the visible fault, and record handling and allergen checks."
+    "assessment_evidence": "Demonstrate gradual incorporation, identify the visible fault, and record handling and allergen checks.",
+    "practical_rubric": {
+      "safety": "Confirms allergen specifications and follows the approved egg preparation and chilled holding controls.",
+      "criteria": [
+        "Records ingredient quantities and method for both emulsions",
+        "Adds oil in stages and identifies visible signs of splitting",
+        "Compares stability over the same observation period and proposes a recovery step."
+      ]
+    }
   },
   {
     "lesson_title": "Soup production and finishing",
@@ -29,7 +53,15 @@
     "status": "draft",
     "scenario": "A blended soup throws steam from its lid.",
     "feedback": "Stop and follow the equipment manufacturer’s hot-liquid limits and approved method before blending again.",
-    "assessment_evidence": "Compare clear and blended portions at equal weights, record yield, and explain the safe blending setup."
+    "assessment_evidence": "Compare clear and blended portions at equal weights, record yield, and explain the safe blending setup.",
+    "practical_rubric": {
+      "safety": "Uses equipment rated for hot liquids within its fill limit and follows soup handling controls.",
+      "criteria": [
+        "Produces clearly labelled clear and blended samples",
+        "Adjusts consistency and seasoning using separate clean tasting utensils",
+        "Records portion weights and compares finish and yield."
+      ]
+    }
   },
   {
     "lesson_title": "Preparing and cooking proteins",
@@ -37,7 +69,15 @@
     "status": "draft",
     "scenario": "Two protein portions have different thicknesses.",
     "feedback": "Portion consistently where possible and verify each batch against the validated control. Colour alone does not demonstrate safety.",
-    "assessment_evidence": "Record raw and cooked weights, demonstrate probe hygiene, and explain corrective action for a failed reading."
+    "assessment_evidence": "Record raw and cooked weights, demonstrate probe hygiene, and explain corrective action for a failed reading.",
+    "practical_rubric": {
+      "safety": "Separates raw and ready-to-eat work and verifies cooking against the approved product control.",
+      "criteria": [
+        "Produces portions within the tolerance agreed before starting",
+        "Records raw and cooked weights and calculates usable yield",
+        "Explains an action to take if the cooking result fails the control."
+      ]
+    }
   },
   {
     "lesson_title": "Poultry portioning",
@@ -45,7 +85,15 @@
     "status": "draft",
     "scenario": "A learner suggests rinsing a raw chicken before portioning.",
     "feedback": "Keep the poultry contained and avoid washing it. Explain how splashes can contaminate equipment and ready-to-eat food.",
-    "assessment_evidence": "Locate joints, weigh usable portions and show separation and complete station clean-down."
+    "assessment_evidence": "Locate joints, weigh usable portions and show separation and complete station clean-down.",
+    "practical_rubric": {
+      "safety": "Contains raw poultry without washing it and decontaminates the station under supervision.",
+      "criteria": [
+        "Identifies the joints before cutting",
+        "Separates joints cleanly without cutting through bone or damaging adjacent portions",
+        "Weighs usable portions and accounts for trim or waste."
+      ]
+    }
   },
   {
     "lesson_title": "Meat cuts and braising",
@@ -53,7 +101,15 @@
     "status": "draft",
     "scenario": "Braising liquid tastes ready while the meat remains firm.",
     "feedback": "Check the validated cooking control independently of tenderness; continue gently within the recipe and check liquid level and texture.",
-    "assessment_evidence": "Produce consistent portions, record cooking control and yield, and justify the chosen cut."
+    "assessment_evidence": "Produce consistent portions, record cooking control and yield, and justify the chosen cut.",
+    "practical_rubric": {
+      "safety": "Separates raw meat and records that the validated cooking control was met.",
+      "criteria": [
+        "Chooses a suitable cut and explains why moist slow cooking suits it",
+        "Browns portions consistently and maintains the recipe's liquid level",
+        "Checks tenderness and records cooked yield per portion."
+      ]
+    }
   },
   {
     "lesson_title": "Fish preparation",
@@ -61,7 +117,15 @@
     "status": "draft",
     "scenario": "A fish fillet has a line of pin bones before portioning.",
     "feedback": "Use clean suitable tweezers under supervision, remove the bones without tearing the flesh and recheck before cooking.",
-    "assessment_evidence": "Inspect and portion two fillets consistently; record allergen separation, final quality and cooking controls."
+    "assessment_evidence": "Inspect and portion two fillets consistently; record allergen separation, final quality and cooking controls.",
+    "practical_rubric": {
+      "safety": "Maintains chilled storage and separate fish equipment, and meets the approved cooking control.",
+      "criteria": [
+        "Checks fillets for bones before and after trimming",
+        "Produces portions within an agreed weight tolerance",
+        "Records cooking and quality checks and explains how to minimise usable trim loss."
+      ]
+    }
   },
   {
     "lesson_title": "Vegetable cookery and texture",
@@ -69,7 +133,15 @@
     "status": "draft",
     "scenario": "Roast vegetables brown unevenly on a packed tray.",
     "feedback": "Compare cut sizes, tray loading and airflow; repeat with a controlled batch and record the change.",
-    "assessment_evidence": "Use equal starting weights, compare outcomes using a common scorecard, and justify the method for service."
+    "assessment_evidence": "Use equal starting weights, compare outcomes using a common scorecard, and justify the method for service.",
+    "practical_rubric": {
+      "safety": "Handles steam and hot trays safely using the workplace procedure.",
+      "criteria": [
+        "Uses comparable cut sizes and starting weights",
+        "Controls the cooking variables used for each method and records the result",
+        "Compares colour, texture and cooked yield and recommends a method for service."
+      ]
+    }
   },
   {
     "lesson_title": "Pulses and grains",
@@ -77,7 +149,15 @@
     "status": "draft",
     "scenario": "A recipe draft substitutes dried kidney beans for canned beans.",
     "feedback": "Review the supplier and validated preparation instructions before using the substitute. Use the specified canned beans if the required process cannot be assured.",
-    "assessment_evidence": "Compare prepared yields, document the source and process, and explain which variable affected the comparison."
+    "assessment_evidence": "Compare prepared yields, document the source and process, and explain which variable affected the comparison.",
+    "practical_rubric": {
+      "safety": "Verifies supplier instructions and follows the validated preparation, cooking and cooling process for the ingredients used.",
+      "criteria": [
+        "Records dry or drained weight and cooked yield consistently",
+        "Tests texture and documents the processing variables",
+        "Explains whether a proposed substitution can be used in the available time and facilities."
+      ]
+    }
   },
   {
     "lesson_title": "Vegetable menu composition",
@@ -85,7 +165,15 @@
     "status": "draft",
     "scenario": "A plant-based plate lacks contrast and carries an unverified garnish.",
     "feedback": "Withhold the garnish until its specification is checked; balance texture and acidity without introducing an unverified ingredient.",
-    "assessment_evidence": "Plate two equal portions, explain the role of each component, and document ingredient checks."
+    "assessment_evidence": "Plate two equal portions, explain the role of each component, and document ingredient checks.",
+    "practical_rubric": {
+      "safety": "Verifies the specification of every component and follows approved allergen controls.",
+      "criteria": [
+        "Builds each plate with the planned grain, pulse and vegetable components",
+        "Repeats plating within the agreed portion tolerance",
+        "Explains one deliberate texture contrast and one balancing adjustment."
+      ]
+    }
   },
   {
     "lesson_title": "Shortcrust pastry fundamentals",
@@ -93,7 +181,15 @@
     "status": "draft",
     "scenario": "A tart shell shrinks away from the sides.",
     "feedback": "Compare dough handling, rest and lining technique; avoid stretching when lining and retest one change at a time.",
-    "assessment_evidence": "Weigh and label batches, compare shrinkage and texture, and record the wheat and milk checks."
+    "assessment_evidence": "Weigh and label batches, compare shrinkage and texture, and record the wheat and milk checks.",
+    "practical_rubric": {
+      "safety": "Verifies flour and dairy specifications and controls working temperature and hot equipment.",
+      "criteria": [
+        "Labels and weighs rested and comparison doughs",
+        "Lines the tin without stretching and records the thickness",
+        "Compares shrinkage and texture using the same bake and cooling conditions."
+      ]
+    }
   },
   {
     "lesson_title": "Bread fermentation",
@@ -101,7 +197,15 @@
     "status": "draft",
     "scenario": "Dough has barely risen after the timetable estimate.",
     "feedback": "Check dough condition and the proving environment against the recipe. Adjust the schedule using observable readiness cues.",
-    "assessment_evidence": "Log time, temperature and volume cues for each stage and explain how these inform service planning."
+    "assessment_evidence": "Log time, temperature and volume cues for each stage and explain how these inform service planning.",
+    "practical_rubric": {
+      "safety": "Uses the approved recipe and handles the oven and hot trays safely.",
+      "criteria": [
+        "Weighs ingredients and records proving conditions for both stages",
+        "Uses observable dough cues to judge when to shape and bake",
+        "Explains a timetable adjustment based on the recorded results."
+      ]
+    }
   },
   {
     "lesson_title": "Choux pastry",
@@ -109,7 +213,15 @@
     "status": "draft",
     "scenario": "The last portion of egg makes choux batter too loose.",
     "feedback": "Add beaten egg gradually and stop at the recipe's piping consistency. Record how the panade affected the amount required.",
-    "assessment_evidence": "Pipe equal pieces, evaluate expansion and structure, and relate the result to texture before baking."
+    "assessment_evidence": "Pipe equal pieces, evaluate expansion and structure, and relate the result to texture before baking.",
+    "practical_rubric": {
+      "safety": "Verifies wheat, milk and egg specifications and works safely around hot pans and trays.",
+      "criteria": [
+        "Records panade preparation and the amount of egg added",
+        "Pipes pieces within an agreed size tolerance",
+        "Compares shell expansion and interior structure with the piping consistency."
+      ]
+    }
   },
   {
     "lesson_title": "Custards and desserts",
@@ -117,7 +229,15 @@
     "status": "draft",
     "scenario": "A custard begins to grain after the heat increases.",
     "feedback": "Remove it from direct heat, assess whether the recipe's quality and safety controls were met, and seek supervisor approval before serving or remaking.",
-    "assessment_evidence": "Record time and temperature checks and compare smoothness between controlled samples."
+    "assessment_evidence": "Record time and temperature checks and compare smoothness between controlled samples.",
+    "practical_rubric": {
+      "safety": "Verifies the egg and milk specifications and follows the validated cooking and cooling controls.",
+      "criteria": [
+        "Uses controlled heat and records the required time and temperature checks",
+        "Compares sample smoothness and explains a visible fault",
+        "States whether to serve, continue, or remake and supports the decision with evidence."
+      ]
+    }
   },
   {
     "lesson_title": "Managing allergen orders",
@@ -125,7 +245,15 @@
     "status": "draft",
     "scenario": "A guest asks about a garnish after the kitchen has started an allergen order.",
     "feedback": "Pause preparation and verify the garnish against the current specification. Confirm the updated instruction at handover.",
-    "assessment_evidence": "Simulate an order with a changed garnish; demonstrate verification, clean preparation and documented handover."
+    "assessment_evidence": "Simulate an order with a changed garnish; demonstrate verification, clean preparation and documented handover.",
+    "practical_rubric": {
+      "safety": "Stops the order when an ingredient or cross-contact control cannot be verified.",
+      "criteria": [
+        "Reads back the guest’s exact request and identifies the responsible person",
+        "Checks every component including garnishes against current specifications",
+        "Demonstrates a marked ticket and confirms the final handover."
+      ]
+    }
   },
   {
     "lesson_title": "Ingredient specifications and substitutions",
@@ -133,7 +261,15 @@
     "status": "draft",
     "scenario": "A replacement supplier product has the same name but a different ingredient label.",
     "feedback": "Hold use until the current specification is reviewed and the recipe and service information are updated.",
-    "assessment_evidence": "Version two mock specifications, mark the changed recipe components, and demonstrate the service team briefing."
+    "assessment_evidence": "Version two mock specifications, mark the changed recipe components, and demonstrate the service team briefing.",
+    "practical_rubric": {
+      "safety": "Holds a replacement product until its specification and affected allergen information have been verified.",
+      "criteria": [
+        "Locates both supplier specifications and records their versions",
+        "Identifies the affected recipe components and updates a mock allergen matrix",
+        "Briefs the service team and explains when the change can take effect."
+      ]
+    }
   },
   {
     "lesson_title": "Allergen communication drill",
@@ -141,6 +277,14 @@
     "status": "draft",
     "scenario": "A server and chef interpret an allergy ticket differently.",
     "feedback": "Pause service and read back the exact request with the responsible person. Decline the order if safe preparation cannot be assured.",
-    "assessment_evidence": "Demonstrate closed-loop confirmation and record when and why a simulated order could not be served."
+    "assessment_evidence": "Demonstrate closed-loop confirmation and record when and why a simulated order could not be served.",
+    "practical_rubric": {
+      "safety": "Stops the simulated order when safe preparation or accurate communication cannot be assured.",
+      "criteria": [
+        "Repeats the guest request accurately and escalates conflicting interpretations",
+        "Records the selected ingredients and cross-contact checks",
+        "Confirms the final plate by read-back or records why service was declined."
+      ]
+    }
   }
 ]
