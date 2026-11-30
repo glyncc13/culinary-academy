@@ -111,3 +111,18 @@ test('Level 3 practice activities cover all lessons and all four modules', () =>
       ...entry.practical_rubric.criteria].every(text => typeof text === 'string' && text.trim()));
   }
 });
+
+test('the 7100-12 planning crosswalk covers each mandatory unit and references existing draft lessons', () => {
+  const doc = fs.readFileSync(path.join(__dirname, '../docs/QUALIFICATION-CROSSWALK.md'), 'utf8');
+  const titles = new Set([1, 2, 3].flatMap(level => readCurriculum('level-' + level)).map(lesson => lesson.title));
+  const rows = [...doc.matchAll(/^\| (\d{3}) \| [^|]+ \| ([^|]+) \| (Partial|Gap) \| ([^|]+) \|$/gm)];
+  assert.deepEqual(rows.map(row => Number(row[1])),
+    [202, 702, 703, 704, 705, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716]);
+  for (const [, unit, references, status, action] of rows) {
+    const lessons = [...references.matchAll(/`([^`]+)`/g)].map(match => match[1]);
+    assert.ok(lessons.length || status === 'Gap', unit);
+    for (const lesson of lessons) assert.ok(titles.has(lesson), unit + ': ' + lesson);
+    assert.ok(action.trim(), unit);
+  }
+  assert.ok(fs.existsSync(path.join(__dirname, '../docs/ASSESSOR-IQA-GUIDE.md')));
+});
