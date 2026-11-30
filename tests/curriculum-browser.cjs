@@ -100,8 +100,8 @@ async function run() {
           .getByRole('combobox').count(), 4);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         await page.getByRole('link', {name: 'Qualification practice packs'}).click();
-        await page.getByText('6 internal packs available.').waitFor();
-        assert.equal(await selector.locator('option').count(), 6);
+        await page.getByText('8 internal packs available.').waitFor();
+        assert.equal(await selector.locator('option').count(), 8);
         await page.getByText('Practical observation rubric').press('Enter');
         const conduct = page.getByLabel(/^Professional conduct check/);
         await conduct.selectOption('stop');
@@ -136,6 +136,20 @@ async function run() {
         await page.getByText('Practical observation rubric').press('Enter');
         await page.getByLabel(/^Safety check/).selectOption('stop');
         await page.getByText(/Stop and reassess/).waitFor();
+        await selector.selectOption({label: 'Producing and comparing two kitchen stocks'});
+        await page.getByText('Benchmark unit 707 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/75% of the starting water volume/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        await page.getByLabel(/^Safety check/).selectOption('stop');
+        await page.getByText(/Stop and reassess/).waitFor();
+
+        await selector.selectOption({label: 'Preparing fruit for fresh and cooked service'});
+        await page.getByText('Benchmark unit 708 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/Prepared yield is 80%, with 40 g/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        assert.equal(await page.getByLabel(/^Safety check/).isVisible(), true);
         await selector.selectOption({label: 'Producing biscuits, cakes and sponges'});
         await page.getByText('Benchmark unit 715 · Draft internal practice').waitFor();
         await page.getByText('Reveal suggested response').press('Enter');

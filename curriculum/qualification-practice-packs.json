@@ -177,6 +177,74 @@
     "reassessment": "Repeat the missed technique or the combined service sequence as agreed with the supervisor. Use comparable portions and keep both sets of timing and observation records for review."
   },
   {
+    "unit": 707,
+    "lesson_title": "Producing and comparing two kitchen stocks",
+    "status": "draft",
+    "objectives": [
+      "Select appropriate ingredients and equipment for two approved stock recipes.",
+      "Demonstrate controlled simmering, skimming and safe straining, and compare finished quality and volume.",
+      "Plan safe use or cooling and storage, and explain why different stocks follow different production timings."
+    ],
+    "practical": "Produce a vegetable stock and a white chicken stock in a supervised training kitchen. Use the venue’s approved recipe, process and storage instructions for each stock.",
+    "resources": [
+      "Use two approved recipe cards and current ingredient specifications. Typical components are water, approved vegetables and aromatics, and chicken bones for the chicken stock. Verify the ingredients and any allergens, including celery if used.",
+      "Set out labelled stockpots, a skimmer, suitable strainers, heatproof containers, a volume measure and the approved cooling equipment. Check how to move and strain hot liquid before starting.",
+      "Agree the expected yield, production sequence and cooling capacity for both recipes with the supervisor. Keep a separate production log for each stock."
+    ],
+    "tasks": [
+      "Check ingredient condition and recipe quantities. Plan a clean vegetable station and separate handling for raw chicken ingredients.",
+      "Follow the approved sequence for each stock. Observe the simmer and skim as appropriate. Record the actual start and finish times and explain any difference between the recipes.",
+      "Strain under supervision into labelled heatproof containers. Measure finished volume and compare clarity, aroma and flavour using separate clean tasting utensils at a suitable temperature.",
+      "If the stock is to be stored, use the approved cooling, labelling and storage procedure and record the checks. Explain what to do if the required controls cannot be met."
+    ],
+    "scenario": "Your approved recipe started with 2.0 litres of water. You measure 1.5 litres of finished stock after straining. It is needed tomorrow, but the planned cooling space is occupied. What can you report and what should you do?",
+    "feedback": "Record 1.5 litres of finished stock. It is 75% of the starting water volume, which is a liquid-volume comparison rather than the yield of all ingredients. Tell the supervisor immediately and use an approved alternate cooling route only if the required controls can still be met. Otherwise follow the venue’s procedure for withholding or disposing of the batch.",
+    "assessment_evidence": "Collect both recipe references and batch logs, observed simmering and straining checks, measured finished volumes and quality comparison, and a cooling and storage record or a documented decision to withhold.",
+    "practical_rubric": {
+      "safety": "Keeps raw chicken ingredients separate, handles and strains hot stock safely, and releases or stores each batch only under the approved controls.",
+      "criteria": [
+        "Selects and sets up the ingredients, tools and sequence for both stocks.",
+        "Demonstrates controlled production and safe straining, and records volume and quality for both stocks.",
+        "Explains differences in the two processes and records an appropriate use, cooling or withholding decision."
+      ]
+    },
+    "reassessment": "Repeat the missed preparation, straining or cooling observation on an approved batch. Record the new checks and keep them with the original observations."
+  },
+  {
+    "unit": 708,
+    "lesson_title": "Preparing fruit for fresh and cooked service",
+    "status": "draft",
+    "objectives": [
+      "Inspect fruit for suitability and choose clean equipment and cuts for two approved service briefs.",
+      "Demonstrate citrus segmenting and apple preparation with controlled waste and consistent portions.",
+      "Compare raw preparation yield with final cooked yield and record handling, holding and presentation checks."
+    ],
+    "practical": "In a supervised kitchen, prepare fresh citrus portions and apples for an approved poached-fruit dish. Compare the cut, finished texture and saleable yield for each service.",
+    "resources": [
+      "Use approved preparation and poaching briefs, suitable citrus and apples, clean boards and utensils, stable cutting surfaces, safe knife storage, a pan and portion scales. Verify any poaching and garnish ingredients before use.",
+      "Provide a weighing sheet for purchase, prepared and saleable portions. Record usable trim separately from material that must be discarded under workplace controls.",
+      "Agree portion weight, acceptable cut and texture, and the approved handling, cooling or holding method before beginning."
+    ],
+    "tasks": [
+      "Inspect the fruit for condition and suitability. Prepare a clean station and check knives, boards, recipe and garnish against the brief.",
+      "Peel and segment the citrus with a stable cutting setup. Check for pips and unwanted membrane, weigh the prepared fruit, and portion consistently.",
+      "Prepare the apples to the specified size and use the approved poaching method. Record the preparation yield, final cooked yield and texture. Portion and finish both products.",
+      "Compare waste and saleable yield for the two preparations. Record the agreed storage or service checks and explain how cut size affected the cooked result."
+    ],
+    "scenario": "A batch weighs 800 g before preparation and 640 g after preparation. You need six 100 g portions. What does the preparation record prove, and what must you check before serving the cooked version?",
+    "feedback": "Prepared yield is 80%, with 40 g above the six-portion requirement before cooking. The final cooked yield can differ. Reweigh after cooking and check portion consistency, quality and the approved service controls before committing to six cooked portions.",
+    "assessment_evidence": "Collect the fruit and cut specification, observed knife technique, preparation and cooked weights, six-portion calculation, quality observations and the service or storage record.",
+    "practical_rubric": {
+      "safety": "Uses clean equipment and stable knife technique, maintains ready-to-eat fruit controls and withholds fruit when an ingredient, handling or storage check remains unresolved.",
+      "criteria": [
+        "Chooses suitable fruit and tools and demonstrates consistent citrus segmenting and apple preparation.",
+        "Calculates prepared yield and records what remains saleable after cooking.",
+        "Finishes consistent portions, explains one texture difference and records correct holding or service."
+      ]
+    },
+    "reassessment": "Repeat the missed cut, yield calculation or cooked finish using a comparable approved batch. Keep the second observation with the first and explain the change."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",

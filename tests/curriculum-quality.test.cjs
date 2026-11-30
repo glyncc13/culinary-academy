@@ -129,7 +129,8 @@ test('the 7100-12 planning crosswalk covers each mandatory unit and references e
 
 test('internal bridge packs include instructions, observation criteria and reassessment for all listed benchmark units', () => {
   const packs = readCurriculum('qualification-practice-packs');
-  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 705, 707, 715]);
+  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 705, 707, 707, 708, 715]);
+  assert.equal(new Set(packs.map(pack => pack.lesson_title)).size, packs.length);
   for (const pack of packs) {
     assert.equal(pack.status, 'draft');
     assert.equal(pack.practical_rubric.criteria.length, 3);
@@ -142,7 +143,7 @@ test('internal bridge packs include instructions, observation criteria and reass
 });
 
 test('the timed service pack references the four cookery units present in the crosswalk', () => {
-  const pack = readCurriculum('qualification-practice-packs').find(entry => entry.unit === 707);
+  const pack = readCurriculum('qualification-practice-packs').find(entry => entry.lesson_title === 'Timed two-course cookery service');
   const crosswalk = fs.readFileSync(path.join(__dirname, '../docs/QUALIFICATION-CROSSWALK.md'), 'utf8');
   assert.deepEqual(pack.related_units, [708, 710, 712]);
   for (const unit of [pack.unit, ...pack.related_units]) assert.ok(crosswalk.includes('| ' + unit + ' |'));
