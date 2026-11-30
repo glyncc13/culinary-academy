@@ -100,8 +100,8 @@ async function run() {
           .getByRole('combobox').count(), 4);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         await page.getByRole('link', {name: 'Qualification practice packs'}).click();
-        await page.getByText('8 internal packs available.').waitFor();
-        assert.equal(await selector.locator('option').count(), 8);
+        await page.getByText('10 internal packs available.').waitFor();
+        assert.equal(await selector.locator('option').count(), 10);
         await page.getByText('Practical observation rubric').press('Enter');
         const conduct = page.getByLabel(/^Professional conduct check/);
         await conduct.selectOption('stop');
@@ -150,6 +150,18 @@ async function run() {
         await page.getByText(/Prepared yield is 80%, with 40 g/).waitFor();
         await page.getByText('Practical observation rubric').press('Enter');
         assert.equal(await page.getByLabel(/^Safety check/).isVisible(), true);
+        await selector.selectOption({label: 'Preparing meat and offal for service'});
+        await page.getByText('Benchmark unit 709 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/prepared yield is 80%.*four 120 g portions/).waitFor();
+
+        await selector.selectOption({label: 'Preparing and cooking fish and shellfish'});
+        await page.getByText('Benchmark unit 711 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/Hold the order and inform the responsible person/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        await page.getByLabel(/^Safety check/).selectOption('stop');
+        await page.getByText(/Stop and reassess/).waitFor();
         await selector.selectOption({label: 'Producing biscuits, cakes and sponges'});
         await page.getByText('Benchmark unit 715 · Draft internal practice').waitFor();
         await page.getByText('Reveal suggested response').press('Enter');

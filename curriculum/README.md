@@ -27,3 +27,5 @@ Use the [pilot review record](../docs/PRACTICAL-PILOT-RECORD.md) to review the p
 The qualification practice reviewer also includes **Timed two-course cookery service**, a supervised exercise spanning benchmark units 707, 708, 710 and 712. Agree recipes, timings and release controls with the reviewer before a kitchen pilot.
 
 The same reviewer includes **Producing and comparing two kitchen stocks** (707) and **Preparing fruit for fresh and cooked service** (708). These packs add observed preparation, yield and quality comparisons, and safe storage or handover decisions.
+
+The reviewer includes **Preparing meat and offal for service** (709) and **Preparing and cooking fish and shellfish** (711). The packs use supervised approved recipes and record portion yields, cooking checks, quality and handover.

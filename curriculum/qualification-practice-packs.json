@@ -245,6 +245,72 @@
     "reassessment": "Repeat the missed cut, yield calculation or cooked finish using a comparable approved batch. Keep the second observation with the first and explain the change."
   },
   {
+    "unit": 709,
+    "lesson_title": "Preparing meat and offal for service",
+    "status": "draft",
+    "objectives": [
+      "Select a suitable cut of meat and offal for two approved dishes.",
+      "Demonstrate trimming, consistent portioning and controlled cooking.",
+      "Reconcile usable yield and document safe release or withholding."
+    ],
+    "practical": "Prepare and cook diced braising beef and trimmed lamb liver using separate, supervisor-approved recipes. Compare two portions of each in a supervised kitchen.",
+    "resources": [
+      "Use current supplier specifications and approved recipes, separate raw and cooked utensils, stable boards, suitable knives, portion scales and a clean verified probe.",
+      "Agree the purchase, prepared and cooked weights to record, portion tolerances, and the validated cooking and holding controls for each dish before beginning."
+    ],
+    "tasks": [
+      "Check product identity, condition and delivery or storage records. Organise separate raw and cooked stations and identify the appropriate cut and preparation method.",
+      "Trim and dice the beef. Prepare the liver to the approved specification, removing unsuitable membrane or connective tissue under supervision. Weigh saleable raw portions and record trim separately.",
+      "Cook each item according to its own approved recipe and record the required checks for each batch. Compare cooked weights, finish and tenderness and explain the reasons for choosing each method.",
+      "Brief the pass on which portions are ready, any failed checks and the action taken. Clean down and record the handling or disposal of trim."
+    ],
+    "scenario": "A 600 g batch of liver yields 480 g after trimming. The brief calls for four 120 g raw portions, but one cooked portion fails its release check. What do the weights tell you and what do you do at the pass?",
+    "feedback": "The raw prepared yield is 80% and gives four 120 g portions with no spare prepared weight. That calculation does not establish cooked yield or safety. Withhold the affected portion or batch as directed, inform the pass and supervisor, and follow the approved corrective action and recheck before release.",
+    "assessment_evidence": "Collect approved recipe and supplier references, observed trimming and portioning, raw and cooked weight records, and a cooking check and handover for each dish.",
+    "practical_rubric": {
+      "safety": "Maintains raw and cooked separation, uses knives safely and applies the approved cooking and release checks to both dishes.",
+      "criteria": [
+        "Selects appropriate cuts and methods and demonstrates accurate trimming and portion control.",
+        "Reconciles raw and cooked yields and describes the observed quality of each dish.",
+        "Records both cooking checks and explains a justified release or corrective decision to the pass."
+      ]
+    },
+    "reassessment": "Repeat the missed preparation or cookery criterion using an approved comparable batch. Record the new decision alongside the original."
+  },
+  {
+    "unit": 711,
+    "lesson_title": "Preparing and cooking fish and shellfish",
+    "status": "draft",
+    "objectives": [
+      "Verify the supplier information for finfish and crustaceans and plan separate handling.",
+      "Use appropriate tools to prepare and finish fish and shellfish portions to an agreed brief.",
+      "Apply the product-specific cooking controls and verify ingredient and allergen information at handover."
+    ],
+    "practical": "Prepare a pin-boned finfish portion and a peeled and prepared raw prawn portion, then cook and finish each separately using supervisor-approved recipes.",
+    "resources": [
+      "Use current supplier specifications and approved recipes, clean fish tweezers and suitable knives, separate boards, scales, labelled containers and suitable cooking equipment.",
+      "Agree a chilled handling plan, approved cooking checks, portion tolerances, cleaning arrangements and a handover procedure with the supervisor. Fish and crustaceans require separate allergen verification."
+    ],
+    "tasks": [
+      "Verify product identity, condition, temperature records and ingredient specifications before starting. Set up separate equipment or an approved clean-down sequence between tasks.",
+      "Inspect the finfish for bones, remove any pin bones under supervision and weigh the trimmed portion. Prepare the prawns to the approved brief and record their saleable weight separately.",
+      "Cook and finish each dish using its own approved method and record the required control. Compare portion consistency, moisture and texture against the brief.",
+      "Check garnishes and ingredients at the pass, communicate the product and allergen information, and record any decision to withhold an order."
+    ],
+    "scenario": "A guest reports a crustacean allergy after a finfish order has been prepared. The fish and prawns used the same work area earlier. What must happen before releasing the fish?",
+    "feedback": "Hold the order and inform the responsible person. Verify the current ingredients and whether the actual preparation can be shown to meet the venue’s approved cross-contact controls. A finfish label alone cannot establish that. Follow the venue’s safe preparation or refusal procedure and record the decision.",
+    "assessment_evidence": "Collect supplier and recipe references, observed fish and prawn preparation, portion and quality records, cooking checks and the simulated allergen handover.",
+    "practical_rubric": {
+      "safety": "Maintains chilled and allergen controls and withholds any dish when a product-specific cooking check or cross-contact requirement is unresolved.",
+      "criteria": [
+        "Selects appropriate equipment and prepares consistent fish and prawn portions.",
+        "Uses the approved cooking method for each product and documents finished quality and required checks.",
+        "Verifies ingredient and allergen information and communicates a clear release or hold decision."
+      ]
+    },
+    "reassessment": "Repeat the missed preparation, cooking check or allergen handover with agreed suitable products. Preserve both observation records."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",
