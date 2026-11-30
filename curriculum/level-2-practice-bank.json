@@ -1,0 +1,146 @@
+[
+  {
+    "lesson_title": "Stocks and reduction sauces",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A reduced stock tastes too salty before service.",
+    "feedback": "Stop reducing; compare with the unseasoned base and rebalance using a suitable unsalted liquid if the recipe permits.",
+    "assessment_evidence": "Measure starting and finishing volume, demonstrate safe straining, and explain when to season."
+  },
+  {
+    "lesson_title": "Roux and thickened sauces",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A flour-thickened sauce forms lumps as the liquid is added.",
+    "feedback": "Pause the addition, whisk while checking heat and texture, then add the remainder gradually. Evaluate the recovery before serving.",
+    "assessment_evidence": "Prepare two labelled batches; compare consistency at the same temperature and explain the effect of flour quantity."
+  },
+  {
+    "lesson_title": "Emulsified sauces",
+    "level": 2,
+    "status": "draft",
+    "scenario": "The oil pools at the edge of an egg emulsion.",
+    "feedback": "Stop adding oil and diagnose rate, mixing and temperature. Under supervision, rebuild with a fresh approved base and apply its time and temperature controls.",
+    "assessment_evidence": "Demonstrate gradual incorporation, identify the visible fault, and record handling and allergen checks."
+  },
+  {
+    "lesson_title": "Soup production and finishing",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A blended soup throws steam from its lid.",
+    "feedback": "Stop and follow the equipment manufacturer’s hot-liquid limits and approved method before blending again.",
+    "assessment_evidence": "Compare clear and blended portions at equal weights, record yield, and explain the safe blending setup."
+  },
+  {
+    "lesson_title": "Preparing and cooking proteins",
+    "level": 2,
+    "status": "draft",
+    "scenario": "Two protein portions have different thicknesses.",
+    "feedback": "Portion consistently where possible and verify each batch against the validated control. Colour alone does not demonstrate safety.",
+    "assessment_evidence": "Record raw and cooked weights, demonstrate probe hygiene, and explain corrective action for a failed reading."
+  },
+  {
+    "lesson_title": "Poultry portioning",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A learner suggests rinsing a raw chicken before portioning.",
+    "feedback": "Keep the poultry contained and avoid washing it. Explain how splashes can contaminate equipment and ready-to-eat food.",
+    "assessment_evidence": "Locate joints, weigh usable portions and show separation and complete station clean-down."
+  },
+  {
+    "lesson_title": "Meat cuts and braising",
+    "level": 2,
+    "status": "draft",
+    "scenario": "Braising liquid tastes ready while the meat remains firm.",
+    "feedback": "Check the validated cooking control independently of tenderness; continue gently within the recipe and check liquid level and texture.",
+    "assessment_evidence": "Produce consistent portions, record cooking control and yield, and justify the chosen cut."
+  },
+  {
+    "lesson_title": "Fish preparation",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A fish fillet has a line of pin bones before portioning.",
+    "feedback": "Use clean suitable tweezers under supervision, remove the bones without tearing the flesh and recheck before cooking.",
+    "assessment_evidence": "Inspect and portion two fillets consistently; record allergen separation, final quality and cooking controls."
+  },
+  {
+    "lesson_title": "Vegetable cookery and texture",
+    "level": 2,
+    "status": "draft",
+    "scenario": "Roast vegetables brown unevenly on a packed tray.",
+    "feedback": "Compare cut sizes, tray loading and airflow; repeat with a controlled batch and record the change.",
+    "assessment_evidence": "Use equal starting weights, compare outcomes using a common scorecard, and justify the method for service."
+  },
+  {
+    "lesson_title": "Pulses and grains",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A recipe draft substitutes dried kidney beans for canned beans.",
+    "feedback": "Review the supplier and validated preparation instructions before using the substitute. Use the specified canned beans if the required process cannot be assured.",
+    "assessment_evidence": "Compare prepared yields, document the source and process, and explain which variable affected the comparison."
+  },
+  {
+    "lesson_title": "Vegetable menu composition",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A plant-based plate lacks contrast and carries an unverified garnish.",
+    "feedback": "Withhold the garnish until its specification is checked; balance texture and acidity without introducing an unverified ingredient.",
+    "assessment_evidence": "Plate two equal portions, explain the role of each component, and document ingredient checks."
+  },
+  {
+    "lesson_title": "Shortcrust pastry fundamentals",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A tart shell shrinks away from the sides.",
+    "feedback": "Compare dough handling, rest and lining technique; avoid stretching when lining and retest one change at a time.",
+    "assessment_evidence": "Weigh and label batches, compare shrinkage and texture, and record the wheat and milk checks."
+  },
+  {
+    "lesson_title": "Bread fermentation",
+    "level": 2,
+    "status": "draft",
+    "scenario": "Dough has barely risen after the timetable estimate.",
+    "feedback": "Check dough condition and the proving environment against the recipe. Adjust the schedule using observable readiness cues.",
+    "assessment_evidence": "Log time, temperature and volume cues for each stage and explain how these inform service planning."
+  },
+  {
+    "lesson_title": "Choux pastry",
+    "level": 2,
+    "status": "draft",
+    "scenario": "The last portion of egg makes choux batter too loose.",
+    "feedback": "Add beaten egg gradually and stop at the recipe's piping consistency. Record how the panade affected the amount required.",
+    "assessment_evidence": "Pipe equal pieces, evaluate expansion and structure, and relate the result to texture before baking."
+  },
+  {
+    "lesson_title": "Custards and desserts",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A custard begins to grain after the heat increases.",
+    "feedback": "Remove it from direct heat, assess whether the recipe's quality and safety controls were met, and seek supervisor approval before serving or remaking.",
+    "assessment_evidence": "Record time and temperature checks and compare smoothness between controlled samples."
+  },
+  {
+    "lesson_title": "Managing allergen orders",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A guest asks about a garnish after the kitchen has started an allergen order.",
+    "feedback": "Pause preparation and verify the garnish against the current specification. Confirm the updated instruction at handover.",
+    "assessment_evidence": "Simulate an order with a changed garnish; demonstrate verification, clean preparation and documented handover."
+  },
+  {
+    "lesson_title": "Ingredient specifications and substitutions",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A replacement supplier product has the same name but a different ingredient label.",
+    "feedback": "Hold use until the current specification is reviewed and the recipe and service information are updated.",
+    "assessment_evidence": "Version two mock specifications, mark the changed recipe components, and demonstrate the service team briefing."
+  },
+  {
+    "lesson_title": "Allergen communication drill",
+    "level": 2,
+    "status": "draft",
+    "scenario": "A server and chef interpret an allergy ticket differently.",
+    "feedback": "Pause service and read back the exact request with the responsible person. Decline the order if safe preparation cannot be assured.",
+    "assessment_evidence": "Demonstrate closed-loop confirmation and record when and why a simulated order could not be served."
+  }
+]

@@ -2,3 +2,10 @@
 The three JSON files contain 50 draft lessons (17/18/15). Each row contains level, module, title, objectives, equipment, ingredients, method, commonMistakes, practical, knowledgeChecks and status. Knowledge checks are formative open questions, not private graded question-bank entries.
 Before importing, review food safety, recipes, allergens and teaching quality. References for review: https://www.food.gov.uk/business-guidance/safer-food-better-business and https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses.
 Map level to category and module to existing module slug. Match existing lessons by reviewed ID/title and preserve their IDs, progress, catalogue and certificate records. Do not blindly insert duplicates. Fresh databases lack three original starter lessons; importer must handle both cases. Store structured fields separately or render into existing steps JSON with headings; preview and validate before publishing. New content remains draft. No hosted import or migration is authorised.
+
+## Owner review resources
+
+Serve the repository root locally over HTTP, for example with `python -m http.server --bind 127.0.0.1`, and open `/review/level-1-interactive.html` or `/review/level-2-practice.html`. These pages read the repository drafts directly. The membership build excludes the review pages and practice answers.
+
+- `level-1-practical-review.json` adds observation criteria, a stop condition and follow-up revision for all 17 lessons.
+- `level-2-practice-bank.json` adds a kitchen decision, suggested response and practical evidence prompt for each of the 18 intermediate lessons. Draft a response before opening the suggested response. Draft responses last for the current page session.

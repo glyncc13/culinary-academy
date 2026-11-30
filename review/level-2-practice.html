@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Culinary Academy — Level 2 practice review</title>
+<style>
+body{margin:0;background:#f7f5ef;color:#182c24;font:1rem/1.6 system-ui}
+header{background:#214b39;color:white;padding:1.25rem}main{max-width:58rem;margin:auto;padding:1rem}
+article{background:white;border:1px solid #d9dfd6;border-radius:.75rem;padding:1rem;overflow-wrap:anywhere}
+a{color:#214b39}header a{color:white}select,textarea,button{box-sizing:border-box;font:inherit;max-width:100%}
+select,textarea{display:block;margin:.5rem 0 1rem}textarea{width:100%}summary{cursor:pointer}
+:focus-visible{outline:3px solid #a06418;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><h1>Level 2 practice review</h1><a href="level-1-interactive.html">Level 1 review</a></header>
+<main>
+<p>Draft for review. Practise decisions here and demonstrate the technique in a supervised kitchen.</p>
+<label>Lesson <select id="lessonChoice"></select></label>
+<p id="status" role="status"></p>
+<article id="practice"></article>
+</main>
+<script type="module">
+const choice=document.getElementById('lessonChoice');
+const practice=document.getElementById('practice');
+const status=document.getElementById('status');
+const add=(parent,tag,text)=>{
+  const element=document.createElement(tag);
+  if(text!==undefined)element.textContent=text;
+  parent.append(element);
+  return element;
+};
+const load=async name=>{
+  const response=await fetch('../curriculum/'+name+'.json');
+  if(!response.ok)throw Error('Review file unavailable');
+  return response.json();
+};
+const responses=new Map();
+try{
+  const [lessons,bank]=await Promise.all([load('level-2'),load('level-2-practice-bank')]);
+  const cases=new Map(bank.map(entry=>[entry.lesson_title,entry]));
+  for(const lesson of lessons)choice.add(new Option(lesson.title,lesson.title));
+  const render=()=>{
+    const lesson=lessons.find(entry=>entry.title===choice.value);
+    const activity=cases.get(lesson.title);
+    practice.replaceChildren();
+    const heading=add(practice,'h2',lesson.title);
+    heading.tabIndex=-1;
+    add(practice,'h3','Learning objectives');
+    const objectives=add(practice,'ul');
+    for(const text of lesson.objectives)add(objectives,'li',text);
+    add(practice,'h3','Practical task');
+    add(practice,'p',lesson.practical);
+    add(practice,'h3','Kitchen decision');
+    add(practice,'p',activity.scenario);
+    const label=add(practice,'label','Your response');
+    const response=add(label,'textarea');
+    response.rows=4;
+    response.value=responses.get(lesson.title)??'';
+    response.oninput=()=>responses.set(lesson.title,response.value);
+    const feedback=add(practice,'details');
+    add(feedback,'summary','Reveal suggested response');
+    add(feedback,'p',activity.feedback);
+    add(practice,'h3','Evidence to collect');
+    add(practice,'p',activity.assessment_evidence);
+    return heading;
+  };
+  choice.onchange=()=>render().focus();
+  render();
+}catch(error){
+  status.textContent='Review materials could not load. Serve the repository folder over HTTP and try again.';
+  throw error;
+}
+</script>
+</body>
+</html>

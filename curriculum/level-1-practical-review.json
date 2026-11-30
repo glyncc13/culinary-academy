@@ -1,0 +1,206 @@
+[
+  {
+    "lesson_title": "Kitchen hygiene fundamentals",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Inspect clean protective clothing",
+      "Watch complete handwashing and drying",
+      "Ask the learner to explain when hands must be washed again"
+    ],
+    "stop": "Handwashing facilities are unusable or a contamination hazard remains",
+    "revision": "Mark three points in a mock shift when handwashing is needed."
+  },
+  {
+    "lesson_title": "Preventing cross-contamination",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Identify raw and ready-to-eat zones",
+      "Trace an equipment transfer",
+      "Explain what to isolate and who to tell"
+    ],
+    "stop": "Raw food or equipment contacts ready-to-eat food",
+    "revision": "Redraw the station with a separate clean route for ready-to-eat items."
+  },
+  {
+    "lesson_title": "Personal hygiene and illness reporting",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Describe immediate reporting",
+      "Explain when a manager can assess return",
+      "Demonstrate handwashing"
+    ],
+    "stop": "The learner proposes handling food while symptomatic",
+    "revision": "Practise reporting symptoms and explain when the usual exclusion period starts."
+  },
+  {
+    "lesson_title": "Temperature monitoring",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check probe readiness",
+      "Observe hygienic measurement and timing",
+      "Record the limit, result and corrective action"
+    ],
+    "stop": "A failed or unverified cooking check is treated as a pass",
+    "revision": "Compare a valid timed reading with an isolated spot reading and explain the difference."
+  },
+  {
+    "lesson_title": "Cleaning and disinfection",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Remove debris before disinfecting",
+      "Check the product label and required contact time",
+      "Record completion"
+    ],
+    "stop": "Chemicals are mixed or food remains exposed in the cleaning area",
+    "revision": "Write the surface, product, dilution, contact time and rinse requirements for one station."
+  },
+  {
+    "lesson_title": "Knife skills and safety",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check board stability before cutting",
+      "Observe the guiding hand and blade control",
+      "Check safe storage after use"
+    ],
+    "stop": "The board moves or fingers enter the blade path",
+    "revision": "Practise the grip on a stable board with a soft vegetable before repeating the cut."
+  },
+  {
+    "lesson_title": "Precision vegetable cuts",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Observe how the first flat face is formed",
+      "Compare dimensions against the agreed target",
+      "Record how suitable trim can be used"
+    ],
+    "stop": "The learner cuts an unstable piece without repositioning it",
+    "revision": "Measure three pieces and explain how size differences affect cooking."
+  },
+  {
+    "lesson_title": "Knife selection and maintenance",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Identify the right tool for the job",
+      "Check condition before use",
+      "Observe carrying and storage under workplace rules"
+    ],
+    "stop": "A damaged blade is used or sharpening starts unsupervised",
+    "revision": "Match three knives to a task and explain which damage requires removal from use."
+  },
+  {
+    "lesson_title": "Vegetable preparation and yield",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Record purchasing and usable weights",
+      "Check the yield calculation",
+      "Distinguish usable trim from waste"
+    ],
+    "stop": "Unsuitable or contaminated trim is retained for food",
+    "revision": "Calculate usable yield from 800 g purchased and 620 g usable."
+  },
+  {
+    "lesson_title": "Mise en place",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check the recipe and ingredient specifications",
+      "Observe task order and labelling",
+      "Check the station against the recipe before cooking"
+    ],
+    "stop": "An ingredient of uncertain identity or allergen status is used",
+    "revision": "Make a three-column list for equipment, ingredients and checks."
+  },
+  {
+    "lesson_title": "Planning a preparation list",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check cover and portion calculations",
+      "Identify dependencies and handover times",
+      "Include capacity for cooling and safe storage"
+    ],
+    "stop": "The plan relies on cooling beyond the validated workplace controls",
+    "revision": "Move a delayed delivery on the schedule and explain which jobs must change."
+  },
+  {
+    "lesson_title": "Weighing and recipe scaling",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check the scaling factor and units",
+      "Observe taring before weighing",
+      "Check pan capacity and proposed batches"
+    ],
+    "stop": "A conversion or scaling error is carried into production",
+    "revision": "Explain why seasoning and cooking time need a separate check after quantity scaling."
+  },
+  {
+    "lesson_title": "Receiving and storing ingredients",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Match order, product label and date",
+      "Compare the reading with the applicable acceptance limit",
+      "Record acceptance or quarantine"
+    ],
+    "stop": "The delivery is accepted despite an unresolved safety issue",
+    "revision": "Write a rejection note with product, result, reason and next action."
+  },
+  {
+    "lesson_title": "Essential cooking methods",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Use comparable portions",
+      "Identify how heat reaches the food in each method",
+      "Compare results against the same quality criteria"
+    ],
+    "stop": "Steam or hot trays are handled unsafely",
+    "revision": "Choose one method for texture and one for batch capacity and explain the trade-offs."
+  },
+  {
+    "lesson_title": "Egg cookery",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check eggs and control shell cross-contact",
+      "Observe texture and recipe compliance",
+      "Check clean-down and service timing"
+    ],
+    "stop": "Raw egg contaminates a ready-to-eat item or the approved cooking control is missed",
+    "revision": "Explain why the same egg recipe may not suit every group of diners."
+  },
+  {
+    "lesson_title": "Rice and pasta",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Weigh dry and cooked portions",
+      "Explain the cooling and storage control for leftovers",
+      "Record yield and texture separately"
+    ],
+    "stop": "Cooked rice is left at room temperature outside the approved procedure",
+    "revision": "Plan what to do with a surplus batch before it finishes cooking."
+  },
+  {
+    "lesson_title": "Soups and simple dishes",
+    "level": 1,
+    "status": "draft",
+    "observe": [
+      "Check knife cuts and stock specification",
+      "Observe safe tasting and seasoning",
+      "Compare portion weights with the intended yield"
+    ],
+    "stop": "An allergen is unverified or a used tasting spoon returns to the pot",
+    "revision": "Write one correction for uneven portions and one for a soup that is too salty."
+  }
+]

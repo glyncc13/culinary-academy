@@ -24,3 +24,47 @@ for(const [level,count] of [[1,17],[2,18],[3,15]]){
   }
  });
 }
+
+const readCurriculum = name => require('../curriculum/' + name + '.json');
+
+function matchesLessons(records, level) {
+  const lessons = readCurriculum('level-' + level);
+  assert.deepEqual(records.map(row => row.lesson_title).sort(), lessons.map(row => row.title).sort());
+  assert.ok(records.every(row => row.level === level));
+}
+
+test('every Level 1 lesson maps to a distinct presenter video', () => {
+  const videos = readCurriculum('level-1-video-review-manifest');
+  matchesLessons(videos, 1);
+  assert.equal(new Set(videos.map(row => row.video_id)).size, 17);
+  for (const row of videos) assert.match(row.video_id, /^[a-f0-9]{32}$/);
+});
+
+test('draft practice resources cover every Level 1 and Level 2 lesson', () => {
+  const practical = readCurriculum('level-1-practical-review');
+  matchesLessons(practical, 1);
+  for (const row of practical) {
+    assert.equal(row.status, 'draft');
+    assert.equal(row.observe.length, 3);
+    assert.ok([...row.observe, row.stop, row.revision].every(value => typeof value === 'string' && value.trim()));
+  }
+  const scenarios = readCurriculum('level-2-practice-bank');
+  matchesLessons(scenarios, 2);
+  for (const row of scenarios) {
+    assert.equal(row.status, 'draft');
+    assert.ok([row.scenario, row.feedback, row.assessment_evidence].every(value => typeof value === 'string' && value.trim()));
+  }
+});
+
+test('the Level 1 review can load five formative questions for each lesson', () => {
+  const questions = readCurriculum('level-1-formative-bank');
+  for (const lesson of readCurriculum('level-1')) {
+    const group = questions.filter(question => question.lesson_title === lesson.title);
+    assert.equal(group.length, 5, lesson.title);
+    assert.equal(new Set(group.map(question => question.prompt)).size, 5, lesson.title);
+    for (const question of group) {
+      assert.ok(Number.isInteger(question.correct_index) && question.options[question.correct_index]);
+      assert.ok(question.feedback.trim());
+    }
+  }
+});

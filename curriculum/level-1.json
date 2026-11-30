@@ -48,7 +48,7 @@
       "Plan separate storage with raw food below ready-to-eat food",
       "Allocate dedicated equipment",
       "Prepare ready-to-eat items away from raw food",
-      "Clean and disinfect surfaces according to product instructions",
+      "Clean the surfaces first, then disinfect using the product’s dilution, contact time and rinse instructions",
       "Report suspected contamination and isolate affected food"
     ],
     "commonMistakes": [
@@ -110,7 +110,7 @@
       "Verify probe accuracy by approved procedure",
       "Clean and disinfect probe",
       "Measure thickest part away from bone",
-      "Compare with validated limit such as 70°C for 2 minutes or equivalent",
+      "Check the approved time and temperature combination. If the validated control is 70°C for 2 minutes, record both the temperature and holding time",
       "Record result and isolate or continue cooking if required",
       "Clean probe again"
     ],
@@ -495,7 +495,7 @@
       "Cook rice and pasta separately to instructions",
       "Check texture and drain where appropriate",
       "Serve promptly or cool rapidly using validated workplace procedure",
-      "Record storage and reheating controls"
+      "Label and record the storage and reheating controls for each batch, including the workplace procedure for cooked rice"
     ],
     "commonMistakes": [
       "Leaving cooked rice at room temperature",

@@ -1,0 +1,80 @@
+const {chromium, devices} = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const lessons = require('../curriculum/level-1.json');
+const videos = require('../curriculum/level-1-video-review-manifest.json');
+const origin = 'http://academy.test';
+
+async function run() {
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+  try {
+    for (const device of ['Desktop Chrome', 'Pixel 5']) {
+      const context = await browser.newContext(devices[device]);
+      try {
+        await context.route('**/*', async route => {
+          const url = new URL(route.request().url());
+          if (url.origin !== origin || !/^\/(review\/[a-z0-9-]+\.html|curriculum\/[a-z0-9-]+\.json)$/.test(url.pathname)) {
+            return route.abort();
+          }
+          const file = path.join(root, url.pathname);
+          return route.fulfill({path: file});
+        });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(origin + '/review/level-1-interactive.html');
+        const heading = page.locator('#lesson h2');
+        await heading.waitFor();
+        const menu = page.locator('#menu button');
+        assert.equal(await menu.count(), 17);
+        for (const [i, lesson] of lessons.entries()) {
+          await menu.nth(i).press('Enter');
+          assert.equal(await heading.textContent(), lesson.title);
+          assert.equal(await heading.evaluate(element => element === document.activeElement), true);
+          assert.equal(await page.getByRole('link', {name: /Review presenter video/}).getAttribute('href'),
+            'https://app.heygen.com/videos/' + videos.find(video => video.lesson_title === lesson.title).video_id);
+          assert.equal(await page.locator('#lesson input[type=radio]').count(), 15);
+          assert.equal(await page.getByText('Practical observation and feedback').isVisible(), true);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        }
+
+        await menu.first().press('Enter');
+        const sequence = page.getByRole('group', {name: 'Arrange the method in order'});
+        await sequence.getByRole('button', {name: lessons[0].method[0], exact: true}).click();
+        assert.equal(await sequence.locator('ol li').count(), 1);
+        await sequence.getByRole('button', {name: 'Undo last step'}).press('Enter');
+        assert.equal(await sequence.locator('ol li').count(), 0);
+        await page.getByRole('radio', {name: 'Put on gloves without washing'}).check();
+        await page.getByRole('button', {name: 'Learning dashboard & revision'}).press('Enter');
+        await page.getByRole('button', {name: /Kitchen hygiene fundamentals.*to revisit/}).waitFor();
+
+        await page.getByRole('link', {name: 'Level 2 practice review'}).click();
+        const selector = page.getByLabel('Lesson');
+        await page.getByRole('heading', {name: 'Stocks and reduction sauces'}).waitFor();
+        assert.equal(await selector.locator('option').count(), 18);
+        const response = page.getByLabel('Your response');
+        await response.fill('Check the seasoning before reducing further.');
+        await selector.selectOption({label: 'Roux and thickened sauces'});
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/Pause the addition/).waitFor();
+        await selector.selectOption({label: 'Stocks and reduction sauces'});
+        assert.equal(await response.inputValue(), 'Check the seasoning before reducing further.');
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        assert.deepEqual(errors, []);
+        console.log(device + ': all Level 1 lessons and Level 2 practice passed');
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+run().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
