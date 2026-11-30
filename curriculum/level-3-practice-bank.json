@@ -8,7 +8,59 @@
     "assessment_evidence": "Three labelled portions, a before-and-after batch record, and an explanation of the next control to trial.",
     "practical_rubric": {
       "safety": "Verifies and records the approved product control for each batch and withholds portions with an unresolved result.",
-      "criteria": ["Agrees a measurable finish target before starting.", "Controls one trial variable and records the result for each portion.", "Uses the observations to justify a specific finishing adjustment."]
+      "criteria": [
+        "Agrees a measurable finish target before starting.",
+        "Controls one trial variable and records the result for each portion.",
+        "Uses the observations to justify a specific finishing adjustment."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Batch consistency and service timing",
+    "level": 3,
+    "status": "draft",
+    "scenario": "Three mock tickets are due together. One batch will occupy the only pan past the time the pass needs it. How do you reschedule the work?",
+    "feedback": "Work backwards from the agreed handover times, reserve the pan for the bottleneck and stagger preparation or divide batches only where capacity and the approved controls allow. Tell the pass about any revised times.",
+    "assessment_evidence": "A timed plan, three portion records, and a short comparison of planned and actual finish times.",
+    "practical_rubric": {
+      "safety": "Records validated cooking, holding and handover controls for every batch and stops an affected order when a control fails.",
+      "criteria": [
+        "Produces a backward plan with realistic station and equipment capacity.",
+        "Weighs comparable portions and records actual finish times against the plan.",
+        "Identifies a specific source of variation and tests a revised sequence."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Texture and flavour development",
+    "level": 3,
+    "status": "draft",
+    "scenario": "The roasted sample received extra seasoning and tasters preferred it to the steamed sample. What would you change in the next trial?",
+    "feedback": "Repeat with comparable cuts and an agreed seasoning quantity. Evaluate texture at matched serving conditions, then run a separate comparison using measured seasoning or acidity.",
+    "assessment_evidence": "Labelled samples, an observation sheet with comparable criteria, and a recommendation for the next trial.",
+    "practical_rubric": {
+      "safety": "Verifies allergen and tasting controls, and uses separate clean tasting utensils.",
+      "criteria": [
+        "Defines a testable question and controls variables that could obscure the result.",
+        "Records observations on texture and flavour using consistent criteria.",
+        "Explains which conclusion the evidence supports and where uncertainty remains."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Advanced plating",
+    "level": 3,
+    "status": "draft",
+    "scenario": "The first plate is ready before the other two and its sauce spreads beyond the planned shape. How will you adjust the pickup?",
+    "feedback": "Check sauce consistency, measured portion and plate conditions against the brief. Sequence the work so the plates reach the pass together without holding any component outside the approved controls.",
+    "assessment_evidence": "A plate diagram, three portion records, and a timing comparison showing the effect of the change.",
+    "practical_rubric": {
+      "safety": "Verifies each garnish and respects the approved holding and service limits while assembling the plates.",
+      "criteria": [
+        "Defines component weights and a visible layout before plating.",
+        "Reproduces the layout and portions on three plates within the agreed tolerance.",
+        "Explains and tests one change to improve timing or consistency at the pass."
+      ]
     }
   },
   {
@@ -20,7 +72,59 @@
     "assessment_evidence": "A six-dish draft, station load plan, current mock ingredient specifications and one explained revision.",
     "practical_rubric": {
       "safety": "Flags any dish with an unresolved ingredient or allergen specification and withholds it from the proposed service.",
-      "criteria": ["Explains how the six dishes meet the brief and provide meaningful choice.", "Estimates the peak load for each station from the finishing steps.", "Justifies one practical amendment with evidence from the load plan."]
+      "criteria": [
+        "Explains how the six dishes meet the brief and provide meaningful choice.",
+        "Estimates the peak load for each station from the finishing steps.",
+        "Justifies one practical amendment with evidence from the load plan."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Recipe specification development",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A second cook follows your recipe card but makes fewer portions than you did. Where do you look first?",
+    "feedback": "Compare purchase and prepared weights, units, trim assumptions, finished yield and portion size. Observe a second trial and version the card after confirming the cause.",
+    "assessment_evidence": "A versioned draft recipe card, two trial records and a list of changes supported by the observations.",
+    "practical_rubric": {
+      "safety": "Documents allergen specifications and validated process controls, and flags gaps before the recipe is used in service.",
+      "criteria": [
+        "Records exact units, equipment, method, yield and portions so another cook can repeat the recipe.",
+        "Tests the recipe twice and reconciles the measured yield with the stated yield.",
+        "Identifies a correction, gives it a version and explains how it would reach the team."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Seasonality and dietary adaptation",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A seasonal vegetable is unavailable and one of the proposed alternatives changes both cooked yield and an allergen declaration. What must happen before service?",
+    "feedback": "Verify the replacement specification and trial it for yield, texture and cost. Update the affected recipe and allergen information, obtain the required approval and brief the service team before using it.",
+    "assessment_evidence": "Two proposed variants, a comparable yield and cost record, and a documented handover for the selected change.",
+    "practical_rubric": {
+      "safety": "Holds the revised dish until ingredient specifications and allergen information are confirmed.",
+      "criteria": [
+        "Selects two variants that suit the season and the dietary brief.",
+        "Compares texture, usable yield and portion cost against the original.",
+        "Explains the approval and communication steps for the chosen variant."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Menu engineering",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A dish sells 60 portions with £2 ingredient contribution per portion. Another sells 25 portions at £5 per portion. What do the figures tell you about the next menu trial?",
+    "feedback": "The first contributes £120 and the second £125 before labour and overheads. Compare popularity, contribution per portion and total contribution, then check production capacity before proposing a trial.",
+    "assessment_evidence": "A five-dish analysis with the period, units sold, net prices, ingredient costs and a proposed trial with a review measure.",
+    "practical_rubric": {
+      "safety": "Checks that the proposed change preserves verified ingredient specifications, allergen communication and safe station capacity.",
+      "criteria": [
+        "Calculates per-portion and total ingredient contribution accurately using net sales.",
+        "Compares popularity and contribution against a stated benchmark.",
+        "Recommends one change and a measurable way to evaluate it."
+      ]
     }
   },
   {
@@ -32,7 +136,27 @@
     "assessment_evidence": "A weighed trim exercise, a priced recipe card with units, and a recalculation using a different observed yield.",
     "practical_rubric": {
       "safety": "Identifies which trim is suitable for reuse under workplace controls and excludes unsuitable material from usable yield.",
-      "criteria": ["Records purchase and usable weights with consistent units.", "Calculates usable yield and reconciles recipe and portion costs.", "Explains the cost impact of a changed yield without assuming ingredient specifications can be relaxed."]
+      "criteria": [
+        "Records purchase and usable weights with consistent units.",
+        "Calculates usable yield and reconciles recipe and portion costs.",
+        "Explains the cost impact of a changed yield without assuming ingredient specifications can be relaxed."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Gross profit and pricing",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A dish costs £4.20 in ingredients and the target ingredient gross margin is 65%. What net price meets the target, and what do you check before publishing it?",
+    "feedback": "Divide £4.20 by 0.35 to get £12.00 net. Check rounding, applicable VAT treatment, labour and overhead implications, and whether the price fits the menu before publishing.",
+    "assessment_evidence": "Five fictional cost cards, a worked margin calculation and an amended price after one cost changes.",
+    "practical_rubric": {
+      "safety": "Verifies any cost-saving substitution against the ingredient and allergen specification before proposing it for use.",
+      "criteria": [
+        "Separates net sales, ingredient cost, gross profit and gross margin.",
+        "Calculates the target net price and reconciles the resulting margin.",
+        "Explains one pricing decision with reference to more than ingredient margin."
+      ]
     }
   },
   {
@@ -44,7 +168,11 @@
     "assessment_evidence": "A reconciled stock sheet, a variance investigation record and one safe waste-reduction action.",
     "practical_rubric": {
       "safety": "Keeps unsuitable or unverified stock out of usable inventory and records disposition separately.",
-      "criteria": ["Reconciles opening stock, receipts, usage and waste in consistent units.", "Separates the measured variance from possible causes and proposes checks.", "Recommends one prevention measure and a way to monitor its effect."]
+      "criteria": [
+        "Reconciles opening stock, receipts, usage and waste in consistent units.",
+        "Separates the measured variance from possible causes and proposes checks.",
+        "Recommends one prevention measure and a way to monitor its effect."
+      ]
     }
   },
   {
@@ -56,7 +184,59 @@
     "assessment_evidence": "A timed mock briefing, a supervisor observation record and a short action list from the debrief.",
     "practical_rubric": {
       "safety": "Stops the affected order when the allergen instruction or preparation control cannot be confirmed.",
-      "criteria": ["Assigns tasks, owners and escalation points before restarting.", "Uses read-back to verify the changed instruction with the responsible person.", "Records a specific follow-up and checks who will complete it."]
+      "criteria": [
+        "Assigns tasks, owners and escalation points before restarting.",
+        "Uses read-back to verify the changed instruction with the responsible person.",
+        "Records a specific follow-up and checks who will complete it."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Service planning and delegation",
+    "level": 3,
+    "status": "draft",
+    "scenario": "The booking plan shows 40 covers and an equipment fault reduces one station’s capacity. How do you adjust your assignments and timing?",
+    "feedback": "Recalculate the busiest time slots and identify which dishes rely on the affected equipment. Agree a reduced plan or approved alternate workflow, assign named owners and set a readiness check before taking the orders.",
+    "assessment_evidence": "A revised cover plan, a station assignment sheet and a timed readiness briefing.",
+    "practical_rubric": {
+      "safety": "Stops any work that depends on unsafe equipment or falls outside approved process controls.",
+      "criteria": [
+        "Estimates demand by time slot and compares it with station capacity.",
+        "Assigns work and breaks to suitably trained team members with an escalation contact.",
+        "Tests the revised plan at a stated checkpoint and explains a contingency."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Food safety supervision",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A mock cooking log records a result below the validated limit just as the pass asks for the batch. What do you do and what evidence do you retain?",
+    "feedback": "Stop the affected batch and isolate it. Notify the responsible manager and follow the documented procedure for an authorised corrective action or disposal. Retain the original reading, decision, action and verification record.",
+    "assessment_evidence": "A mock incident log, an escalation record and a follow-up check showing how prevention would be verified.",
+    "practical_rubric": {
+      "safety": "Prevents service of the affected batch until a documented decision resolves the failed control.",
+      "criteria": [
+        "Records the failed control, affected batch, time and escalation clearly.",
+        "Distinguishes the authorised action from the later cause investigation.",
+        "Proposes a specific prevention measure and a way to verify its effectiveness."
+      ]
+    }
+  },
+  {
+    "lesson_title": "Coaching and performance",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A learner repeatedly produces uneven cuts. The board is stable and the task is safe. How do you coach without taking over?",
+    "feedback": "Agree the target, watch a short attempt, and describe the particular action that produced variation. Demonstrate one correction, invite the learner to repeat it and compare the new result with the agreed standard.",
+    "assessment_evidence": "An agreed practice goal, two observed attempts, and a feedback note with a review date.",
+    "practical_rubric": {
+      "safety": "Intervenes immediately if the learner’s technique becomes unsafe and resets the task before practice continues.",
+      "criteria": [
+        "States an observable standard and records the starting performance.",
+        "Gives specific feedback and demonstrates one corrective technique.",
+        "Uses the repeat attempt to agree a next action and review point."
+      ]
     }
   }
 ]

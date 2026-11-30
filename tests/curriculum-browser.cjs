@@ -6,6 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const lessons = require('../curriculum/level-1.json');
 const videos = require('../curriculum/level-1-video-review-manifest.json');
+const advanced = require('../curriculum/level-3.json');
 const origin = 'http://academy.test';
 
 async function run() {
@@ -80,7 +81,17 @@ async function run() {
         await rubric.getByText(/Stop and reassess/).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         await page.getByRole('link', {name: 'Level 3 practice review'}).click();
-        await page.getByText('5 of 15 lessons have practice activities ready for review.').waitFor();
+        await page.getByText('15 of 15 lessons have practice activities ready for review.').waitFor();
+        assert.equal(await selector.locator('option').count(), advanced.length);
+        for (const lesson of advanced) {
+          await selector.selectOption({label: lesson.title});
+          const lessonHeading = page.locator('#practice h2');
+          assert.equal(await lessonHeading.textContent(), lesson.title);
+          assert.equal(await lessonHeading.evaluate(element => element === document.activeElement), true);
+          await page.getByText('Practical observation rubric').press('Enter');
+          assert.equal(await page.getByLabel(/^Safety check/).isVisible(), true);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        }
         await selector.selectOption({label: 'Recipe costing and yield'});
         await page.getByText('Reveal suggested response').press('Enter');
         await page.getByText(/£1.20 per plate/).waitFor();

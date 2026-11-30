@@ -14,4 +14,4 @@ The Level 2 practice page also includes a draft observation rubric for every les
 
 The [Level 2 presenter drafts](../docs/WORKED-LESSON-PACKS.md#level-2-presenter-drafts) pair spoken copy and shot notes for all 18 lessons. Confirm recipes, food-safety controls, allergens and accessible visual descriptions during professional review before recording.
 
-The Level 3 pilot at `/review/level-2-practice.html?level=3` uses the same draft review and safety scoring workflow. Its five cases cover controlled cookery, menu development, costing, sustainable stock use and service leadership. Ten Level 3 lessons still need practice case packs.
+The Level 3 review at `/review/level-2-practice.html?level=3` uses the same safety scoring workflow. All 15 draft cases include a kitchen decision, suggested response, practical evidence and a safety-gated rubric. They span advanced cookery, menu development, costing, sustainability and service leadership.

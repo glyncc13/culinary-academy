@@ -98,13 +98,12 @@ test('every Level 2 lesson has one spoken presenter draft and visual direction',
   }
 });
 
-test('Level 3 pilot activities cover all four modules without duplicating lessons', () => {
+test('Level 3 practice activities cover all lessons and all four modules', () => {
   const lessons = new Map(readCurriculum('level-3').map(lesson => [lesson.title, lesson]));
-  const pilot = readCurriculum('level-3-practice-bank');
-  assert.equal(pilot.length, 5);
-  assert.equal(new Set(pilot.map(entry => entry.lesson_title)).size, pilot.length);
-  assert.equal(new Set(pilot.map(entry => lessons.get(entry.lesson_title).module)).size, 4);
-  for (const entry of pilot) {
+  const activities = readCurriculum('level-3-practice-bank');
+  matchesLessons(activities, 3);
+  assert.equal(new Set(activities.map(entry => lessons.get(entry.lesson_title).module)).size, 4);
+  for (const entry of activities) {
     assert.equal(entry.level, 3);
     assert.equal(entry.status, 'draft');
     assert.equal(entry.practical_rubric.criteria.length, 3);
