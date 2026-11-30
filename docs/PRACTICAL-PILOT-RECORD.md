@@ -1,0 +1,43 @@
+# Internal assessment pilot record
+
+Draft reviewer worksheet for Units 702, 703 and 715. Use the [internal practice packs](../curriculum/qualification-practice-packs.json) and the [assessor and IQA guide](ASSESSOR-IQA-GUIDE.md). Hold all learner evidence in the approved evidence channel. Use fictional examples in the local reviewer and cite evidence by reference in this worksheet.
+
+| Record field | Reviewer entry |
+| --- | --- |
+| Pilot reference, pack version or Git commit, unit and date | |
+| Qualified assessor or chef, internal quality assurer, and venue | |
+| Agreed equipment, time, tolerance and approved adjustments | |
+| Safety or conduct gate, observed action, and escalation reference | |
+| Criterion ratings and sample evidence references | |
+| Learner feedback and reassessment agreed | |
+| Reviewer recommendation, actions, owners and due dates | |
+| Internal quality assurance review, decision date and closure evidence | |
+
+## Unit 702 employability pilot
+
+- Use two fictional vacancy briefs and one fictional applicant profile. Check that the mock briefing, development plan, application and interview each produce observable evidence.
+- Ask two reviewers to score the same synthetic submission independently. Compare their rationale for the conduct gate and each criterion. Resolve differences before observing actual learners.
+- Check that the proposed development goal has a measurable outcome and a review point. Record where evidence or role guidance needs to be clearer.
+- Record any handbook criteria and required assessment conditions still uncovered after the pilot.
+
+## Unit 703 workplace health and safety pilot
+
+- Review the floor plan, hazard cards, venue emergency procedures and reporting responsibilities with the competent person before use. Conduct the exercise as a tabletop simulation.
+- Sample identification of hazards, control priorities, signage or PPE, and the response to a fictional incident. Check that learners can distinguish internal reporting from a decision on statutory reporting.
+- Stop the exercise if the setup invites unsafe action. Record gaps in the scenario, range or observed evidence and agree a correction. [HSE catering risk guidance](https://www.hse.gov.uk/catering/risk.htm) · [HSE catering responsibilities](https://www.hse.gov.uk/pubns/cais25.pdf)
+
+## Unit 715 product and recipe review
+
+Record a recipe reference for each proposed product before scheduling a kitchen pilot. The examples below provide an initial comparison across distinct methods. Review the wider product, preparation, cooking and finishing range in the handbook. [City & Guilds handbook v1.6, Unit 715](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)
+
+| Product | Method to observe | Recipe ID and version | Yield and tolerance | Allergen and safety controls | Chef decision and date |
+| --- | --- | --- | --- | --- | --- |
+| Shortbread biscuits | Approved shortbread mixing and portioning method | | | | |
+| Creamed cake | Creaming, baking check and suitable finish | | | | |
+| Whisked sponge | Whisking, folding, baking check and suitable finish | | | | |
+
+Check the oven and cooling capacity, how scaled batches fit the equipment, and the approved cooling and storage controls. Observe each product to verify that the instructions, evidence prompts and rubric agree. Record any additional product or method needed before claiming wider coverage.
+
+## Pilot close
+
+Record one outcome for each pack: usable for internal practice, amend and re-pilot, or hold. Log the reasons and actions above, preserve earlier decisions, and refer safety or assessment concerns for independent review. The regulated assessment remains subject to the awarding organisation’s requirements and the approved centre’s procedures.

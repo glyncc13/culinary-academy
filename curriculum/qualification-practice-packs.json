@@ -35,6 +35,40 @@
     "reassessment": "Use a different fictional role brief. Retain the first observation and ask the learner to repeat only the incomplete elements under the agreed internal reassessment plan."
   },
   {
+    "unit": 703,
+    "lesson_title": "Managing workplace risks in a kitchen",
+    "status": "draft",
+    "objectives": [
+      "Explain how the employer, supervisor and worker contribute to safe working.",
+      "Identify workplace hazards and choose controls in priority order.",
+      "Demonstrate safe escalation, emergency communication and incident recording in a tabletop exercise."
+    ],
+    "practical": "Complete a simulated kitchen walk-through, risk assessment and incident handover. Use a printed floor plan and hazard cards. Do not introduce real hazards or activate emergency equipment.",
+    "resources": [
+      "Draw a mock kitchen with a delivery route, preparation area, cookline, washing area and marked exit. Use a blank risk assessment and a fictional incident log.",
+      "Prepare cards for a wet walkway, an obstructed exit, a heavy delivery, a damaged appliance lead, a cleaning chemical with an unclear label and a worker reporting sore skin. Use the venue’s reviewed local procedure for first aid, evacuation and reporting.",
+      "Agree who acts as supervisor and first-aid contact in the simulation. Allow about 45 minutes for practice and debrief."
+    ],
+    "tasks": [
+      "For each card, identify who could be harmed and how. Explain what the worker should report and what the supervisor or employer needs to arrange.",
+      "Prioritise the hazards. For three of them, propose a control that removes or reduces the risk, an owner and a check that the control works. Explain any remaining PPE or signage needs.",
+      "Run a tabletop incident with a colleague reporting an injury near the obstructed exit. Describe how you would stop affected work, summon appropriate help and follow the local emergency procedure.",
+      "Complete the fictional incident record with observable facts, time, location and action. Explain who decides whether statutory reporting applies and agree a follow-up check."
+    ],
+    "scenario": "A colleague slips near the pot wash during service and the nearest exit route is partly blocked by a delivery. How do you prioritise your response?",
+    "feedback": "Stop people entering the affected area, summon the designated first aider and inform the person responsible for the shift. Keep the emergency route clear without creating further risk. Follow the local procedure for any wider response. Record the facts and corrective actions. A designated responsible person determines whether external reporting is required.",
+    "assessment_evidence": "Collect the marked hazard plan, a prioritised risk assessment, a simulated emergency handover and the fictional incident record. Use only synthetic information.",
+    "practical_rubric": {
+      "safety": "Stops unsafe activity, calls for appropriate help and follows the local emergency procedure. Does not handle damaged equipment, chemicals or a simulated casualty during the tabletop exercise.",
+      "criteria": [
+        "Identifies significant hazards and who could be harmed, and distinguishes worker and management responsibilities.",
+        "Prioritises controls, identifies appropriate signs or PPE where needed, and records an owner and verification check.",
+        "Makes a clear simulated escalation and completes a factual incident record and follow-up."
+      ]
+    },
+    "reassessment": "Use a different combination of hazard cards and a new fictional incident. Observe the missed criterion again and keep both records for the internal pilot."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",
