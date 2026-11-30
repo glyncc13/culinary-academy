@@ -126,3 +126,17 @@ test('the 7100-12 planning crosswalk covers each mandatory unit and references e
   }
   assert.ok(fs.existsSync(path.join(__dirname, '../docs/ASSESSOR-IQA-GUIDE.md')));
 });
+
+test('internal bridge packs include instructions, observation criteria and reassessment for units 702 and 715', () => {
+  const packs = readCurriculum('qualification-practice-packs');
+  assert.deepEqual(packs.map(pack => pack.unit), [702, 715]);
+  for (const pack of packs) {
+    assert.equal(pack.status, 'draft');
+    assert.equal(pack.practical_rubric.criteria.length, 3);
+    assert.ok(pack.objectives.length >= 3 && pack.resources.length >= 2 && pack.tasks.length >= 3);
+    const text = [pack.lesson_title, pack.practical, pack.scenario, pack.feedback, pack.assessment_evidence,
+      pack.reassessment, pack.practical_rubric.safety, ...pack.practical_rubric.criteria,
+      ...pack.objectives, ...pack.resources, ...pack.tasks];
+    assert.ok(text.every(item => typeof item === 'string' && item.trim()), pack.unit);
+  }
+});

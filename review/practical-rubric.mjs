@@ -5,10 +5,10 @@ export const ratings = [
   '3 — Consistent and independent',
 ];
 
-export function practicalOutcome(safety, scores) {
+export function practicalOutcome(safety, scores, gateLabel = 'safety check') {
   if (safety === 'stop') return 'Stop and reassess after remediation.';
   if (safety !== 'met' || scores.length !== 3 || scores.some(score => !Number.isInteger(score) || score < 0 || score > 3)) {
-    return 'Record the safety check and every observation to see an outcome.';
+    return 'Record the ' + gateLabel + ' and every observation to see an outcome.';
   }
   return scores.every(score => score >= 2)
     ? 'Draft outcome: competent on this observation.'

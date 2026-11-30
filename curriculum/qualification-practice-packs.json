@@ -1,0 +1,70 @@
+[
+  {
+    "unit": 702,
+    "lesson_title": "Preparing for a kitchen role",
+    "status": "draft",
+    "objectives": [
+      "Compare two hospitality roles and explain which responsibilities suit a fictional applicant.",
+      "Demonstrate professional presentation, conduct and communication in a mock kitchen briefing.",
+      "Use feedback to make a skills development plan and prepare a tailored application and interview."
+    ],
+    "practical": "Prepare an application and complete a mock shift briefing and interview for a fictional commis chef vacancy.",
+    "resources": [
+      "Fictional vacancy A: commis chef, supervised prep, stock rotation, clean-down and communication during service.",
+      "Fictional vacancy B: kitchen assistant, deliveries, dishwashing, hygiene checks and a timed handover.",
+      "Use a fictional candidate profile, a clean uniform or workplace-approved equivalent, and a blank development plan. Allow about 75 minutes as an internal practice guide."
+    ],
+    "tasks": [
+      "Compare the duties, required skills and progression routes for both roles. Choose one and explain the fit using two examples of fictional experience.",
+      "Take part in a mock pre-service briefing. Demonstrate appropriate presentation, listen to the task instruction, and read back the priority and escalation point.",
+      "Identify one skill gap after the briefing. Set a measurable development goal, practice activity, support contact and review date.",
+      "Prepare a short CV and supporting statement for the chosen vacancy, then complete a mock interview. Use examples of teamwork and safe working and ask one relevant question."
+    ],
+    "scenario": "The fictional vacancy asks for experience with stock rotation. The candidate has only practised it under supervision. How should the application and interview describe that experience?",
+    "feedback": "State what the candidate did, the supervision received and the result. Explain how they would check the workplace procedure and who they would ask for support. Use this as an example in the interview and include independent stock rotation as a development goal if it is appropriate.",
+    "assessment_evidence": "Retain the role comparison, fictional CV and statement, development plan, and assessor notes from the briefing and mock interview. Use invented names and contact details throughout.",
+    "practical_rubric": {
+      "gate_label": "Professional conduct check",
+      "safety": "Uses fictional personal details and represents training and experience accurately. Stops if a simulated briefing instruction would compromise safe working.",
+      "criteria": [
+        "Compares both roles, observes the agreed conduct standard in the briefing, and links the chosen role to relevant examples.",
+        "Identifies a specific skills gap and proposes measurable practice, support and a review date.",
+        "Tailors the fictional application and gives clear, evidence-based answers in the mock interview."
+      ]
+    },
+    "reassessment": "Use a different fictional role brief. Retain the first observation and ask the learner to repeat only the incomplete elements under the agreed internal reassessment plan."
+  },
+  {
+    "unit": 715,
+    "lesson_title": "Producing biscuits, cakes and sponges",
+    "status": "draft",
+    "objectives": [
+      "Plan ingredient scaling, equipment and oven capacity for three product types.",
+      "Demonstrate distinct preparation methods, monitor baking and assess readiness using the approved recipes.",
+      "Finish, portion and present consistently, with safe storage and clear allergen information."
+    ],
+    "practical": "Produce shortbread biscuits, a creamed cake and a whisked sponge in a supervised kitchen using three approved recipe cards.",
+    "resources": [
+      "Use the centre’s approved recipes and current specifications. Typical ingredients include flour, butter, sugar and eggs. Verify any filling, garnish or substitution before use.",
+      "Prepare scales, bowls, the approved mixing tools, trays or tins, lining, cooling racks and a suitable oven. Agree product tolerances and a practice timetable with the supervisor before starting."
+    ],
+    "tasks": [
+      "Read the three recipes and create a backward plan from the agreed handover. Check oven and cooling capacity and calculate one scaled batch with consistent units.",
+      "Prepare the shortbread, creamed cake and whisked sponge. Demonstrate the distinct mixing techniques and record ingredient condition, preparation checks, baking observations and corrective action.",
+      "Cool and finish each product safely. Check portion count, weights and visible consistency against the brief. Label and store under the approved procedure.",
+      "Explain one difference in texture between the products, identify a likely process cause for one fault and choose one change for a repeat trial."
+    ],
+    "scenario": "Your sponge recipe yields eight portions and uses 160 g of flour. You need twelve portions, but scaling may exceed the tin’s approved capacity. What do you do?",
+    "feedback": "The scale factor is 12 ÷ 8 = 1.5, giving 240 g flour. Scale the other ingredients using the approved recipe. Check the required batter depth and capacity with your supervisor and divide across suitable tins or batches if needed. Review timing and checks for the resulting batch sizes.",
+    "assessment_evidence": "Collect the scaled recipe, production plan, observed mixing methods, baking and storage record, yield and portion results, and finish comparison across all three products.",
+    "practical_rubric": {
+      "safety": "Verifies current ingredient and allergen specifications, handles hot equipment safely and follows the approved baking, cooling and storage controls.",
+      "criteria": [
+        "Scales the specified batch accurately and plans the required tools, oven and cooling capacity.",
+        "Demonstrates the three recipe methods and records appropriate baking checks and a justified adjustment.",
+        "Finishes and presents three consistent products, checks portion yield and explains a documented texture or quality difference."
+      ]
+    },
+    "reassessment": "Repeat the incomplete product or criterion using an agreed approved recipe. Record the new attempt separately and compare its result against the original product tolerance."
+  }
+]

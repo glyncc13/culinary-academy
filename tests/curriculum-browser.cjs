@@ -99,6 +99,21 @@ async function run() {
         assert.equal(await page.locator('details').filter({has: page.getByText('Practical observation rubric')})
           .getByRole('combobox').count(), 4);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        await page.getByRole('link', {name: 'Qualification practice packs'}).click();
+        await page.getByText('2 internal packs available.').waitFor();
+        assert.equal(await selector.locator('option').count(), 2);
+        await page.getByText('Practical observation rubric').press('Enter');
+        const conduct = page.getByLabel(/^Professional conduct check/);
+        await conduct.selectOption('stop');
+        await page.getByText(/Stop and reassess/).waitFor();
+        await selector.selectOption({label: 'Producing biscuits, cakes and sponges'});
+        await page.getByText('Benchmark unit 715 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/240 g flour/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        assert.equal(await page.getByLabel(/^Safety check/).isVisible(), true);
+        assert.equal(await page.getByRole('heading', {name: 'Reassessment'}).isVisible(), true);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         assert.deepEqual(errors, []);
         console.log(device + ': Level 1, 2 and 3 review checks passed');
       } finally {

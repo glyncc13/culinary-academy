@@ -15,7 +15,7 @@ select,textarea{display:block;margin:.5rem 0 1rem}textarea{width:100%}summary{cu
 </style>
 </head>
 <body>
-<header><h1 id="reviewTitle">Level 2 practice review</h1><nav aria-label="Curriculum reviews"><a href="level-1-interactive.html">Level 1 review</a> · <a id="otherReview" href="?level=3">Level 3 practice review</a></nav></header>
+<header><h1 id="reviewTitle">Level 2 practice review</h1><nav aria-label="Curriculum reviews"><a href="level-1-interactive.html">Level 1 review</a> · <a id="otherReview" href="?level=3">Level 3 practice review</a> · <a id="packReview" href="?packs=1">Qualification practice packs</a></nav></header>
 <main>
 <p>Draft for review. Practise decisions here and demonstrate the technique in a supervised kitchen.</p>
 <label>Lesson <select id="lessonChoice"></select></label>
@@ -38,8 +38,15 @@ const load=async name=>{
   if(!response.ok)throw Error('Review file unavailable');
   return response.json();
 };
-const level=new URLSearchParams(location.search).get('level')==='3'?3:2;
-const reviewTitle='Level '+level+' practice review';
+const params=new URLSearchParams(location.search);
+const packMode=params.get('packs')==='1';
+const level=params.get('level')==='3'?3:2;
+const reviewTitle=packMode?'Qualification practice packs':'Level '+level+' practice review';
+document.getElementById('packReview').hidden=packMode;
+if(packMode){
+  document.querySelector('main > p').textContent='Internal practice materials. Use fictional records and a supervised kitchen where applicable.';
+}
+
 document.title='Culinary Academy — '+reviewTitle;
 document.getElementById('reviewTitle').textContent=reviewTitle;
 const otherReview=document.getElementById('otherReview');
@@ -53,10 +60,10 @@ function renderRubric(parent,rubric,lessonTitle){
   add(panel,'summary','Practical observation rubric');
   add(panel,'p','Reviewer practice only. Ratings stay in this page session and do not issue a qualification.');
   const state=observations.get(lessonTitle)??{safety:'',scores:rubric.criteria.map(()=>NaN)};
-  const safetyLabel=add(panel,'label','Safety check');
+  const safetyLabel=add(panel,'label',rubric.gate_label??'Safety check');
   add(safetyLabel,'span',' — '+rubric.safety);
   const safety=add(safetyLabel,'select');
-  for(const [value,label] of [['','Choose an observation'],['met','Safety check met'],['stop','Stop: safety check failed']]){
+  for(const [value,label] of [['','Choose an observation'],['met','Required check met'],['stop','Stop: required check failed']]){
     safety.add(new Option(label,value));
   }
   safety.value=state.safety;
@@ -65,7 +72,7 @@ function renderRubric(parent,rubric,lessonTitle){
   outcome.setAttribute('role','status');
   const update=()=>{
     observations.set(lessonTitle,state);
-    outcome.textContent=practicalOutcome(state.safety,state.scores);
+    outcome.textContent=practicalOutcome(state.safety,state.scores,rubric.gate_label?.toLowerCase());
   };
   safety.onchange=()=>{state.safety=safety.value;update()};
   rubric.criteria.forEach((criterion,index)=>{
@@ -81,10 +88,13 @@ function renderRubric(parent,rubric,lessonTitle){
 }
 
 try{
-  const [curriculum,bank]=await Promise.all([load('level-'+level),load('level-'+level+'-practice-bank')]);
+  const [curriculum,bank]=packMode?await load('qualification-practice-packs').then(packs=>[
+    packs.map(pack=>({...pack,title:pack.lesson_title})),packs,
+  ]):await Promise.all([load('level-'+level),load('level-'+level+'-practice-bank')]);
   const cases=new Map(bank.map(entry=>[entry.lesson_title,entry]));
   const lessons=curriculum.filter(lesson=>cases.has(lesson.title));
-  status.textContent=lessons.length+' of '+curriculum.length+' lessons have practice activities ready for review.';
+  status.textContent=packMode?lessons.length+' internal packs available.':
+    lessons.length+' of '+curriculum.length+' lessons have practice activities ready for review.';
   for(const lesson of lessons)choice.add(new Option(lesson.title,lesson.title));
   const render=()=>{
     const lesson=lessons.find(entry=>entry.title===choice.value);
@@ -97,6 +107,16 @@ try{
     for(const text of lesson.objectives)add(objectives,'li',text);
     add(practice,'h3','Practical task');
     add(practice,'p',lesson.practical);
+    if(packMode){
+      add(practice,'p','Benchmark unit '+lesson.unit+' · Draft internal practice');
+      add(practice,'h3','Resources and setup');
+      const resources=add(practice,'ul');
+      for(const item of lesson.resources)add(resources,'li',item);
+      add(practice,'h3','Instructions');
+      const tasks=add(practice,'ol');
+      for(const task of lesson.tasks)add(tasks,'li',task);
+    }
+
     add(practice,'h3','Kitchen decision');
     add(practice,'p',activity.scenario);
     const label=add(practice,'label','Your response');
@@ -110,6 +130,10 @@ try{
     add(practice,'h3','Evidence to collect');
     add(practice,'p',activity.assessment_evidence);
     renderRubric(practice,activity.practical_rubric,lesson.title);
+    if(packMode){
+      add(practice,'h3','Reassessment');
+      add(practice,'p',lesson.reassessment);
+    }
     return heading;
   };
   choice.onchange=()=>render().focus();
