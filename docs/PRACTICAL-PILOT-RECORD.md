@@ -64,6 +64,11 @@ Observe whether the learner stops a failed release and communicates a safe revis
 - For Unit 709, compare the handling, preparation and cooked quality of the beef and liver. For Unit 711, compare the finfish and prawn methods and verify the simulated crustacean-allergy decision.
 - Record the remaining preparation and product types from the handbook. Extend the pilot only with approved recipes and controls. [City & Guilds handbook v1.6, Units 709 and 711](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)
 
+## Poultry and grain, pasta and egg pilots
+
+- Unit 710 reviewers confirm applicable equipment, raw and cooked separation, coating handling, portion standards and distinct cooking methods before practice. Observe jointing, finish and documented release for both products.
+- Unit 712 reviewers confirm the four recipes, approved cooking and service controls, allergen information and expected yield. Observe the four-product pickup and the delayed rice decision. Record additional range requirements separately. [City & Guilds handbook v1.6, Units 710 and 712](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)
+
 ## Unit 715 product and recipe review
 
 Record a recipe reference for each proposed product before scheduling a kitchen pilot. The examples below provide an initial comparison across distinct methods. Review the wider product, preparation, cooking and finishing range in the handbook. [City & Guilds handbook v1.6, Unit 715](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)

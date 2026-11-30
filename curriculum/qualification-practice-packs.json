@@ -278,6 +278,39 @@
     "reassessment": "Repeat the missed preparation or cookery criterion using an approved comparable batch. Record the new decision alongside the original."
   },
   {
+    "unit": 710,
+    "lesson_title": "Portioning and cooking poultry two ways",
+    "status": "draft",
+    "objectives": [
+      "Check poultry specifications and select cuts for two recipes.",
+      "Demonstrate supervised jointing, portioning and application of a flavouring or coating.",
+      "Compare finished quality and record cooking and release decisions for the two methods."
+    ],
+    "practical": "In a supervised kitchen, joint a whole chicken and prepare two matched portions for each of two approved methods. Use an herb-flavoured oven-roast dish and a coated chicken dish cooked by a second method approved by the chef.",
+    "resources": [
+      "Provide current poultry and coating specifications, approved recipe cards, a stable board, suitable knives, separate raw and cooked equipment and portion scales.",
+      "Agree yield records, portion tolerance, available equipment and the approved cooking and holding checks for each method."
+    ],
+    "tasks": [
+      "Inspect and label the chicken, check chilled storage and keep raw poultry separate without washing it. Locate the joints and portion under supervision.",
+      "Record usable cuts and trim. Apply the agreed flavouring and coating, checking all ingredients. Keep raw-contact coating and tools away from ready-to-eat foods.",
+      "Cook and finish each batch, record the approved checks and compare portion weight, texture and finish. Give the pass a release or hold decision for each batch.",
+      "Complete the approved clean-down and explain one preparation change that could improve portion consistency."
+    ],
+    "scenario": "The coating is evenly browned but a chicken portion has not met the approved cooking check. The other batch is ready. Can both batches go to the pass?",
+    "feedback": "Hold the affected batch and tell the supervisor and pass. Browning alone does not verify cooking. Follow the approved corrective action and record a satisfactory recheck before any affected portions are released. The other batch needs its own satisfactory checks and an appropriate handover.",
+    "assessment_evidence": "Record product and recipe references, observed jointing and portioning, yield and trim, the flavouring and coating checks, both cooking records and a finished-product comparison.",
+    "practical_rubric": {
+      "safety": "Maintains raw poultry separation, controls raw-contact coating and withholds any batch with an unresolved cooking or allergen check.",
+      "criteria": [
+        "Selects and portions suitable cuts and reconciles usable yield and trim.",
+        "Applies the flavouring and coating and uses the separate approved processes to finish consistent portions.",
+        "Compares cooked quality and explains each release decision with documented evidence."
+      ]
+    },
+    "reassessment": "Repeat the missed preparation, cooking or handover criterion using an approved batch and retain both records."
+  },
+  {
     "unit": 711,
     "lesson_title": "Preparing and cooking fish and shellfish",
     "status": "draft",
@@ -309,6 +342,39 @@
       ]
     },
     "reassessment": "Repeat the missed preparation, cooking check or allergen handover with agreed suitable products. Preserve both observation records."
+  },
+  {
+    "unit": 712,
+    "lesson_title": "Finishing rice, pasta, grains and egg dishes",
+    "status": "draft",
+    "objectives": [
+      "Plan separate preparation and finishing methods for rice, pasta, a second grain and an egg dish.",
+      "Produce comparable portions and record cooked yield, texture and release checks.",
+      "Respond safely to a service delay affecting rice or egg dishes."
+    ],
+    "practical": "Produce small supervised batches of plain rice, a finished pasta dish, a barley side and an omelette using four approved recipes. Compare portion consistency and product-specific quality at service.",
+    "resources": [
+      "Use current supplier specifications and approved recipes, scales, labelled utensils, suitable pans, separate tasting spoons and any required verification equipment. Check wheat, barley, eggs and all other recipe allergens.",
+      "Confirm the venue’s approved timing, service, holding, chilling and storage controls for each dish. Agree target portion weights and a time plan with the supervisor."
+    ],
+    "tasks": [
+      "Weigh dry rice, pasta and barley separately. Identify the purpose of each method and prepare a four-dish pickup sequence that accounts for pan space and checks.",
+      "Cook and finish each starch product according to its approved method. Weigh a cooked portion or batch and record texture and yield.",
+      "Prepare and finish the omelette under the approved egg controls. Record the result and compare service constraints across the four dishes.",
+      "Use the approved holding or cooling procedure for anything not served promptly. Brief the pass on portion count, allergens and any item that must be withheld."
+    ],
+    "scenario": "The rice is ready and weighs 720 g, but service has been delayed. The brief calls for six 120 g portions. What does the yield prove, and which checks govern whether you can still serve it?",
+    "feedback": "The measured batch provides six 120 g portions at that point. Availability still depends on the venue’s approved rice time and temperature controls. Tell the pass and supervisor, record the change, and use the approved holding or cooling route only if its controls can be met. Withhold the batch if you cannot verify a safe route.",
+    "assessment_evidence": "Collect a four-product time plan, dry and cooked weights, portion and texture observations, allergen and release records, and the response to the delayed service scenario.",
+    "practical_rubric": {
+      "safety": "Verifies allergens and follows approved controls for rice and eggs, including withholding any dish if its service, holding or cooling controls cannot be verified.",
+      "criteria": [
+        "Selects and applies suitable methods for all four products within the agreed pickup plan.",
+        "Records accurate yield and portion evidence and explains observed differences in texture and finish.",
+        "Communicates a safe release or delay decision with the relevant product controls and allergen information."
+      ]
+    },
+    "reassessment": "Repeat the missed method, portion check or delay decision with an agreed recipe and brief. Keep the original and reassessment observations."
   },
   {
     "unit": 715,

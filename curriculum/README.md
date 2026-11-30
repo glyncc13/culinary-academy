@@ -29,3 +29,5 @@ The qualification practice reviewer also includes **Timed two-course cookery ser
 The same reviewer includes **Producing and comparing two kitchen stocks** (707) and **Preparing fruit for fresh and cooked service** (708). These packs add observed preparation, yield and quality comparisons, and safe storage or handover decisions.
 
 The reviewer includes **Preparing meat and offal for service** (709) and **Preparing and cooking fish and shellfish** (711). The packs use supervised approved recipes and record portion yields, cooking checks, quality and handover.
+
+The reviewer also includes **Portioning and cooking poultry two ways** (710) and **Finishing rice, pasta, grains and egg dishes** (712). These are supervised draft exercises with recipe-specific cooking and release checks.
