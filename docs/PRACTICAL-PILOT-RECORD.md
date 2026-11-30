@@ -38,6 +38,20 @@ Draft reviewer worksheet for Units 702–705 and 715. Use the [internal practice
 - Reconcile the 32 saleable portions with £77.20 ingredient cost, £320.00 net sales and £242.80 ingredient gross profit. Verify the £142.80 balance after the stated labour and overhead. Ask the learner to explain which costs are still outside the exercise.
 - Observe the briefing for workflow, owner assignments, safe alternatives, and the stock or waste check. Record evidence against the full unit before using the pack beyond internal practice. [City & Guilds handbook v1.6, Unit 705](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)
 
+## Timed two-course cookery pilot
+
+Confirm the soup, sauce, poultry, rice and vegetable recipe versions, and agree equipment capacity, portion tolerances and release controls. Have the supervisor set the service checkpoints after reviewing the setup. Use the example times only to help learners plan.
+
+| Service record | Planned | Actual or observed |
+| --- | --- | --- |
+| Station ready and raw poultry preparation complete | | |
+| Starter pickup and portion check | | |
+| Main release checks and corrective-action reference | | |
+| Main pickup, portion check and handover | | |
+| Reason for variance and one change for the next practice | | |
+
+Observe whether the learner stops a failed release and communicates a safe revised plan. Record any missing technique or product range separately. This internal exercise prepares learners for integrated production. Regulated delivery uses the current set practical tasks and required synoptic assessments. [City & Guilds handbook v1.6, sections 3–4](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)
+
 ## Unit 715 product and recipe review
 
 Record a recipe reference for each proposed product before scheduling a kitchen pilot. The examples below provide an initial comparison across distinct methods. Review the wider product, preparation, cooking and finishing range in the handbook. [City & Guilds handbook v1.6, Unit 715](https://www.cityandguilds.com/-/media/productdocuments/hospitality_and_catering/hospitality_and_catering/7100/7100_level_2/centre_documents/7100-12_level_2_diploma_qualification_handbook_v1-6-pdf.pdf)

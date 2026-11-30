@@ -100,8 +100,8 @@ async function run() {
           .getByRole('combobox').count(), 4);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         await page.getByRole('link', {name: 'Qualification practice packs'}).click();
-        await page.getByText('5 internal packs available.').waitFor();
-        assert.equal(await selector.locator('option').count(), 5);
+        await page.getByText('6 internal packs available.').waitFor();
+        assert.equal(await selector.locator('option').count(), 6);
         await page.getByText('Practical observation rubric').press('Enter');
         const conduct = page.getByLabel(/^Professional conduct check/);
         await conduct.selectOption('stop');
@@ -124,6 +124,15 @@ async function run() {
         await page.getByText('Benchmark unit 705 · Draft internal practice').waitFor();
         await page.getByText('Reveal suggested response').press('Enter');
         await page.getByText(/40 minutes of oven access.*£77.20.*75.9%.*£142.80/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        await page.getByLabel(/^Safety check/).selectOption('stop');
+        await page.getByText(/Stop and reassess/).waitFor();
+        await selector.selectOption({label: 'Timed two-course cookery service'});
+        await page.getByText('Benchmark unit 707 · Draft internal practice').waitFor();
+        await page.getByText('Related benchmark units: 708, 710, 712').waitFor();
+        await page.getByText(/starter pickup at minute 80 and main pickup at minute 100/).waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/Hold the affected main course/).waitFor();
         await page.getByText('Practical observation rubric').press('Enter');
         await page.getByLabel(/^Safety check/).selectOption('stop');
         await page.getByText(/Stop and reassess/).waitFor();

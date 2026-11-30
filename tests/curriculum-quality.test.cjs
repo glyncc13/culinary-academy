@@ -127,9 +127,9 @@ test('the 7100-12 planning crosswalk covers each mandatory unit and references e
   assert.ok(fs.existsSync(path.join(__dirname, '../docs/ASSESSOR-IQA-GUIDE.md')));
 });
 
-test('internal bridge packs include instructions, observation criteria and reassessment for units 702 through 705 and 715', () => {
+test('internal bridge packs include instructions, observation criteria and reassessment for all listed benchmark units', () => {
   const packs = readCurriculum('qualification-practice-packs');
-  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 705, 715]);
+  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 705, 707, 715]);
   for (const pack of packs) {
     assert.equal(pack.status, 'draft');
     assert.equal(pack.practical_rubric.criteria.length, 3);
@@ -139,4 +139,12 @@ test('internal bridge packs include instructions, observation criteria and reass
       ...pack.objectives, ...pack.resources, ...pack.tasks];
     assert.ok(text.every(item => typeof item === 'string' && item.trim()), pack.unit);
   }
+});
+
+test('the timed service pack references the four cookery units present in the crosswalk', () => {
+  const pack = readCurriculum('qualification-practice-packs').find(entry => entry.unit === 707);
+  const crosswalk = fs.readFileSync(path.join(__dirname, '../docs/QUALIFICATION-CROSSWALK.md'), 'utf8');
+  assert.deepEqual(pack.related_units, [708, 710, 712]);
+  for (const unit of [pack.unit, ...pack.related_units]) assert.ok(crosswalk.includes('| ' + unit + ' |'));
+  assert.match(pack.feedback, /Hold the affected main course/);
 });

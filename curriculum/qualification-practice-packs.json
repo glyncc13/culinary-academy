@@ -138,6 +138,45 @@
     "reassessment": "Change one cost, cover count or equipment constraint. Reassess the missed criterion against the revised brief and keep the first decision in the internal pilot record."
   },
   {
+    "unit": 707,
+    "related_units": [
+      708,
+      710,
+      712
+    ],
+    "lesson_title": "Timed two-course cookery service",
+    "status": "draft",
+    "objectives": [
+      "Plan a two-course pickup backwards from the pass and identify shared equipment and time constraints.",
+      "Prepare, cook and finish four consistent portions using soup, sauce, vegetable, poultry and rice techniques.",
+      "Record food-safety checks, communicate a delay and review planned versus actual handover."
+    ],
+    "practical": "In a supervised training kitchen, prepare four portions of vegetable soup made with approved stock, followed by four chicken mains with pan sauce, rice and seasonal vegetables. Use the supervisor-approved recipes, specifications and equipment.",
+    "resources": [
+      "Agree a practice service window with the supervisor after checking the recipes and equipment. As a planning example only, mark starter pickup at minute 80 and main pickup at minute 100. These are planning checkpoints rather than cooking or holding limits.",
+      "Use an approved set of recipes and ingredient risk checks, scales, separate raw and ready-to-eat equipment, suitable pans and a cleaned and verified probe. Check pan and hob capacity before finalising the plan.",
+      "Assign the supervisor to confirm the release checks and play the role of the pass. Set out a time plan and a log for planned and actual times, safe release decisions and portion counts."
+    ],
+    "tasks": [
+      "Verify the recipe versions and all ingredients, including the stock, pan sauce and garnish. Work backwards from both pickup times and schedule handwashing, raw poultry preparation, clean-down and any necessary equipment changeover.",
+      "Prepare and finish the vegetable soup, including consistent cuts, stock handling, texture and four measured portions. Record the starter pickup time and pass handover.",
+      "Cook the chicken, rice and vegetable components using the approved controls. Finish the pan sauce only with ingredients and pan contents that meet the approved process. Record the release checks and finish four consistent plates.",
+      "At the planned main pickup give the pass a clear release or delay decision. Compare the planned and actual times, portion results and use of shared equipment. Identify one change for the next practice."
+    ],
+    "scenario": "At the planned main pickup the side dishes are ready, but the chicken has failed its approved release check. The pass asks for all four plates now. How do you respond?",
+    "feedback": "Hold the affected main course, tell the pass immediately and escalate to the supervisor. Follow the approved corrective action, then recheck and record the result before releasing any affected plate. Review the approved holding limits for the sides and remake or withhold anything that cannot safely wait. Give the pass a revised time only when it can be supported.",
+    "assessment_evidence": "Retain the timed plan, approved recipe and ingredient references, starter and main pickup records, cooking and corrective-action checks, portion and finish observations, and a short planned-versus-actual debrief.",
+    "practical_rubric": {
+      "safety": "Verifies ingredient and allergen information, controls raw poultry separation, follows approved checks for all components and withholds any plate with an unresolved release check.",
+      "criteria": [
+        "Plans both pickups backwards, accounts for shared equipment and builds in checks and clean-down.",
+        "Produces and compares four consistent starters and four mains, recording texture, yield, portion and finish against the agreed brief.",
+        "Records planned and actual times, communicates a delay or release clearly and justifies one change for the next supervised attempt."
+      ]
+    },
+    "reassessment": "Repeat the missed technique or the combined service sequence as agreed with the supervisor. Use comparable portions and keep both sets of timing and observation records for review."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",

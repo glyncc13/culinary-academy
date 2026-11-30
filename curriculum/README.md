@@ -23,3 +23,5 @@ Use the [Level 2 qualification crosswalk](../docs/QUALIFICATION-CROSSWALK.md) to
 Open `/review/level-2-practice.html?packs=1` for the internal employability (702), workplace health and safety (703), healthier foods and special diets (704), catering operations and menu costing (705), and biscuit, cake and sponge production (715) practice packs. The reviewer supports instructions, feedback, evidence prompts and reassessment. These drafts do not form part of the regulated assessment.
 
 Use the [pilot review record](../docs/PRACTICAL-PILOT-RECORD.md) to review the pack versions, recipe approvals, evidence and follow-up actions before an internal pilot.
+
+The qualification practice reviewer also includes **Timed two-course cookery service**, a supervised exercise spanning benchmark units 707, 708, 710 and 712. Agree recipes, timings and release controls with the reviewer before a kitchen pilot.

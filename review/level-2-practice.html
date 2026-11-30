@@ -109,6 +109,7 @@ try{
     add(practice,'p',lesson.practical);
     if(packMode){
       add(practice,'p','Benchmark unit '+lesson.unit+' · Draft internal practice');
+      if(lesson.related_units?.length)add(practice,'p','Related benchmark units: '+lesson.related_units.join(', '));
       add(practice,'h3','Resources and setup');
       const resources=add(practice,'ul');
       for(const item of lesson.resources)add(resources,'li',item);
