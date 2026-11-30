@@ -86,3 +86,99 @@ For a fair comparison, prepare two labelled samples from your approved recipe. K
 Follow the kitchen’s cross-contact controls and confirm the final plate at handover. If any ingredient or preparation step can’t be verified, tell the service team what you couldn’t confirm and follow the venue’s procedure for declining the order.”
 
 **Visual direction:** Use a mock ticket and two fictional ingredient specification cards with different version numbers. Show a pause at the pass, followed by the verification and read-back. Keep the exact order request visible in captions and on the ticket. Use fictional names and records only.
+
+### Emulsified sauces
+
+**Spoken script**
+
+“Watch the oil disappear into the mixture as I whisk. Those tiny droplets give this dressing an even appearance. When oil starts pooling around the edge, pause the pour and look at what changed. Was the oil added faster than the whisk could incorporate it? Compare two labelled samples at the same intervals. For the egg-based version, use the approved pasteurised-egg recipe and follow its chilled holding instructions.”
+
+**Visual direction:** Show the mixture before and after each addition, then use a fixed camera and timer to compare separation. Caption the ingredients and show the allergen check.
+
+### Soup production and finishing
+
+**Spoken script**
+
+“Here’s the same vegetable base served two ways. In the clear soup, you can see whether the cuts held their shape. In the blended portion, look for an even texture and decide whether it needs adjustment before you season. Follow the blender’s hot-liquid instructions and fill limit. Weigh the finished portions and explain how the garnish changes what the diner gets in each spoonful.”
+
+**Visual direction:** Show both portions in matching bowls, then show a ladle pour and portion weights. Film the equipment label and fill mark for the setup review.
+
+### Preparing and cooking proteins
+
+**Spoken script**
+
+“These two portions started at the same weight, but one is thicker. Thickness changes how quickly the centre heats. Use the approved cooking check for the product and record the result for each batch. Then weigh both cooked portions. Divide cooked weight by raw weight to compare yield. Write down one way to reduce variation in the next batch.”
+
+**Visual direction:** Compare the uncooked portions on a labelled raw work surface, then cut to the approved probe demonstration and a separate cooked weighing station.
+
+### Poultry portioning
+
+**Spoken script**
+
+“Find the joint before you cut. Move the leg gently and feel where it bends. Ask your supervisor to confirm the position before cutting through the joint. Keep raw poultry contained. Washing it can spread contamination through splashes. Weigh the usable portions and record the trim, then demonstrate the station clean-down.”
+
+**Visual direction:** Under chef supervision, show the joint location and knife angle from a fixed overhead view. Use a separate shot for the final clean-down checklist.
+
+### Meat cuts and braising
+
+**Spoken script**
+
+“Two pieces from this batch have reached the approved cooking control, but one still resists the fork. Safety and tenderness are separate checks. Compare the cuts and piece sizes, then check the liquid level and cooking progress against the recipe. Record the final portion weights. Which cut would give you the most consistent plate during service?”
+
+**Visual direction:** Show the cut labels, browning in batches, the covered pan, and a fork test on a clean cooked portion. Display the fields of a blank cooking log.
+
+### Pulses and grains
+
+**Spoken script**
+
+“A substitution can change the whole prep schedule. This recipe calls for canned chickpeas. If a supplier offers dried pulses instead, check the exact ingredient and approved preparation instructions before agreeing to the swap. Different pulses have different cooking requirements. Compare the prepared weight and texture of your approved samples, then explain whether the proposed change fits the available time and equipment.”
+
+**Visual direction:** Put fictional specification cards beside the ingredients, then show dry or drained weights and cooked weights on a simple comparison card.
+
+### Vegetable menu composition
+
+**Spoken script**
+
+“Start with the dish you want to serve. I’ve planned a warm grain, a pulse component, and roasted vegetables with an acidic finish. Each has a job in the plate. Check the specification before adding the garnish, then portion a second plate to the same weights. Ask your supervisor to compare texture, balance, and consistency across the pair.”
+
+**Visual direction:** Build the dish in four labelled shots and finish with both portions side by side on scales. Caption component names and show the specification check.
+
+### Bread fermentation
+
+**Spoken script**
+
+“The recipe gives you a time estimate. Look at the dough before deciding it’s ready. Mark its starting level, note the conditions, and compare the rise with the cues in your recipe. Record the same observations after shaping. If it’s moving more slowly than expected, revise the timetable with your supervisor and explain what else needs to change before service.”
+
+**Visual direction:** Show two time-stamped views from the same angle with a marked container. Use a separate close-up for the shaped dough and the observation log.
+
+### Choux pastry
+
+**Spoken script**
+
+“Pause before adding the last of the egg. Lift the mixture and compare how it falls from the spoon with the consistency in your approved recipe. If it’s already ready to pipe, record how much egg you actually used. Pipe equal pieces, then compare the baked shells. Look at how evenly they expanded and how well the interior set.”
+
+**Visual direction:** Show the mixture falling from the spoon and the size guide under the piping tray. Cut to two baked cross-sections after cooling.
+
+### Custards and desserts
+
+**Spoken script**
+
+“The custard has begun to grain. Stop the heat and compare it with the texture you were aiming for. Look at the time and temperature record before deciding what to do. Follow the approved cooking and cooling controls, and ask your supervisor to approve the next step. Record what changed and how you’ll control the heat on the next attempt.”
+
+**Visual direction:** Use matched spoon close-ups of a smooth sample and a grainy sample. Include the log and the decision to continue, remake, or withhold the sample.
+
+### Ingredient specifications and substitutions
+
+**Spoken script**
+
+“These two packs have the same product name. Before you use the replacement, open the current supplier specification and compare it with the version on your recipe file. Follow the change through to every affected dish and garnish. Update the mock matrix, write down the version and date, and explain when the service team can start using the new information.”
+
+**Visual direction:** Use two fictional product cards, highlight the changed field, and show the revision moving from supplier specification to recipe and service briefing.
+
+### Allergen communication drill
+
+**Spoken script**
+
+“The server says one thing. The kitchen reads the ticket differently. Pause the order and ask the responsible person to confirm the exact request. Repeat it back and check that the kitchen can follow the required ingredient and preparation controls. At the pass, ask the person receiving the plate to confirm the instruction. If anything remains uncertain, follow the venue’s procedure for declining the order.”
+
+**Visual direction:** Film a mock verbal handover beside a fictional ticket. Caption both the original request and the confirmed read-back. Use a second take to show the stop and escalation.

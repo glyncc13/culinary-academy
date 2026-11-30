@@ -15,7 +15,7 @@ select,textarea{display:block;margin:.5rem 0 1rem}textarea{width:100%}summary{cu
 </style>
 </head>
 <body>
-<header><h1>Level 2 practice review</h1><a href="level-1-interactive.html">Level 1 review</a></header>
+<header><h1 id="reviewTitle">Level 2 practice review</h1><nav aria-label="Curriculum reviews"><a href="level-1-interactive.html">Level 1 review</a> · <a id="otherReview" href="?level=3">Level 3 practice review</a></nav></header>
 <main>
 <p>Draft for review. Practise decisions here and demonstrate the technique in a supervised kitchen.</p>
 <label>Lesson <select id="lessonChoice"></select></label>
@@ -38,6 +38,13 @@ const load=async name=>{
   if(!response.ok)throw Error('Review file unavailable');
   return response.json();
 };
+const level=new URLSearchParams(location.search).get('level')==='3'?3:2;
+const reviewTitle='Level '+level+' practice review';
+document.title='Culinary Academy — '+reviewTitle;
+document.getElementById('reviewTitle').textContent=reviewTitle;
+const otherReview=document.getElementById('otherReview');
+otherReview.href=level===3?'?level=2':'?level=3';
+otherReview.textContent='Level '+(level===3?2:3)+' practice review';
 const responses=new Map();
 const observations=new Map();
 
@@ -74,8 +81,10 @@ function renderRubric(parent,rubric,lessonTitle){
 }
 
 try{
-  const [lessons,bank]=await Promise.all([load('level-2'),load('level-2-practice-bank')]);
+  const [curriculum,bank]=await Promise.all([load('level-'+level),load('level-'+level+'-practice-bank')]);
   const cases=new Map(bank.map(entry=>[entry.lesson_title,entry]));
+  const lessons=curriculum.filter(lesson=>cases.has(lesson.title));
+  status.textContent=lessons.length+' of '+curriculum.length+' lessons have practice activities ready for review.';
   for(const lesson of lessons)choice.add(new Option(lesson.title,lesson.title));
   const render=()=>{
     const lesson=lessons.find(entry=>entry.title===choice.value);

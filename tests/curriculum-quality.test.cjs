@@ -83,3 +83,32 @@ test('practical rubric requires all evidence and a passed safety observation', a
   assert.match(practicalOutcome('met', [2, 1, 2]), /More evidence/);
   assert.match(practicalOutcome('met', [2, 3, 2]), /Draft outcome: competent/);
 });
+
+test('every Level 2 lesson has one spoken presenter draft and visual direction', () => {
+  const doc = fs.readFileSync(path.join(__dirname, '../docs/WORKED-LESSON-PACKS.md'), 'utf8');
+  const section = doc.split('## Level 2 presenter drafts\n')[1];
+  assert.ok(section);
+  const scripts = [...section.matchAll(/^### (.+)\n([\s\S]*?)(?=^### |$)/gm)];
+  const titles = [...section.matchAll(/^### (.+)$/gm)].map(match => match[1]);
+  assert.deepEqual(titles.sort(), readCurriculum('level-2').map(row => row.title).sort());
+  assert.equal(scripts.length, 18);
+  for (const title of titles) {
+    const body = section.split('### ' + title + '\n')[1].split('\n### ')[0];
+    assert.match(body, /\*\*Spoken script\*\*[\s\S]+\*\*Visual direction:\*\* .+/u);
+  }
+});
+
+test('Level 3 pilot activities cover all four modules without duplicating lessons', () => {
+  const lessons = new Map(readCurriculum('level-3').map(lesson => [lesson.title, lesson]));
+  const pilot = readCurriculum('level-3-practice-bank');
+  assert.equal(pilot.length, 5);
+  assert.equal(new Set(pilot.map(entry => entry.lesson_title)).size, pilot.length);
+  assert.equal(new Set(pilot.map(entry => lessons.get(entry.lesson_title).module)).size, 4);
+  for (const entry of pilot) {
+    assert.equal(entry.level, 3);
+    assert.equal(entry.status, 'draft');
+    assert.equal(entry.practical_rubric.criteria.length, 3);
+    assert.ok([entry.scenario, entry.feedback, entry.assessment_evidence, entry.practical_rubric.safety,
+      ...entry.practical_rubric.criteria].every(text => typeof text === 'string' && text.trim()));
+  }
+});

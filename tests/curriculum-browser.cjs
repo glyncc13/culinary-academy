@@ -79,8 +79,17 @@ async function run() {
         await rubric.locator('summary').press('Enter');
         await rubric.getByText(/Stop and reassess/).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        await page.getByRole('link', {name: 'Level 3 practice review'}).click();
+        await page.getByText('5 of 15 lessons have practice activities ready for review.').waitFor();
+        await selector.selectOption({label: 'Recipe costing and yield'});
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/£1.20 per plate/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        assert.equal(await page.locator('details').filter({has: page.getByText('Practical observation rubric')})
+          .getByRole('combobox').count(), 4);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         assert.deepEqual(errors, []);
-        console.log(device + ': all Level 1 lessons and Level 2 practice passed');
+        console.log(device + ': Level 1, 2 and 3 review checks passed');
       } finally {
         await context.close();
       }

@@ -11,3 +11,7 @@ Serve the repository root locally over HTTP, for example with `python -m http.se
 - `level-2-practice-bank.json` adds a kitchen decision, suggested response and practical evidence prompt for each of the 18 intermediate lessons. Draft a response before opening the suggested response. Draft responses last for the current page session.
 
 The Level 2 practice page also includes a draft observation rubric for every lesson. A critical safety stop requires reassessment, even when technique scores are high. Reviewers must record the safety decision and three observed ratings. A draft competent outcome requires at least 2 out of 3 on every criterion. Ratings remain in page memory and carry no assessment or certificate credit.
+
+The [Level 2 presenter drafts](../docs/WORKED-LESSON-PACKS.md#level-2-presenter-drafts) pair spoken copy and shot notes for all 18 lessons. Confirm recipes, food-safety controls, allergens and accessible visual descriptions during professional review before recording.
+
+The Level 3 pilot at `/review/level-2-practice.html?level=3` uses the same draft review and safety scoring workflow. Its five cases cover controlled cookery, menu development, costing, sustainable stock use and service leadership. Ten Level 3 lessons still need practice case packs.

@@ -1,0 +1,62 @@
+[
+  {
+    "lesson_title": "Controlled cooking and finishing",
+    "level": 3,
+    "status": "draft",
+    "scenario": "Three portions from the same batch reach different finishes. You have time to change one variable for the next trial. What will you change and how will you evaluate it?",
+    "feedback": "Compare portion thickness, initial conditions and pan loading. Choose one variable, hold the rest as consistent as practicable and verify the approved cooking controls for every batch. Judge finish separately from the safety check.",
+    "assessment_evidence": "Three labelled portions, a before-and-after batch record, and an explanation of the next control to trial.",
+    "practical_rubric": {
+      "safety": "Verifies and records the approved product control for each batch and withholds portions with an unresolved result.",
+      "criteria": ["Agrees a measurable finish target before starting.", "Controls one trial variable and records the result for each portion.", "Uses the observations to justify a specific finishing adjustment."]
+    }
+  },
+  {
+    "lesson_title": "Designing a balanced menu",
+    "level": 3,
+    "status": "draft",
+    "scenario": "Your proposed six-dish menu needs three dishes from the same station during the busiest part of service. What would you change before the menu trial?",
+    "feedback": "Map equipment and finishing steps by station. Rebalance one dish or change its service method while preserving the menu brief and verifying current ingredient specifications.",
+    "assessment_evidence": "A six-dish draft, station load plan, current mock ingredient specifications and one explained revision.",
+    "practical_rubric": {
+      "safety": "Flags any dish with an unresolved ingredient or allergen specification and withholds it from the proposed service.",
+      "criteria": ["Explains how the six dishes meet the brief and provide meaningful choice.", "Estimates the peak load for each station from the finishing steps.", "Justifies one practical amendment with evidence from the load plan."]
+    }
+  },
+  {
+    "lesson_title": "Recipe costing and yield",
+    "level": 3,
+    "status": "draft",
+    "scenario": "A 4 kg case costs £24 and produces 3 kg of usable ingredient. Each plate uses 150 g of usable ingredient. What is the ingredient cost per plate?",
+    "feedback": "The usable yield is 75%. Divide £24 by 3 kg for £8 per usable kg, then multiply by 0.15 kg for £1.20 per plate. This is the cost of that ingredient alone. Add the other components before pricing the whole dish.",
+    "assessment_evidence": "A weighed trim exercise, a priced recipe card with units, and a recalculation using a different observed yield.",
+    "practical_rubric": {
+      "safety": "Identifies which trim is suitable for reuse under workplace controls and excludes unsuitable material from usable yield.",
+      "criteria": ["Records purchase and usable weights with consistent units.", "Calculates usable yield and reconciles recipe and portion costs.", "Explains the cost impact of a changed yield without assuming ingredient specifications can be relaxed."]
+    }
+  },
+  {
+    "lesson_title": "Stock reconciliation and waste",
+    "level": 3,
+    "status": "draft",
+    "scenario": "Your fictional stock ledger starts with 30 portions and receives 20. It records 32 sold and 4 discarded. The closing count is 11. How do you explain the gap?",
+    "feedback": "The expected balance is 14, so the physical count is 3 below expectation. Recount, check the timing and units of the records, and investigate unrecorded movements before proposing an authorised correction.",
+    "assessment_evidence": "A reconciled stock sheet, a variance investigation record and one safe waste-reduction action.",
+    "practical_rubric": {
+      "safety": "Keeps unsuitable or unverified stock out of usable inventory and records disposition separately.",
+      "criteria": ["Reconciles opening stock, receipts, usage and waste in consistent units.", "Separates the measured variance from possible causes and proposes checks.", "Recommends one prevention measure and a way to monitor its effect."]
+    }
+  },
+  {
+    "lesson_title": "Leading a kitchen service",
+    "level": 3,
+    "status": "draft",
+    "scenario": "During a mock briefing, one team member cannot repeat the plan for an allergen order and another reports a missing tray. How do you lead the reset?",
+    "feedback": "Pause the affected work. Confirm the allergen instruction and verification owner with a read-back, then assign someone to resolve the missing equipment. Check readiness before restarting and record the decisions in the debrief.",
+    "assessment_evidence": "A timed mock briefing, a supervisor observation record and a short action list from the debrief.",
+    "practical_rubric": {
+      "safety": "Stops the affected order when the allergen instruction or preparation control cannot be confirmed.",
+      "criteria": ["Assigns tasks, owners and escalation points before restarting.", "Uses read-back to verify the changed instruction with the responsible person.", "Records a specific follow-up and checks who will complete it."]
+    }
+  }
+]
