@@ -129,7 +129,7 @@ test('the 7100-12 planning crosswalk covers each mandatory unit and references e
 
 test('internal bridge packs include instructions, observation criteria and reassessment for all listed benchmark units', () => {
   const packs = readCurriculum('qualification-practice-packs');
-  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 705, 707, 707, 708, 709, 710, 711, 712, 713, 715]);
+  assert.deepEqual(packs.map(pack => pack.unit), [702, 703, 704, 705, 707, 707, 708, 709, 710, 711, 712, 713, 714, 715]);
   assert.equal(new Set(packs.map(pack => pack.lesson_title)).size, packs.length);
   for (const pack of packs) {
     assert.equal(pack.status, 'draft');

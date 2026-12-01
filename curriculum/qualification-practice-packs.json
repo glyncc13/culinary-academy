@@ -410,6 +410,39 @@
     "reassessment": "Repeat the affected dessert under supervision with the approved recipe. Keep the original evidence and record the revised timing, safety checks and outcome separately."
   },
   {
+    "unit": 714,
+    "lesson_title": "Preparing shortcrust and choux pastry for service",
+    "status": "draft",
+    "objectives": [
+      "Compare shortcrust pastry handling with the cooked paste method for choux.",
+      "Plan resting, baking and finishing against oven capacity and service time.",
+      "Check baked structure, portion consistency and safe filling and release."
+    ],
+    "practical": "Make individual shortcrust fruit tartlets and filled choux buns using two approved recipes in a supervised kitchen.",
+    "resources": [
+      "Use approved recipe cards and current specifications for the flour, fat, eggs, fillings and garnishes. Check the named cereals and any egg or milk in the products.",
+      "Prepare scales, rolling pin, tartlet tins, lining and baking weights, saucepan, piping bag, trays, cooling racks and suitable chilled storage."
+    ],
+    "tasks": [
+      "Plan resting, baking and cooling for both products. Confirm portion targets and equipment capacity with the supervisor.",
+      "Prepare, rest, roll and line the shortcrust. Check even thickness and compare the baked shells for shrinkage and colour.",
+      "Cook the choux paste and add egg in stages to reach the approved recipe consistency. Pipe uniform portions and check baked structure and dryness against the recipe.",
+      "Cool and finish the pastries. Record yield, structure, appearance and any defects. Follow the approved holding procedure for the filling and confirm allergens before handover."
+    ],
+    "scenario": "The choux buns collapse after baking and the approved chilled filling is ready. A colleague suggests filling and serving the buns anyway. What should you do?",
+    "feedback": "Hold the collapsed buns and tell the supervisor. Review bake time, oven settings and paste consistency against the approved recipe. Confirm the filling remains within its approved chilled holding controls while planning a repeat batch or an approved alternative.",
+    "assessment_evidence": "Collect both recipe versions, the production plan, observed handling and finishing checks, portion yields, allergen and holding records, and a diagnosis of one quality fault.",
+    "practical_rubric": {
+      "safety": "Handles hot equipment safely, verifies ingredients and allergens, and follows the approved cooling and holding controls for the filling.",
+      "criteria": [
+        "Plans oven, resting and cooling capacity and portions the two pastes consistently.",
+        "Demonstrates both approved methods and records appropriate baked structure and finish checks.",
+        "Diagnoses a quality fault, proposes a correction and records a justified release decision."
+      ]
+    },
+    "reassessment": "Repeat the affected product under supervision using the agreed recipe. Keep the earlier observations and record the revised method, checks and outcome separately."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",

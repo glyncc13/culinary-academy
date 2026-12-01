@@ -33,3 +33,5 @@ The reviewer includes **Preparing meat and offal for service** (709) and **Prepa
 The reviewer also includes **Portioning and cooking poultry two ways** (710) and **Finishing rice, pasta, grains and egg dishes** (712). These are supervised draft exercises with recipe-specific cooking and release checks.
 
 The reviewer also includes **Producing hot and cold desserts for service** (713), which compares two production schedules and uses a supervised service decision.
+
+The reviewer also includes **Preparing shortcrust and choux pastry for service** (714), with an observation rubric and a decision on whether to hold a failed batch.

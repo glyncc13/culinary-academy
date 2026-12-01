@@ -49,6 +49,7 @@ async function run() {
         await sequence.getByRole('button', {name: 'Undo last step'}).press('Enter');
         assert.equal(await sequence.locator('ol li').count(), 0);
         await page.getByRole('radio', {name: 'Put on gloves without washing'}).check();
+        await page.getByText(/Try again.*Gloves can pick up contamination/).waitFor();
         await page.getByRole('button', {name: 'Learning dashboard & revision'}).press('Enter');
         await page.getByRole('button', {name: /Kitchen hygiene fundamentals.*to revisit/}).waitFor();
 
@@ -100,8 +101,8 @@ async function run() {
           .getByRole('combobox').count(), 4);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         await page.getByRole('link', {name: 'Qualification practice packs'}).click();
-        await page.getByText('13 internal packs available.').waitFor();
-        assert.equal(await selector.locator('option').count(), 13);
+        await page.getByText('14 internal packs available.').waitFor();
+        assert.equal(await selector.locator('option').count(), 14);
         await page.getByText('Practical observation rubric').press('Enter');
         const conduct = page.getByLabel(/^Professional conduct check/);
         await conduct.selectOption('stop');
@@ -178,6 +179,13 @@ async function run() {
         await page.getByText('Benchmark unit 713 · Draft internal practice').waitFor();
         await page.getByText('Reveal suggested response').press('Enter');
         await page.getByText(/Hold the panna cotta and tell the supervisor/).waitFor();
+        await page.getByText('Practical observation rubric').press('Enter');
+        await page.getByLabel(/^Safety check/).selectOption('stop');
+        await page.getByText(/Stop and reassess/).waitFor();
+        await selector.selectOption({label: 'Preparing shortcrust and choux pastry for service'});
+        await page.getByText('Benchmark unit 714 · Draft internal practice').waitFor();
+        await page.getByText('Reveal suggested response').press('Enter');
+        await page.getByText(/Hold the collapsed buns and tell the supervisor/).waitFor();
         await page.getByText('Practical observation rubric').press('Enter');
         await page.getByLabel(/^Safety check/).selectOption('stop');
         await page.getByText(/Stop and reassess/).waitFor();

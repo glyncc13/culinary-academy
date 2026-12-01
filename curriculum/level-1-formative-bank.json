@@ -11,7 +11,7 @@
       "Wipe hands on apron"
     ],
     "correct_index": 1,
-    "feedback": "Gloves do not replace handwashing."
+    "feedback": "Wash and dry your hands at the designated basin before returning to preparation. Gloves can pick up contamination and an apron can transfer it back to your hands."
   },
   {
     "lesson_title": "Kitchen hygiene fundamentals",
@@ -53,7 +53,7 @@
       "Ignore it"
     ],
     "correct_index": 1,
-    "feedback": "Report and follow dressing policy. Review the lesson method and approved workplace procedure where relevant."
+    "feedback": "Stop preparation and report the cut. Follow the workplace dressing procedure before returning and tell the supervisor if food or equipment may have been contaminated."
   },
   {
     "lesson_title": "Kitchen hygiene fundamentals",
@@ -81,7 +81,7 @@
       "Together in one open container"
     ],
     "correct_index": 1,
-    "feedback": "Separation reduces contamination risk."
+    "feedback": "Separate raw food from ready-to-eat food. If they share a fridge, keep raw food covered and below ready-to-eat items so leaks cannot drip on food that will receive no further cooking."
   },
   {
     "lesson_title": "Preventing cross-contamination",
@@ -95,7 +95,7 @@
       "Isolate affected food and report"
     ],
     "correct_index": 2,
-    "feedback": "Isolate affected food and report. Review the lesson method and approved workplace procedure where relevant."
+    "feedback": "Stop service and isolate the affected salad. Tell the supervisor and follow the disposal and cleaning procedure. Removing the tongs does not undo contamination."
   },
   {
     "lesson_title": "Preventing cross-contamination",
@@ -151,7 +151,7 @@
       "Hide the symptoms"
     ],
     "correct_index": 1,
-    "feedback": "Management must assess fitness for food handling."
+    "feedback": "Tell the manager immediately and follow the illness reporting procedure. A person with vomiting must not continue handling food while the manager applies the exclusion and return rules."
   },
   {
     "lesson_title": "Personal hygiene and illness reporting",
@@ -221,7 +221,7 @@
       "Serve without checking"
     ],
     "correct_index": 1,
-    "feedback": "Use the approved procedure and record actual results."
+    "feedback": "Hold the food and follow the kitchen corrective-action procedure. Record the actual reading and action, and confirm the approved limit has been met before release."
   },
   {
     "lesson_title": "Temperature monitoring",
@@ -249,7 +249,7 @@
       "Thickest part using approved method"
     ],
     "correct_index": 2,
-    "feedback": "Thickest part using approved method. Review the lesson method and approved workplace procedure where relevant."
+    "feedback": "Measure the thickest part or the point specified by the approved method. A surface reading can miss a colder centre. Use a suitable clean probe and avoid touching the cooking vessel."
   },
   {
     "lesson_title": "Temperature monitoring",
@@ -291,7 +291,7 @@
       "The expiry label on food"
     ],
     "correct_index": 1,
-    "feedback": "Use the approved product according to its instructions."
+    "feedback": "Use the product instructions for the approved concentration and contact time. Give the disinfectant its full contact time before the next step, and rinse only as directed."
   },
   {
     "lesson_title": "Cleaning and disinfection",
@@ -361,7 +361,7 @@
       "Reach underneath it"
     ],
     "correct_index": 1,
-    "feedback": "Avoid attempting to catch a falling blade."
+    "feedback": "Step back and let the knife fall. Trying to catch it can cause a deep cut. Check the area is clear and collect the knife safely once it has stopped moving."
   },
   {
     "lesson_title": "Knife skills and safety",
@@ -375,7 +375,7 @@
       "Plate colour"
     ],
     "correct_index": 1,
-    "feedback": "Board stability. Review the lesson method and approved workplace procedure where relevant."
+    "feedback": "Make sure the board cannot slide before you start. A stable board helps keep the blade under control when pressure changes during cutting."
   },
   {
     "lesson_title": "Knife skills and safety",
@@ -431,7 +431,7 @@
       "Ignore the difference"
     ],
     "correct_index": 1,
-    "feedback": "Even sizes support consistent cooking."
+    "feedback": "Use pieces of similar size and thickness. Small pieces cook faster, so mixed sizes can leave some pieces soft while larger ones are still firm."
   },
   {
     "lesson_title": "Precision vegetable cuts",
@@ -501,7 +501,7 @@
       "Leave it for another student"
     ],
     "correct_index": 1,
-    "feedback": "Damaged equipment should not be used."
+    "feedback": "Take the knife out of use and tell the supervisor. A loose handle can twist or detach during a cut. Use an inspected replacement."
   },
   {
     "lesson_title": "Knife selection and maintenance",
@@ -571,7 +571,7 @@
       "20%"
     ],
     "correct_index": 1,
-    "feedback": "400 ÷ 500 × 100 = 80%."
+    "feedback": "Divide usable weight by purchased weight and multiply by 100. Here 400 ÷ 500 × 100 gives 80%, so 100 g remains outside the usable yield."
   },
   {
     "lesson_title": "Vegetable preparation and yield",
@@ -641,7 +641,7 @@
       "Gather equipment after cooking begins"
     ],
     "correct_index": 1,
-    "feedback": "Mise en place supports an organised workflow."
+    "feedback": "Read the full recipe first so you can spot steps needing advance preparation, then organise ingredients and equipment in working order."
   },
   {
     "lesson_title": "Mise en place",
@@ -711,7 +711,7 @@
       "A task not needed for service"
     ],
     "correct_index": 1,
-    "feedback": "Dependencies influence preparation order."
+    "feedback": "Start with the task that other tasks depend on. Delaying it can hold up several later steps even when those steps are short."
   },
   {
     "lesson_title": "Planning a preparation list",
@@ -781,7 +781,7 @@
       "0.5"
     ],
     "correct_index": 1,
-    "feedback": "Divide target portions by original portions."
+    "feedback": "Divide the target six portions by the original four to get 1.5. Multiply the ingredient quantities by 1.5 and check batch size, equipment and cooking time separately."
   },
   {
     "lesson_title": "Weighing and recipe scaling",
@@ -851,7 +851,7 @@
       "Remove the label and store it"
     ],
     "correct_index": 1,
-    "feedback": "Inspect deliveries and document issues."
+    "feedback": "Hold the delivery item and follow the rejection or quarantine procedure. Damaged packaging may compromise the product. Keep it apart from accepted stock and record what happened."
   },
   {
     "lesson_title": "Receiving and storing ingredients",
@@ -921,7 +921,7 @@
       "Boiling"
     ],
     "correct_index": 1,
-    "feedback": "Roasting uses dry heat."
+    "feedback": "Roasting surrounds food with dry heat, which helps its surface dry and brown. Steaming uses moist heat and gives a different finish."
   },
   {
     "lesson_title": "Essential cooking methods",
@@ -991,7 +991,7 @@
       "Ignoring the texture"
     ],
     "correct_index": 1,
-    "feedback": "Controlled heat helps manage texture."
+    "feedback": "Gentle, controlled heat helps limit rapid tightening of egg proteins. Follow the approved recipe and its cooking checks while monitoring the texture."
   },
   {
     "lesson_title": "Egg cookery",
@@ -1033,7 +1033,7 @@
       "Follow hygiene procedure"
     ],
     "correct_index": 2,
-    "feedback": "Follow hygiene procedure. Review the lesson method and approved workplace procedure where relevant."
+    "feedback": "After handling raw egg, wash your hands and clean and disinfect affected equipment and surfaces under the workplace procedure to prevent transfer to other food."
   },
   {
     "lesson_title": "Egg cookery",
@@ -1061,7 +1061,7 @@
       "Ignore the storage time"
     ],
     "correct_index": 1,
-    "feedback": "Use approved time and temperature controls."
+    "feedback": "If the rice is neither being served nor kept under approved hot holding, start the validated cooling and storage procedure promptly. Leaving it at room temperature can allow bacteria to grow and produce toxins."
   },
   {
     "lesson_title": "Rice and pasta",
@@ -1131,7 +1131,7 @@
       "To avoid checking tenderness"
     ],
     "correct_index": 1,
-    "feedback": "Similar sizes help ingredients cook consistently."
+    "feedback": "Cut soup vegetables to similar thickness so they soften at a similar rate. Mixed sizes can leave large pieces firm while small ones break down."
   },
   {
     "lesson_title": "Soups and simple dishes",
@@ -1159,7 +1159,7 @@
       "Reuse a dirty spoon"
     ],
     "correct_index": 1,
-    "feedback": "Use a clean tasting spoon. Review the lesson method and approved workplace procedure where relevant."
+    "feedback": "Use a clean spoon for each taste. A used spoon can transfer saliva and contamination back into the batch."
   },
   {
     "lesson_title": "Soups and simple dishes",
