@@ -23,6 +23,7 @@ select,textarea{display:block;margin:.5rem 0 1rem}textarea{width:100%}summary{cu
 <article id="practice"></article>
 </main>
 <script type="module">
+import {renderRecipeCosting} from './recipe-costing.mjs';
 import {practicalOutcome,ratings} from "./practical-rubric.mjs";
 const choice=document.getElementById('lessonChoice');
 const practice=document.getElementById('practice');
@@ -118,6 +119,7 @@ try{
       for(const task of lesson.tasks)add(tasks,'li',task);
     }
 
+    if(!packMode&&level===3&&lesson.title==='Recipe costing and yield')renderRecipeCosting(practice);
     add(practice,'h3','Kitchen decision');
     add(practice,'p',activity.scenario);
     const label=add(practice,'label','Your response');

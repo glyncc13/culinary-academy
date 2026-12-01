@@ -94,6 +94,15 @@ async function run() {
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         }
         await selector.selectOption({label: 'Recipe costing and yield'});
+        const costing = page.getByRole('group', {name: 'Recipe costing calculator'});
+        await costing.getByRole('button', {name: 'Calculate recipe cost'}).press('Enter');
+        await costing.getByRole('status').getByText(/75.0%.*£4.00 per kg.*£9.60.*£1.20/).waitFor();
+        await costing.getByLabel('Saleable portions').fill('6');
+        await costing.getByRole('button', {name: 'Calculate recipe cost'}).press('Enter');
+        await costing.getByRole('status').getByText(/Cost per saleable portion: £1.60/).waitFor();
+        await costing.getByLabel('Usable weight (g)', {exact: true}).fill('2001');
+        await costing.getByRole('button', {name: 'Calculate recipe cost'}).press('Enter');
+        await costing.getByRole('status').getByText(/Usable weight cannot exceed purchase weight/).waitFor();
         await page.getByText('Reveal suggested response').press('Enter');
         await page.getByText(/£1.20 per plate/).waitFor();
         await page.getByText('Practical observation rubric').press('Enter');

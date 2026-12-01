@@ -66,3 +66,5 @@ On 30 November 2026, a read-only check in Culinary Academy V2 Test matched each 
 The development branch has an automated desktop and mobile check for recovering from a failed signed media request. It checks that the learner can retry and the player requests a fresh link. Actual presenter playback and caption checks remain pending.
 
 The development membership portal links saved Level 1 revision entries to the relevant lesson and focuses the first missed question. It restores feedback for saved answers and supports keyboard undo in method-order practice. These formative activities carry no certificate credit.
+
+Level 1 membership simulations now provide a keyboard-operable reset and a single live progress announcement. Level 3 recipe costing includes an interactive worked example and a draft presenter script. The example uses fictional invoices and is scoped to internal review.

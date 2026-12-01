@@ -182,3 +182,13 @@ Follow the kitchen’s cross-contact controls and confirm the final plate at han
 “The server says one thing. The kitchen reads the ticket differently. Pause the order and ask the responsible person to confirm the exact request. Repeat it back and check that the kitchen can follow the required ingredient and preparation controls. At the pass, ask the person receiving the plate to confirm the instruction. If anything remains uncertain, follow the venue’s procedure for declining the order.”
 
 **Visual direction:** Film a mock verbal handover beside a fictional ticket. Caption both the original request and the confirmed read-back. Use a second take to show the stop and escalation.
+
+## Level 3 presenter script — Recipe costing and yield
+
+**Open on the scale.** “We bought two kilograms for six pounds. After trimming, the scale shows one and a half kilograms usable. Divide the usable weight by the purchase weight. This gives a yield of 75 per cent.”
+
+**Show the invoice and the recipe side by side.** “Six pounds divided by one and a half kilograms gives four pounds per usable kilogram. The recipe uses one point two kilograms, so that ingredient costs four pounds eighty. Add the other ingredients and garnish, also four pounds eighty in this example. The batch costs nine pounds sixty.”
+
+**Show the eight finished portions.** “Divide by the number of portions you can actually sell. Eight portions cost one pound twenty each. If only six can be sold, the cost rises to one pound sixty. Record what happened before changing the standard recipe cost.”
+
+Use an overhead scale shot with readable units, then a text callout for each calculation. Read out every displayed amount and label usable and purchase weights explicitly. Ask the learner to calculate the six-portion cost before revealing it. Use fictional invoices and a chef-approved preparation for any filmed demonstration.

@@ -149,3 +149,13 @@ test('the timed service pack references the four cookery units present in the cr
   for (const unit of [pack.unit, ...pack.related_units]) assert.ok(crosswalk.includes('| ' + unit + ' |'));
   assert.match(pack.feedback, /Hold the affected main course/);
 });
+
+test('recipe costing keeps usable yield, batch cost and saleable portions separate', async () => {
+  const {recipeCosting} = await import('../review/recipe-costing.mjs');
+  const input = {purchaseGrams: 2000, usableGrams: 1500, purchasePence: 600, usedGrams: 1200, otherPence: 480, portions: 8};
+  assert.deepEqual(recipeCosting(input), {yieldPercent: 75, usableKgPence: 400, batchPence: 960, portionPence: 120});
+  assert.equal(recipeCosting({...input, portions: 6}).portionPence, 160);
+  for (const invalid of [{portions: 0}, {usedGrams: 1501}, {usableGrams: 2001}, {purchasePence: 2.5}]) {
+    assert.throws(() => recipeCosting({...input, ...invalid}), RangeError);
+  }
+});

@@ -34,8 +34,37 @@ const activities={
 };
 const sim=activities[l.title];if(!sim)return;
 const panel=node('section',undefined,a);node('h3',sim.title,panel);node('p','Choose the matching action or equipment for each card.',panel);
-const status=node('p','0 / 3 correct',panel);status.setAttribute('role','status');const correct=new Set();const board=node('div',undefined,panel);board.className='sim-board';
-sim.items.forEach(([prompt,answer],i)=>{const card=node('fieldset',undefined,board);card.className='sim-card';node('legend',prompt,card);card.append(simIllustration(sim.title,i));const select=node('select',undefined,card);select.setAttribute('aria-label',prompt);const placeholder=node('option','Choose a response',select);placeholder.value='';placeholder.disabled=true;placeholder.selected=true;const options=sim.items.map(x=>x[1]);options.slice(i).concat(options.slice(0,i)).reverse().forEach(t=>{const o=node('option',t,select);o.value=t});const response=node('p','',card);response.setAttribute('aria-live','polite');select.onchange=()=>{if(select.value===answer){correct.add(i);card.dataset.correct='true';response.textContent='Correct — '+answer;}else{correct.delete(i);card.dataset.correct='false';response.textContent='Try again. Review the lesson guidance.'}status.textContent=correct.size+' / 3 correct';if(correct.size===3)status.textContent+=' — scenario complete!'}});
+const status=node('p','0 / 3 correct',panel);status.setAttribute('role','status');
+const correct=new Set(), board=node('div',undefined,panel), cards=[];
+board.className='sim-board';
+sim.items.forEach(([prompt,answer],i)=>{
+ const card=node('fieldset',undefined,board);card.className='sim-card';node('legend',prompt,card);
+ card.append(simIllustration(sim.title,i));
+ const select=node('select',undefined,card);select.setAttribute('aria-label',prompt);
+ const placeholder=node('option','Choose a response',select);placeholder.value='';placeholder.disabled=true;placeholder.selected=true;
+ const options=sim.items.map(x=>x[1]);options.slice(i).concat(options.slice(0,i)).reverse().forEach(text=>{
+  const option=node('option',text,select);option.value=text;
+ });
+ const response=node('p','',card);
+ select.onchange=()=>{
+  if(select.value===answer){
+   correct.add(i);card.dataset.correct='true';response.textContent='Correct.';
+  }else{
+   correct.delete(i);card.dataset.correct='false';response.textContent='Try again. Recheck the card and compare its options with the lesson method.';
+  }
+  status.textContent=(select.value===answer?'Correct. ':'Try again. ')+correct.size+' / 3 correct'+(correct.size===3?' — scenario complete!':'');
+ };
+ cards.push({card,select,response});
+});
+const reset=node('button','Reset simulation',panel);
+reset.onclick=()=>{
+ correct.clear();
+ for(const {card,select,response} of cards){
+  select.value='';response.textContent='';delete card.dataset.correct;
+ }
+ status.textContent='Simulation reset. 0 / 3 correct.';
+ cards[0].select.focus();
+};
 }
 function activity(l,a){
 node('h3','Interactive skills practice',a);
