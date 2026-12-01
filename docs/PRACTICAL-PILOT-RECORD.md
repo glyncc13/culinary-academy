@@ -89,6 +89,10 @@ Record a recipe reference for each proposed product before scheduling a kitchen 
 
 Check the oven and cooling capacity, how scaled batches fit the equipment, and the approved cooling and storage controls. Observe each product to verify that the instructions, evidence prompts and rubric agree. Record any additional product or method needed before claiming wider coverage.
 
+## Unit 716 fermented dough pilot
+
+Approve the two recipes, batch sizes, mixer procedures, proofing criteria and allergen controls. Observe both dough methods and record proof readiness, yield and baked quality. Confirm the wider range before any formal assessment mapping.
+
 ## Pilot close
 
 Record one outcome for each pack: usable for internal practice, amend and re-pilot, or hold. Log the reasons and actions above, preserve earlier decisions, and refer safety or assessment concerns for independent review. The regulated assessment remains subject to the awarding organisation’s requirements and the approved centre’s procedures.

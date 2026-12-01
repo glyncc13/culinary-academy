@@ -24,7 +24,7 @@ The mapping uses unit numbers from handbook §1 and the Academy’s exact lesson
 | 713 | Hot and cold desserts | `Custards and desserts` | Partial | The dedicated dessert pack adds individual hot apple crumbles and chilled panna cotta. Observe production, cooling, holding and release. Confirm the remaining product and method range with a qualified reviewer. |
 | 714 | Paste products | `Shortcrust pastry fundamentals`, `Choux pastry` | Partial | The dedicated pastry pack adds shortcrust fruit tartlets and filled choux buns. Review the remaining paste and finished-product range with a qualified reviewer. |
 | 715 | Biscuits, cakes and sponges | `Shortcrust pastry fundamentals` (transferable pastry preparation) | Partial | The unit 715 internal pack adds shortbread, creamed cake and whisked sponge. Confirm approved recipes and extend product and method coverage against the handbook before regulated assessment. |
-| 716 | Fermented dough | `Bread fermentation` | Partial | Extend the proving exercise to the required finished products and production methods, then observe repeatable outcomes. |
+| 716 | Fermented dough | `Bread fermentation` | Partial | The fermented breads practice pack adds lean rolls and enriched buns, using observed proof readiness and finished yield comparisons. Confirm the remaining product and method range with a qualified reviewer. |
 
 The [internal practice packs](../curriculum/qualification-practice-packs.json) are available in the local reviewer at `/review/level-2-practice.html?packs=1`.
 

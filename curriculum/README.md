@@ -35,3 +35,5 @@ The reviewer also includes **Portioning and cooking poultry two ways** (710) and
 The reviewer also includes **Producing hot and cold desserts for service** (713), which compares two production schedules and uses a supervised service decision.
 
 The reviewer also includes **Preparing shortcrust and choux pastry for service** (714), with an observation rubric and a decision on whether to hold a failed batch.
+
+The qualification reviewer also includes **Producing and comparing fermented breads** (716), with a supervised lean roll and enriched bun comparison.

@@ -474,5 +474,38 @@
       ]
     },
     "reassessment": "Repeat the incomplete product or criterion using an agreed approved recipe. Record the new attempt separately and compare its result against the original product tolerance."
+  },
+  {
+    "unit": 716,
+    "lesson_title": "Producing and comparing fermented breads",
+    "status": "draft",
+    "objectives": [
+      "Produce a lean bread roll and an enriched bun from approved yeast dough recipes.",
+      "Observe dough development and proof readiness and explain an adjustment.",
+      "Compare baked yield, crust, crumb and portion consistency before handover."
+    ],
+    "practical": "Make one batch of lean bread rolls and one batch of enriched buns in a supervised kitchen.",
+    "resources": [
+      "Use approved recipes specifying flour, yeast, liquids and any milk, egg or other enrichments. Verify current ingredient information and check allergens before starting.",
+      "Prepare scales, bowls, scrapers, suitable mixing equipment, trays, an approved proofing area, an oven and cooling racks. Agree batch size, portion tolerance and finish criteria."
+    ],
+    "tasks": [
+      "Plan both batches backwards from handover. Record ingredient quantities and the target dough conditions from each recipe.",
+      "Mix each dough using the approved method. Observe dough development. Record the conditions and the checks used to decide when to move to dividing and shaping.",
+      "Divide and shape consistent portions. Monitor proofing under the approved conditions and record one observation before baking each batch.",
+      "Bake using recipe checks and handle hot equipment safely. Cool and assess both products against the brief. Record actual yield, crust and crumb, then label and store as directed."
+    ],
+    "scenario": "The enriched buns are at their planned bake time, but their appearance indicates they have not reached the recipe’s proofing target. The oven is already hot. What do you do?",
+    "feedback": "Hold the enriched buns and tell the supervisor. Check the recipe’s proofing criteria and conditions. Adjust the bake schedule and reassess readiness rather than relying on elapsed time alone. Record the change and expected handover.",
+    "assessment_evidence": "Collect both approved recipe references, the production plan, observed dough development and shaping, the proofing and bake checks, and the finished yield and quality comparison.",
+    "practical_rubric": {
+      "safety": "Checks allergens and ingredient specifications, follows mixer and oven procedures, and applies approved cooling, storage and labelling controls.",
+      "criteria": [
+        "Plans both recipes and scales and portions batches consistently.",
+        "Demonstrates both approved methods and uses observable checks to judge dough and proof readiness.",
+        "Produces and compares both finished products and explains one justified adjustment."
+      ]
+    },
+    "reassessment": "Repeat the affected batch or technique under supervision. Record new proofing observations and finished product results separately, then compare against the agreed tolerances."
   }
 ]

@@ -64,3 +64,5 @@ The 17 draft lesson methods and practical tasks were desk-reviewed. Use the less
 On 30 November 2026, a read-only check in Culinary Academy V2 Test matched each of the 17 lesson titles to one lesson record, one video mapping and one object in the private video bucket. The repository check also matched 17 unique presenter IDs by title. These checks establish that records and objects exist. A signed-in reviewer still needs to confirm correct content, end-to-end playback, captions, audio clarity and mobile controls for each lesson. Record pass or remediation in this register without copying signed URLs.
 
 The development branch has an automated desktop and mobile check for recovering from a failed signed media request. It checks that the learner can retry and the player requests a fresh link. Actual presenter playback and caption checks remain pending.
+
+The development membership portal links saved Level 1 revision entries to the relevant lesson and focuses the first missed question. It restores feedback for saved answers and supports keyboard undo in method-order practice. These formative activities carry no certificate credit.
