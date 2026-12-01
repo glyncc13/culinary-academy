@@ -53,3 +53,8 @@ Record pass/fail, timestamp, candidate SHA, anonymised evidence and defect ID. R
 
 ## Gate D: commercial approval
 Private repository and rotate exposed assessment bank; complete legal trader details, support email, domain, age policy, privacy retention, tax and consumer subscription review; implement durable terms acceptance and required notices; verify monitoring, recovery and payment failure paths. Obtain separate approval for live Stripe and production environment. No accreditation claims before approval by an accreditor. Revisit Institute of Hospitality endorsement, CPD and approved qualification partner routes after build acceptance; verify current criteria and costs before applying.
+
+
+## Administrator learner performance
+
+In the MFA-gated administrator dashboard, open **Learner performance** and enter the account UUID from **Student accounts**. The development report shows the newest 20 lesson completions, 20 theory attempts and 20 practical submissions for that learner, with an explicit notice if older records exist. It excludes raw evidence, answers and feedback, and logs the lookup in the administrator audit trail. Verify with synthetic accounts on the V2 test deployment before rollout.

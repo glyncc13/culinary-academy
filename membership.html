@@ -223,6 +223,47 @@ $('mfaOpen').onclick=run(async()=>{const panel=$('mfaPanel');panel.hidden=false;
 $('privacyOpen').onclick=run(async()=>{const panel=$('privacyPanel');panel.hidden=false;panel.replaceChildren();const request=async fields=>{const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sign in first');const r=await fetch('/.netlify/functions/academy-privacy',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(fields)});if(!r.ok)throw Error('Privacy service unavailable');return r.json();};const select=document.createElement('select');for(const kind of ['access','erasure','rectification','restriction','objection','portability']){const option=document.createElement('option');option.value=kind;option.textContent=kind;select.append(option);}const b=document.createElement('button');b.textContent='Submit privacy request';b.onclick=run(async()=>{await request({kind:select.value});say('Request received for review');});panel.append(select,b);const d=await request({action:'list'});for(const row of d.rows){const p=document.createElement('p');p.textContent=row.kind+' · '+row.status+' · '+row.created_at;panel.append(p);}});
 async function checkAdmin(n){try{await adminRequest('audit');if(n===epoch)$('adminOpen').hidden=false;}catch{}}
 $('adminOpen').onclick=run(async()=>{const panel=$('adminPanel');panel.hidden=false;panel.replaceChildren();const n=epoch;const heading=document.createElement('h2');heading.textContent='Administrator dashboard';panel.append(heading);const nav=document.createElement('nav'),body=document.createElement('div');panel.append(nav,body);let sequence=0;
+nav.append(learningButton('Learner performance',async()=>{
+ const seq=++sequence;body.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='Learner performance';
+ const form=document.createElement('form'),label=document.createElement('label'),input=document.createElement('input');
+ label.textContent='Learner account UUID';input.required=true;input.autocomplete='off';input.maxLength=36;
+ input.pattern='[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
+ label.append(input);
+ const submit=document.createElement('button');submit.textContent='Load learner performance';
+ const result=document.createElement('div'),status=document.createElement('p');status.setAttribute('role','status');
+ form.append(label,submit,status);body.append(heading,form,result);input.focus();
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const id=input.value.trim();
+  submit.disabled=true;result.replaceChildren();status.textContent='Loading learner performance…';
+  void (async()=>{
+   try{
+    const {report}=await adminRequest('studentPerformance',{id});
+    if(n!==epoch||seq!==sequence)return;
+    status.textContent='Recent records for '+id;
+    const date=value=>value?new Date(value).toLocaleDateString('en-GB'):'Date unavailable';
+    const lesson=row=>row.lessons?.title||row.lesson_id;
+    const addGroup=(title,section,describe)=>{
+     const h=document.createElement('h4');h.textContent=title;result.append(h);
+     if(section.rows.length){
+      const list=document.createElement('ul');
+      for(const row of section.rows){const item=document.createElement('li');item.textContent=describe(row);list.append(item);}
+      result.append(list);
+     }
+     const note=document.createElement('p');
+     note.textContent=!section.rows.length?'No records for this learner.':
+      section.hasMore?'Showing the newest 20 records; older records are omitted.':'Showing '+section.rows.length+' records.';
+     result.append(note);
+    };
+    addGroup('Completed lessons',report.lessons,row=>lesson(row)+' · '+date(row.completed_at));
+    addGroup('Theory attempts',report.theory,row=>'Level '+row.level+' · '+row.score+'% · '+(row.passed?'Passed':'Review required')+' · '+date(row.submitted_at));
+    addGroup('Practical submissions',report.practical,row=>lesson(row)+' · '+({pending:'Awaiting review',competent:'Competent',revise:'Reassessment requested'})[row.status]+' · '+date(row.reviewed_at||row.created_at));
+   }catch(error){if(n===epoch&&seq===sequence)status.textContent=error.message}
+   finally{submit.disabled=false}
+  })();
+ };
+}));
 nav.append(learningButton('Allocate supervisor',async()=>{++sequence;body.replaceChildren();const supervisor=document.createElement('input'),student=document.createElement('input');supervisor.placeholder='Supervisor account UUID';student.placeholder='Student account UUID';supervisor.setAttribute('aria-label','Supervisor account UUID');student.setAttribute('aria-label','Student account UUID');body.append(supervisor,student,learningButton('Confirm allocation',async()=>{if(!confirm('Grant supervisor access to this student?'))return;await learningRequest('allocate',{supervisor_id:supervisor.value.trim(),student_id:student.value.trim(),confirm:'ALLOCATE'});say('Supervisor allocated')}));}));
 nav.append(learningButton('Manage supervisor permissions',async()=>{const seq=++sequence;body.replaceChildren();const d=await learningRequest('allocations');if(n!==epoch||seq!==sequence)return;const change=async(operation,supervisor_id,student_id,replacement_id)=>{if(n!==epoch||seq!==sequence)return;if(!confirm('Confirm '+operation+' supervisor access?'))return;await learningRequest('changeSupervisor',{operation,supervisor_id,student_id,replacement_id,confirm:operation.toUpperCase()});if(n===epoch&&seq===sequence){body.replaceChildren();say('Permissions updated. Reopen Manage supervisor permissions to refresh.')}};for(const s of d.supervisors){const a=document.createElement('article'),h=document.createElement('h4');h.textContent='Supervisor '+s.user_id;a.append(h,learningButton('Revoke supervisor access',()=>change('revoke',s.user_id)));for(const row of d.rows.filter(r=>r.supervisor_id===s.user_id)){const p=document.createElement('p');p.textContent='Student '+row.student_id;const replacement=document.createElement('input');replacement.placeholder='Replacement supervisor UUID';replacement.setAttribute('aria-label','Replacement supervisor UUID');a.append(p,learningButton('Remove allocation',()=>change('remove',s.user_id,row.student_id)),replacement,learningButton('Reassign student',()=>change('reassign',s.user_id,row.student_id,replacement.value.trim())))}body.append(a)}if(!d.supervisors.length)body.textContent='No supervisors found';}));
 nav.append(learningButton('Review curriculum drafts',async()=>{++sequence;body.replaceChildren();const d=await learningRequest('drafts');for(const row of d.rows){const a=document.createElement('article'),pre=document.createElement('pre');pre.textContent=JSON.stringify(row.content,null,2);a.append(pre);if(!row.approved)a.append(learningButton('Approve reviewed content',async()=>{if(!confirm('Confirm professional content and food safety review is complete?'))return;await learningRequest('approve',{lesson_id:row.lesson_id,confirm:'REVIEWED'});say('Content approved; new lessons still require publication');}));body.append(a)}}));

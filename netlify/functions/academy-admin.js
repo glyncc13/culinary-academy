@@ -13,6 +13,23 @@ exports.handler=async event=>{
  const str=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
  let targetId;const requestId=randomUUID();const audit=async target=>{targetId=target;await record('attempted')};const record=async outcome=>db('academy_admin_audit',{method:'POST',body:JSON.stringify({actor:user.id,action:x.action,target:targetId,request_id:requestId,outcome})});const mutate=async fn=>{try{const result=await fn();await record('succeeded');return result}catch(e){try{await record('failed')}catch{}throw e}};
  const write=async(path,body,method='POST',headers={})=>mutate(()=>db(path,{method,headers,body:JSON.stringify(body)}));
+ if(x.action==='studentPerformance'){
+ if(!uuid(x.id))return json(400,{error:'Enter a valid learner account UUID'});
+ await audit(x.id);
+ const filter='&user_id=eq.'+x.id;
+ const limit=20;
+ const fetchRows=(table,columns,order)=>db(table+'?select='+columns+filter+'&order='+order+'&limit='+(limit+1));
+ const report=await mutate(async()=>{
+   const [lessons,theory,practical]=await Promise.all([
+     fetchRows('academy_progress','lesson_id,completed_at,lessons(title)','completed_at.desc,lesson_id.asc'),
+     fetchRows('academy_attempts','level,score,passed,submitted_at','submitted_at.desc,id.desc'),
+     fetchRows('academy_practical_submissions','lesson_id,status,created_at,reviewed_at,lessons(title)','created_at.desc,id.desc'),
+   ]);
+   const recent=rows=>({rows:rows.slice(0,limit),hasMore:rows.length>limit});
+   return {lessons:recent(lessons),theory:recent(theory),practical:recent(practical)};
+ });
+ return json(200,{report});
+ }
  if(x.action==='studentAccounts'){
  const response=await fetch(process.env.SUPABASE_URL+'/auth/v1/admin/users?page=1&per_page=200',{headers:{apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+process.env.SUPABASE_SERVICE_ROLE_KEY}});
  if(!response.ok)throw Error('User list unavailable');const data=await response.json();return json(200,{rows:data.users.map(u=>({id:u.id,email:u.email,created_at:u.created_at,email_confirmed_at:u.email_confirmed_at,last_sign_in_at:u.last_sign_in_at}))});
@@ -39,7 +56,16 @@ exports.handler=async event=>{
  }
  if(x.action==='publishLesson'){
  if(!uuid(x.id)||!['draft','published'].includes(x.status))return json(400,{error:'Invalid status'});
- await audit(x.id);await write('lessons?id=eq.'+x.id,{status:x.status},'PATCH');return json(200,{ok:true});
+ await audit(x.id);
+ let rows;
+ try{
+   rows=await db('lessons?id=eq.'+x.id+'&select=id',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:x.status})});
+ }catch(error){
+   try{await record('failed')}catch{}
+   throw error;
+ }
+ await record(rows.length?'succeeded':'failed');
+ return rows.length?json(200,{ok:true}):json(404,{error:'Lesson not found'});
  }
  if(!uuid(x.id))return json(400,{error:'Invalid record identifier'});
  let path,body;

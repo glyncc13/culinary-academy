@@ -141,3 +141,54 @@ test('formative practice requires active membership',async()=>{
  const h=load('academy-learning',{json,currentUser:async()=>({id:'student'}),db:async()=>[]},{},{ACADEMY_ENABLE_LEVEL1_FORMATIVE:'true'});
  assert.equal((await h(event({action:'formativeDashboard'}))).statusCode,403);
 });
+
+test('learner performance requires MFA and an exact UUID', async () => {
+  for (const [mfa, expected] of [[false, 403], [true, 400]]) {
+    const handler = load('academy-admin', {json, currentUser: async () => ({id: 'admin'}), hasMfa: async () => mfa,
+      db: async path => {
+        assert.match(path, /^academy_admins\?/);
+        return [{}];
+      }});
+    assert.equal((await handler(event({action: 'studentPerformance', id: 'other&limit=1000'}))).statusCode, expected);
+  }
+});
+
+test('learner performance is scoped, bounded and audited without private assessment evidence', async () => {
+  const id = '12345678-1234-4234-8234-123456789abc';
+  const records = [], reads = [];
+  const handler = load('academy-admin', {json, currentUser: async () => ({id: 'admin'}), hasMfa: async () => true,
+    db: async (path, options) => {
+      if (path.startsWith('academy_admins?')) return [{}];
+      if (path === 'academy_admin_audit') {records.push(JSON.parse(options.body));return null;}
+      assert.ok(path.includes('&user_id=eq.' + id));
+      assert.ok(path.endsWith('&limit=21'));
+      assert.doesNotMatch(path, /evidence|feedback|answers|recipient_name|email/);
+      reads.push(path.split('?')[0]);
+      return path.startsWith('academy_attempts?') ? Array.from({length: 21}, () => ({level: 1, score: 90, passed: true})) : [];
+    }});
+  const response = await handler(event({action: 'studentPerformance', id}));
+  assert.equal(response.statusCode, 200);
+  const {report} = JSON.parse(response.body);
+  assert.deepEqual(reads, ['academy_progress', 'academy_attempts', 'academy_practical_submissions']);
+  assert.equal(report.theory.rows.length, 20);
+  assert.equal(report.theory.hasMore, true);
+  assert.deepEqual(report.lessons, {rows: [], hasMore: false});
+  assert.deepEqual(records.map(record => [record.target, record.outcome]), [[id, 'attempted'], [id, 'succeeded']]);
+  assert.equal(records[0].request_id, records[1].request_id);
+});
+
+test('publishing a missing lesson returns not found and records failure', async () => {
+  const id = '12345678-1234-4234-8234-123456789abc';
+  const records = [];
+  const handler = load('academy-admin', {json, currentUser: async () => ({id: 'admin'}), hasMfa: async () => true,
+    db: async (path, options) => {
+      if (path.startsWith('academy_admins?')) return [{}];
+      if (path === 'academy_admin_audit') {records.push(JSON.parse(options.body));return null;}
+      assert.equal(path, 'lessons?id=eq.' + id + '&select=id');
+      assert.equal(options.headers.Prefer, 'return=representation');
+      assert.deepEqual(JSON.parse(options.body), {status: 'published'});
+      return [];
+    }});
+  assert.equal((await handler(event({action: 'publishLesson', id, status: 'published'}))).statusCode, 404);
+  assert.deepEqual(records.map(record => record.outcome), ['attempted', 'failed']);
+});
