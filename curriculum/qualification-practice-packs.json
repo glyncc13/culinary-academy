@@ -377,6 +377,39 @@
     "reassessment": "Repeat the missed method, portion check or delay decision with an agreed recipe and brief. Keep the original and reassessment observations."
   },
   {
+    "unit": 713,
+    "lesson_title": "Producing hot and cold desserts for service",
+    "status": "draft",
+    "objectives": [
+      "Coordinate two desserts with different baking, chilling and service timelines.",
+      "Assess portion yield, texture and finish against two approved recipe cards.",
+      "Use the recipe and allergen records to decide whether each dessert can be released."
+    ],
+    "practical": "Prepare individual hot apple crumbles and chilled vanilla panna cotta in a supervised kitchen using approved recipes.",
+    "resources": [
+      "Use approved recipes and current ingredient specifications for apples, crumble topping, dairy and the setting ingredient. Verify milk and any gluten-containing cereal used, plus all garnishes and substitutions.",
+      "Prepare scales, a saucepan, baking dishes, portion moulds, a suitable oven, chilled storage and a clean temperature probe. Agree portion tolerances and service checks with the supervisor."
+    ],
+    "tasks": [
+      "Work backwards from service. Reserve chilling capacity and allow time for the cold dessert to set before scheduling the hot dessert.",
+      "Prepare the panna cotta, portion consistently, and record cooling and chilled storage checks using the approved procedure.",
+      "Prepare and bake the crumbles. Check fruit tenderness, topping colour and portion consistency. Use the approved service controls and handle hot dishes safely.",
+      "Compare the two finishes and actual yields. Record ingredient and allergen checks, describe one texture fault and propose a change for a repeat trial."
+    ],
+    "scenario": "The panna cotta is still liquid at the planned handover. A colleague suggests serving it anyway and using a different garnish. What do you do?",
+    "feedback": "Hold the panna cotta and tell the supervisor. Check the recipe, setting time and the cooling and storage record. Agree a revised handover or approved replacement. Verify any changed garnish against the current allergen information before release.",
+    "assessment_evidence": "Collect the two recipe versions, timed production plan, observed preparation and finishing, the cooling and storage record, allergen checks, portion results and handover decision.",
+    "practical_rubric": {
+      "safety": "Follows the approved cooling and storage controls, verifies ingredients and allergens before release, and handles hot dishes safely.",
+      "criteria": [
+        "Plans both methods against service time and reserves sufficient oven and chilling capacity.",
+        "Prepares and finishes both desserts using the approved methods and records appropriate texture and portion checks.",
+        "Explains one quality fault, records the release decision for each dessert and proposes a practical correction."
+      ]
+    },
+    "reassessment": "Repeat the affected dessert under supervision with the approved recipe. Keep the original evidence and record the revised timing, safety checks and outcome separately."
+  },
+  {
     "unit": 715,
     "lesson_title": "Producing biscuits, cakes and sponges",
     "status": "draft",

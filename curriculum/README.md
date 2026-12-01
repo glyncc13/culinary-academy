@@ -31,3 +31,5 @@ The same reviewer includes **Producing and comparing two kitchen stocks** (707) 
 The reviewer includes **Preparing meat and offal for service** (709) and **Preparing and cooking fish and shellfish** (711). The packs use supervised approved recipes and record portion yields, cooking checks, quality and handover.
 
 The reviewer also includes **Portioning and cooking poultry two ways** (710) and **Finishing rice, pasta, grains and egg dishes** (712). These are supervised draft exercises with recipe-specific cooking and release checks.
+
+The reviewer also includes **Producing hot and cold desserts for service** (713), which compares two production schedules and uses a supervised service decision.
