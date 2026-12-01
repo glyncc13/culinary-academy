@@ -69,7 +69,7 @@ await showCertificates(n);checkAdmin(n);showSupervisor(n);if(n===epoch)showCompe
 const {data:lessons,error:le}=await client.rpc('academy_library');if(le)throw le;if(n!==epoch)return;
 $('progress').textContent=lessons.filter(l=>l.completed).length+' / '+lessons.length+' lessons completed';
 
-function renderLesson(l,target){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),steps=document.createElement('pre'),b=document.createElement('button');h.textContent=l.title;p.textContent=l.description||'';steps.textContent=Array.isArray(l.steps)?l.steps.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\n'):typeof l.steps==='string'?l.steps:JSON.stringify(l.steps??'');b.textContent=l.completed?'Completed':'Mark complete';b.disabled=l.completed;b.onclick=run(async()=>{const {error}=await client.rpc('academy_complete',{p_lesson:l.id});if(error)throw error;await refresh()});a.append(h,p,steps,b);const play=document.createElement('button');play.textContent='Watch lesson video';play.onclick=run(async()=>{const d=await videoRequest({action:'play',lesson_id:l.id});if(!d.url){say('No video attached to this lesson');return;}const v=document.createElement('video');v.controls=true;v.style.maxWidth='100%';v.src=storageUrl(d.url);a.append(v);play.disabled=true;});a.append(play);const structured=document.createElement('div');a.append(learningButton('Open structured lesson',async()=>{const d=await learningRequest('content',{lesson_id:l.id});if(d.content)renderStructured(d.content,structured,l.id,d.practice,d.saved);else structured.textContent='Reviewed structured content is not yet available.'}),structured);target.append(a)}
+function renderLesson(l,target){const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),steps=document.createElement('pre'),b=document.createElement('button');h.textContent=l.title;p.textContent=l.description||'';steps.textContent=Array.isArray(l.steps)?l.steps.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\n'):typeof l.steps==='string'?l.steps:JSON.stringify(l.steps??'');b.textContent=l.completed?'Completed':'Mark complete';b.disabled=l.completed;b.onclick=run(async()=>{const {error}=await client.rpc('academy_complete',{p_lesson:l.id});if(error)throw error;await refresh()});a.append(h,p,steps,b);renderLessonVideo(l,a);const structured=document.createElement('div');a.append(learningButton('Open structured lesson',async()=>{const d=await learningRequest('content',{lesson_id:l.id});if(d.content)renderStructured(d.content,structured,l.id,d.practice,d.saved);else structured.textContent='Reviewed structured content is not yet available.'}),structured);target.append(a)}
 const results=await Promise.all([client.from('academy_pathways').select('level,title,description').order('level'),client.from('academy_modules').select('slug,level,title,position').order('position'),client.from('academy_module_lessons').select('module_slug,lesson_id,position').order('position')]);
 if(n!==epoch)return;
 if(results.some(x=>x.error)){say('Course navigation unavailable; showing existing lessons.');for(const l of lessons)renderLesson(l,$('library'));return;}
@@ -93,6 +93,29 @@ display(await request('load'));
 }
 let storageOrigin;
 function storageUrl(path){const u=new URL(path.startsWith('/object/')?'/storage/v1'+path:path,storageOrigin);if(u.origin!==storageOrigin)throw Error('Invalid storage URL');return u.href;}
+function renderLessonVideo(lesson,container){
+ const watch=document.createElement('button'),status=document.createElement('p');
+ watch.textContent='Watch lesson video';status.setAttribute('role','status');
+ container.append(watch,status);
+ watch.onclick=async()=>{
+  watch.disabled=true;status.textContent='Loading lesson video…';
+  try{
+   const result=await videoRequest({action:'play',lesson_id:lesson.id});
+   if(!container.isConnected)return;
+   if(!result.url){status.textContent='No video attached to this lesson';watch.disabled=false;return;}
+   const video=document.createElement('video');
+   video.controls=true;video.playsInline=true;video.preload='metadata';video.style.maxWidth='100%';
+   video.setAttribute('aria-label',lesson.title+' presenter video');
+   video.addEventListener('loadedmetadata',()=>{status.textContent='';},{once:true});
+   video.addEventListener('error',()=>{
+    video.remove();status.textContent='The lesson video could not load. Try again to request a new link.';
+    watch.textContent='Retry lesson video';watch.disabled=false;
+   },{once:true});
+   video.src=storageUrl(result.url);
+   container.insertBefore(video,status);
+  }catch(error){status.textContent=error.message||'Video unavailable';watch.disabled=false;}
+ };
+}
 async function videoRequest(fields){const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sign in first');const r=await fetch('/.netlify/functions/academy-video',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(fields)});const d=await r.json();if(!r.ok)throw Error(d.error||'Video unavailable');return d;}
 async function adminRequest(action,fields={}){const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sign in first');const r=await fetch('/.netlify/functions/academy-admin',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action,...fields})});if(!r.ok)throw Error('Administrator request denied or unavailable');return r.json();}
 $('mfaOpen').onclick=run(async()=>{const panel=$('mfaPanel');panel.hidden=false;panel.replaceChildren();const {data,error}=await client.auth.mfa.listFactors();if(error)throw error;let factor=data.totp.find(f=>f.status==='verified');if(!factor){for(const pending of data.all.filter(f=>f.factor_type==='totp'&&f.status==='unverified')){const {error:cleanup}=await client.auth.mfa.unenroll({factorId:pending.id});if(cleanup)throw cleanup;}const {data:d,error:e}=await client.auth.mfa.enroll({factorType:'totp'});if(e)throw e;factor=d;const info=document.createElement('p');info.textContent='Enter this setup key into your authenticator app: '+d.totp.secret;panel.append(info);}const input=document.createElement('input');input.placeholder='Six-digit authenticator code';input.inputMode='numeric';input.autocomplete='one-time-code';const b=document.createElement('button');b.textContent='Verify authenticator';b.onclick=run(async()=>{const {error}=await client.auth.mfa.challengeAndVerify({factorId:factor.id,code:input.value.trim()});if(error)throw error;panel.replaceChildren();panel.hidden=true;await refresh();say('Authenticator verified');});panel.append(input,b);});
