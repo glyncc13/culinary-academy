@@ -3,15 +3,16 @@ const titles=['','Foundation','Professional Cookery','Advanced Cookery'];
 function pdf(c){
  const esc=s=>String(s).replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&');
  const line=(s,y,size)=>{const x=Math.max(35,(842-s.length*size*.52)/2);return 'BT /F1 '+size+' Tf '+x+' '+y+' Td ('+esc(s)+') Tj ET\n'};
- const stream='0.98 0.97 0.93 rg 0 0 842 595 re f\n0.65 0.52 0.27 RG 3 w 25 25 792 545 re S\n0.14 0.29 0.22 rg\n'+line('CULINARY ACADEMY - TEST EDITION',490,24)+line('Certificate of Completion',425,34)+line('Presented to',360,17)+line(c.recipient_name,310,Math.min(30,1400/c.recipient_name.length))+line('Level '+c.level+' - '+titles[c.level],250,25)+line('Completed required lessons and passed the assessment',210,15)+line('Issued: '+c.issued_at.slice(0,10),165,14)+line('Certificate: '+c.id,130,12)+line(site()+'/?verify='+c.id,95,10)+line('Internal learning achievement - not an accredited qualification.',55,12);
- const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'endstream'];
- let out='%PDF-1.4\n',offsets=[0];objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(out));out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const x=Buffer.byteLength(out);out+='xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';return Buffer.from(out);
+ const verificationUrl=site()+'/?verify='+c.id;
+ const stream='0.98 0.97 0.93 rg 0 0 842 595 re f\n0.65 0.52 0.27 RG 3 w 25 25 792 545 re S\n0.14 0.29 0.22 rg\n'+line('CULINARY ACADEMY - TEST EDITION',490,24)+line('Certificate of Completion',425,34)+line('Presented to',360,17)+line(c.recipient_name,310,Math.min(30,1400/c.recipient_name.length))+line('Level '+c.level+' - '+titles[c.level],250,25)+line('Completed required lessons and passed the assessment',210,15)+line('Issued: '+c.issued_at.slice(0,10),165,14)+line('Certificate: '+c.id,130,12)+line(verificationUrl,95,10)+line('Internal learning achievement - not an accredited qualification.',55,12);
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R] >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'endstream','<< /Type /Annot /Subtype /Link /Rect [35 88 807 108] /Border [0 0 0] /A << /S /URI /URI ('+esc(verificationUrl)+') >> >>'];
+ let out='%PDF-1.4\n',offsets=[0];objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(out));out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const x=Buffer.byteLength(out);out+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';return Buffer.from(out);
 }
 exports.handler=async event=>{
  try{
  if(event.httpMethod==='GET'){
  const id=event.queryStringParameters?.id||'';if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))return json(400,{error:'Invalid certificate number'});
- const rows=await db('academy_certificates?select=id,level,issued_at,revoked_at&id=eq.'+id);const c=rows[0];return json(200,c?{valid:!c.revoked_at,id:c.id,level:c.level,issued_at:c.issued_at,test:true}:{valid:false});
+ const rows=await db('academy_certificates?select=id,level,issued_at,revoked_at&id=eq.'+id);const c=rows[0];return json(200,c?{valid:!c.revoked_at,status:c.revoked_at?'revoked':'valid',id:c.id,level:c.level,issued_at:c.issued_at,test:true}:{valid:false,status:'not_found'});
  }
  if(event.httpMethod!=='POST')return json(405,{error:'Method not allowed'});
  let user;try{user=await currentUser(event)}catch{return json(401,{error:'Sign in required'})}

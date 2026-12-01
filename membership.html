@@ -279,7 +279,26 @@ for(const [action,fields] of Object.entries(forms)){const b=document.createEleme
 for(const action of ['studentAccounts','students','notes','pathways','modules','courses','assessments','certificates','subscriptions','reporting','audit','privacy']){const b=document.createElement('button');b.textContent=({studentAccounts:'Student accounts',students:'Learning records',notes:'Student notes',pathways:'Course pathways',modules:'Modules',courses:'Lesson library',assessments:'Assessments',certificates:'Certificates',subscriptions:'Memberships',reporting:'Reports',audit:'Audit log'})[action]||action;b.onclick=run(()=>load(action));nav.append(b);}await load('students');});
 async function downloadCertificate(level,name,consent){const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sign in first');const r=await fetch('/.netlify/functions/academy-certificate',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({level,name,consent})});if(!r.ok){const d=await r.json();throw Error(d.error||'Certificate unavailable');}const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='Culinary-Academy-Level-'+level+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 async function showCertificates(n){const {data,error}=await client.from('academy_certificates').select('id,level,recipient_name,issued_at,revoked_at').order('level');if(n!==epoch)return;const target=$('certificates');target.replaceChildren();const h=document.createElement('h3');h.textContent='Your certificates';target.append(h);if(error){const p=document.createElement('p');p.textContent='Certificates temporarily unavailable';target.append(p);return;}if(!data.length){const p=document.createElement('p');p.textContent='No certificates issued yet';target.append(p);}for(const c of data){const p=document.createElement('p');p.textContent='Level '+c.level+' · '+c.recipient_name+' · '+(c.revoked_at?'Revoked':c.id);target.append(p);if(!c.revoked_at){const b=document.createElement('button');b.textContent='Download PDF';b.onclick=run(()=>downloadCertificate(c.level));target.append(b);}}}
-async function verifyCertificate(){const id=$('verifyId').value.trim();const r=await fetch('/.netlify/functions/academy-certificate?id='+encodeURIComponent(id));const d=await r.json();$('verifyResult').textContent=d.valid?'Valid TEST certificate · Level '+d.level+' · Issued '+d.issued_at.slice(0,10):'Certificate not verified';}
+let certificateCheck=0;
+async function verifyCertificate(){
+ const id=$('verifyId').value.trim(),result=$('verifyResult'),check=++certificateCheck;
+ result.setAttribute('role','status');
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){
+  result.textContent='Enter a valid certificate number.';return;
+ }
+ result.textContent='Checking certificate…';
+ try{
+  const response=await fetch('/.netlify/functions/academy-certificate?id='+encodeURIComponent(id));
+  if(!response.ok)throw Error('Certificate verification is temporarily unavailable. Try again.');
+  const certificate=await response.json();
+  if(check!==certificateCheck)return;
+  result.textContent=certificate.valid
+   ?'Valid TEST certificate · Level '+certificate.level+' · Issued '+certificate.issued_at.slice(0,10)
+   :certificate.status==='revoked'?'This certificate has been revoked.':'Certificate record not found.';
+ }catch{
+  if(check===certificateCheck)result.textContent='Certificate verification is temporarily unavailable. Try again.';
+ }
+}
 $('verifyButton').onclick=run(verifyCertificate);const verifyId=new URLSearchParams(location.search).get('verify');if(verifyId){$('verifyId').value=verifyId;run(verifyCertificate)();}
 async function billing(name){const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sign in first');const r=await fetch('/.netlify/functions/'+name,{method:'POST',headers:{Authorization:'Bearer '+session.access_token}});const d=await r.json();if(!r.ok)throw Error(d.error||'Billing unavailable');const u=new URL(d.url);if(u.protocol!=='https:'||!['checkout.stripe.com','billing.stripe.com'].includes(u.hostname))throw Error('Invalid billing URL');location.assign(u.href)}
 try{const r=await fetch('/.netlify/functions/public-config');if(!r.ok)throw Error('Configuration unavailable');const {url,key}=await r.json();storageOrigin=new URL(url).origin;client=createClient(url,key);client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovering=true;$('recovery').hidden=false}if(['SIGNED_OUT','PASSWORD_RECOVERY','INITIAL_SESSION'].includes(event))setTimeout(run(refresh),0)});

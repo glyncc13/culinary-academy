@@ -58,3 +58,9 @@ Private repository and rotate exposed assessment bank; complete legal trader det
 ## Administrator learner performance
 
 In the MFA-gated administrator dashboard, open **Learner performance** and enter the account UUID from **Student accounts**. The development report shows the newest 20 lesson completions, 20 theory attempts and 20 practical submissions for that learner, with an explicit notice if older records exist. It excludes raw evidence, answers and feedback, and logs the lookup in the administrator audit trail. Verify with synthetic accounts on the V2 test deployment before rollout.
+
+## Certificate and notification acceptance
+
+Local verification covers certificate eligibility and issuance, existing PDF download and the PDF verification link. The verifier distinguishes valid, revoked, missing and invalid numbers, and shows no recipient identity. Test the complete journey on the private V2 platform using a synthetic learner, including administrator revocation and a subsequent verification.
+
+Notification retry tests use a simulated transport. A hosted check still needs an approved sender and test recipient. Confirm the deployed test build can queue one certificate event, suppress an ineligible recipient and reconcile an ambiguous provider response without duplicate delivery.

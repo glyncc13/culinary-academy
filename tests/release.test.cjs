@@ -192,3 +192,36 @@ test('publishing a missing lesson returns not found and records failure', async 
   assert.equal((await handler(event({action: 'publishLesson', id, status: 'published'}))).statusCode, 404);
   assert.deepEqual(records.map(record => record.outcome), ['attempted', 'failed']);
 });
+
+test('certificate verification distinguishes valid, revoked and missing without identity data', async () => {
+  const id = '12345678-1234-4234-8234-123456789abc';
+  for (const [revoked, expected] of [[false, 'valid'], [true, 'revoked'], [null, 'not_found']]) {
+    const handler = load('academy-certificate', {json, site:()=> 'https://example.test',
+      db:async path => {
+        assert.equal(path, 'academy_certificates?select=id,level,issued_at,revoked_at&id=eq.' + id);
+        return revoked === null ? [] : [{id, level: 2, issued_at: '2026-01-01', revoked_at: revoked?'2026-02-01':null,
+          recipient_name: 'Private learner', user_id: 'private'}];
+      }});
+    const response = await handler({httpMethod: 'GET', queryStringParameters: {id}});
+    const body = JSON.parse(response.body);
+    assert.equal(response.statusCode, 200);
+    assert.equal(body.status, expected);
+    assert.equal(body.valid, expected === 'valid');
+    assert.doesNotMatch(response.body, /Private learner|recipient_name|user_id/);
+  }
+});
+
+test('certificate PDF contains a clickable verification destination with valid object offsets', async () => {
+  const id = '12345678-1234-4234-8234-123456789abc';
+  const handler = load('academy-certificate', {json, site:()=> 'https://example.test',
+    currentUser:async()=>({id:'fixture'}), db:async()=>[{id, level:1, issued_at:'2026-01-01', recipient_name:'Fixture Learner'}]});
+  const response = await handler(event({level: 1}));
+  assert.equal(response.statusCode, 200);
+  const pdf = Buffer.from(response.body, 'base64').toString();
+  assert.match(pdf, /\/Annots \[6 0 R\]/);
+  assert.ok(pdf.includes('/Subtype /Link') && pdf.includes('/URI (https://example.test/?verify='+id+')'));
+  const index = Number(pdf.match(/startxref\n(\d+)/)[1]);
+  const [, start, , ...lines] = pdf.slice(index).split('\n');
+  assert.equal(start, '0 7');
+  for (let i=1;i<=6;i++) assert.ok(pdf.slice(Number(lines[i-1].slice(0,10))).startsWith(i+' 0 obj\n'));
+});

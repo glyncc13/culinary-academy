@@ -17,3 +17,23 @@ test('worker suppresses missing recipient and retries failure',async()=>{
 test('worker reports uncertain queue completion instead of claiming success',async()=>{
  const a=base();a.finish=async()=>false;assert.equal((await deliverBatch(a)).unconfirmed,1);
 });
+
+test('certificate notice retries an unconfirmed delivery with the same transport key', async () => {
+ const accepted=new Set(), requests=[], outcomes=[];
+ const worker=base();
+ worker.transport.send=async message=>{
+  requests.push(message.idempotencyKey);
+  assert.match(message.subject,/Culinary Academy.*certificate/i);
+  assert.match(message.html,/https:\/\/example\.test\/membership\.html/);
+  if(!accepted.has(message.idempotencyKey)){
+   accepted.add(message.idempotencyKey);
+   throw Error('Simulated timeout after transport accepted the message');
+  }
+ };
+ worker.finish=async(id,token,outcome)=>{outcomes.push(outcome);return true};
+ assert.equal((await deliverBatch(worker)).retry,1);
+ assert.equal((await deliverBatch({...worker,token:'second-lease'})).sent,1);
+ assert.deepEqual(requests,['academy:fixture','academy:fixture']);
+ assert.deepEqual(outcomes,['retry','sent']);
+ assert.equal(accepted.size,1);
+});
