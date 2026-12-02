@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.join(__dirname,'..');
-function load(name,shared,overrides={},env={}){const exports={};const context={exports,require:n=>Object.hasOwn(overrides,n)?overrides[n]:n==='./_shared'?shared:n.startsWith('../../curriculum/')?require(path.join(root,'curriculum',path.basename(n))):require(n),Buffer,Date,console,process:{env:{STRIPE_MONTHLY_PRICE_ID:'price_test',...env}},encodeURIComponent};vm.runInNewContext(fs.readFileSync(path.join(root,'netlify/functions',name+'.js'),'utf8'),context);return exports.handler;}
+function load(name,shared,overrides={},env={}){const exports={};const context={exports,require:n=>Object.hasOwn(overrides,n)?overrides[n]:n==='./_shared'?shared:n==='./_certificate-eligibility'?require('../netlify/functions/_certificate-eligibility'):n.startsWith('../../curriculum/')?require(path.join(root,'curriculum',path.basename(n))):require(n),Buffer,Date,console,process:{env:{STRIPE_MONTHLY_PRICE_ID:'price_test',...env}},encodeURIComponent};vm.runInNewContext(fs.readFileSync(path.join(root,'netlify/functions',name+'.js'),'utf8'),context);return exports.handler;}
 const json=(statusCode,value)=>({statusCode,body:JSON.stringify(value)});
 const event=(body={})=>({httpMethod:'POST',headers:{},body:JSON.stringify(body)});
 test('browser module parses and referenced IDs exist',()=>{const html=fs.readFileSync(path.join(root,'membership.html'),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const m of html.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),m[1]);const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^\s*import .*;\s*/,'');new vm.Script('(async()=>{'+script+'})()');});
@@ -312,4 +312,79 @@ test('supervisor marking validates the complete rubric and binds the decision to
   assert.equal(result.statusCode,200);
   assert.deepEqual(calls,[{p_actor:'supervisor',p_id:id,p_rubric:rubric,p_feedback:'Repeat safely'}]);
   assert.deepEqual(JSON.parse(result.body),{competent:false});
+});
+
+test('assessment eligibility and new issuance agree when practical work is outstanding or complete',async()=>{
+ const student='11111111-1111-4111-8111-111111111111';
+ for(const practical of [false,true]){
+  let certificate=null;
+  const lesson={module_slug:'foundation',lesson_id:'published'};
+  const db=async(query,options)=>{
+   if(query.startsWith('subscriptions?'))return [{}];
+   if(query.startsWith('academy_questions?'))return [{id:'question'}];
+   if(query==='rpc/academy_start_run')return {id:'run',questions:[]};
+   if(query.startsWith('academy_attempts?'))return [{id:'pass',score:80,passed:true}];
+   if(query.startsWith('academy_modules?'))return [{slug:'foundation'}];
+   if(query.startsWith('academy_module_lessons?'))return [
+    lesson,{...lesson,lesson_id:'draft'},{...lesson,lesson_id:'unlisted'},
+    {module_slug:'other-level',lesson_id:'other'},
+   ];
+   if(query.startsWith('academy_catalogue?'))return ['published','draft','other'].map(lesson_id=>({lesson_id}));
+   if(query.startsWith('lessons?')){
+    assert.match(query,/status=eq\.published/);
+    return ['published','unlisted','other'].map(id=>({id}));
+   }
+   if(query.startsWith('academy_progress?'))return [{lesson_id:'published'}];
+   if(query==='rpc/academy_practical_eligible'){
+    assert.deepEqual(JSON.parse(options.body),{p_user:student,p_level:1});
+    return practical;
+   }
+   if(query.startsWith('academy_certificates?on_conflict')){
+    assert.equal(practical,true);
+    certificate={...JSON.parse(options.body),id:'22222222-2222-4222-8222-222222222222',issued_at:'2026-12-01'};
+    return null;
+   }
+   if(query.startsWith('academy_certificates?'))return certificate?[certificate]:[];
+   assert.fail('Unexpected query '+query);
+  };
+  const shared={json,db,currentUser:async()=>({id:student}),site:()=> 'https://example.test'};
+  const assessment=await load('academy-assessment',shared)(event({action:'load',level:1}));
+  assert.equal(assessment.statusCode,200);
+  const result=JSON.parse(assessment.body);
+  assert.equal(result.eligible,practical);
+  assert.deepEqual(result.requirements,{theory:true,lessons:true,practical});
+  const issue=await load('academy-certificate',shared)(event({level:1,name:'Fixture Learner',consent:true}));
+  assert.equal(issue.statusCode,practical?200:403);
+  if(!practical)assert.match(issue.body,/competent practical assignment/);
+ }
+});
+
+test('existing unrevoked certificate can be downloaded without a fresh eligibility check',async()=>{
+ const issued={id:'22222222-2222-4222-8222-222222222222',level:1,issued_at:'2026-12-01',recipient_name:'Fixture Learner'};
+ const handler=load('academy-certificate',{json,site:()=> 'https://example.test',currentUser:async()=>({id:'student'}),
+  db:async query=>{
+   assert.equal(query,'academy_certificates?user_id=eq.student&level=eq.1');
+   return [issued];
+  }});
+ const first=await handler(event({level:1}));
+ const repeat=await handler(event({level:1}));
+ assert.equal(first.statusCode,200);
+ assert.equal(repeat.body,first.body);
+});
+
+test('the published lesson rule still requires a listed published lesson in each module',async()=>{
+ const {certificateEligibility}=require('../netlify/functions/_certificate-eligibility');
+ const db=async query=>{
+  if(query.startsWith('academy_attempts?'))return [{}];
+  if(query.startsWith('academy_modules?'))return [{slug:'covered'},{slug:'draft-only'}];
+  if(query.startsWith('academy_module_lessons?'))return [{module_slug:'covered',lesson_id:'published'},{module_slug:'draft-only',lesson_id:'draft'}];
+  if(query.startsWith('academy_catalogue?'))return [{lesson_id:'published'},{lesson_id:'draft'}];
+  if(query.startsWith('lessons?'))return [{id:'published'}];
+  if(query.startsWith('academy_progress?'))return [{lesson_id:'published'},{lesson_id:'draft'}];
+  if(query==='rpc/academy_practical_eligible')return true;
+  assert.fail('Unexpected query '+query);
+ };
+ assert.deepEqual(await certificateEligibility(db,'student',1),{
+  eligible:false,requirements:{theory:true,lessons:false,practical:true},lessonsAvailable:false,
+ });
 });
