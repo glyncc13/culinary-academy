@@ -136,7 +136,7 @@ if not denied then raise exception 'revoked supervisor can mark'; end if;
 if not exists(select 1 from public.academy_practical_submissions where reviewer='77777777-7777-4777-8777-777777777777' and status='revise') then raise exception 'historical assessment lost'; end if;
 end $practical$;
 
-insert into public.academy_lesson_videos values ('44444444-4444-4444-8444-444444444444','synthetic/fixture.mp4');
+insert into public.academy_lesson_videos(lesson_id,object_path) values ('44444444-4444-4444-8444-444444444444','synthetic/fixture.mp4');
 set local role service_role;
 do $import$
 declare
@@ -198,6 +198,39 @@ begin
     raise exception 'repeat curriculum import rewrote a draft, published status or private video mapping';
   end if;
 end $import$;
+do $captions$
+declare
+  actor constant uuid := '11111111-1111-4111-8111-111111111111';
+  non_admin constant uuid := '22222222-2222-4222-8222-222222222222';
+  fixture constant uuid := '44444444-4444-4444-8444-444444444444';
+  original_path constant text := 'synthetic/fixture.mp4';
+  vtt constant text := E'WEBVTT\n\n00:00.000 --> 00:01.500\nSynthetic caption.\n';
+begin
+  if has_table_privilege('anon','public.academy_lesson_videos','select')
+    or has_table_privilege('authenticated','public.academy_lesson_videos','select')
+    or has_function_privilege('authenticated','public.academy_attach_video_captions(uuid,uuid,text,text)','execute') then
+    raise exception 'caption storage or write RPC exposed';
+  end if;
+  begin
+    perform public.academy_attach_video_captions(non_admin,fixture,original_path,vtt);
+    raise exception 'non-administrator attached captions';
+  exception when raise_exception then
+    if sqlerrm <> 'admin required' then raise; end if;
+  end;
+  if public.academy_attach_video_captions(actor,fixture,original_path,vtt) is distinct from true then
+    raise exception 'caption attachment rejected';
+  end if;
+  if not exists(select 1 from public.academy_lesson_videos where lesson_id=fixture and captioned_object_path=original_path and captions_vtt=vtt)
+    or not exists(select 1 from public.academy_admin_audit where action='attachVideoCaptions' and target=fixture::text and outcome='succeeded') then
+    raise exception 'caption attachment or its audit record is missing';
+  end if;
+  update public.academy_lesson_videos set object_path='synthetic/replacement.mp4' where lesson_id=fixture;
+  if public.academy_attach_video_captions(actor,fixture,original_path,vtt) is distinct from false
+    or exists(select 1 from public.academy_lesson_videos where lesson_id=fixture and captioned_object_path=object_path)
+    or (select count(*) from public.academy_admin_audit where action='attachVideoCaptions' and target=fixture::text) <> 1 then
+    raise exception 'caption upload succeeded against a replaced video';
+  end if;
+end $captions$;
 reset role;
 do $$ begin
   if not exists(select 1 from public.academy_progress where lesson_id='44444444-4444-4444-8444-444444444444') then

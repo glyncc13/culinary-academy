@@ -37,6 +37,9 @@ Target only Culinary Academy V2 Test, Supabase project wltgzehmwwxsmtquuyzl, Net
 | Test checkout and webhook | Active access; no duplicate subscription |
 | Complete lesson and refresh | Progress persists |
 | Load approved structured lesson | Correct content, drafts hidden |
+| Play a private lesson video as an authorised learner | Short-lived link, captions match the attached clip and can be toggled |
+| Try video access while unpaid or signed out | Video link and captions withheld |
+| Save reviewed English WebVTT captions with administrator MFA | Captions appear for the current clip and are withheld if that clip is replaced |
 | Submit practical and attach JPEG/MP4 | Private evidence, size/type enforced |
 | Interrupt, retry, cancel upload | Recovery works; cancelled file cannot attach |
 | Other student accesses evidence | Denied |
@@ -79,3 +82,5 @@ The administrator preview groups new drafts, changes to unapproved drafts, diffe
 The PostgreSQL 17 fixture replayed all 20 migrations. Its re-import regression covered stable lesson IDs, published status, learner progress, a private video mapping, and the original approval and timestamp. The checkout and subscription lease concurrency checks also passed.
 
 Before hosted acceptance, verify signed-in playback, captions and accessibility for all 17 private videos and exercise the learner, supervisor and administrator journeys against the approved private test build. An approved test sender is needed for live transport acceptance. Keep the private question bank, commercial release and external qualification approvals gated.
+
+Apply the additive caption migration in the approved test environment before saving captions. Existing videos continue to play with their existing mappings. Use the [curriculum review register](CURRICULUM-REVIEW-REGISTER.md) to record the caption review for each clip.
