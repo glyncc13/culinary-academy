@@ -92,6 +92,8 @@ try{
   const [curriculum,bank]=packMode?await load('qualification-practice-packs').then(packs=>[
     packs.map(pack=>({...pack,title:pack.lesson_title})),packs,
   ]):await Promise.all([load('level-'+level),load('level-'+level+'-practice-bank')]);
+  const scripts=!packMode&&level===3?await load('level-3-presenter-scripts'):[];
+  const presenter=new Map(scripts.map(script=>[script.lesson_title,script]));
   const cases=new Map(bank.map(entry=>[entry.lesson_title,entry]));
   const lessons=curriculum.filter(lesson=>cases.has(lesson.title));
   status.textContent=packMode?lessons.length+' internal packs available.':
@@ -106,6 +108,20 @@ try{
     add(practice,'h3','Learning objectives');
     const objectives=add(practice,'ul');
     for(const text of lesson.objectives)add(objectives,'li',text);
+    if(!packMode){
+      const method=add(practice,'details');
+      add(method,'summary','Equipment, ingredients and method');
+      for(const [title,items,tag] of [
+        ['Equipment',lesson.equipment,'ul'],
+        ['Ingredients',Array.isArray(lesson.ingredients)?lesson.ingredients:[lesson.ingredients],'ul'],
+        ['Method',lesson.method,'ol'],
+        ['Common mistakes',lesson.commonMistakes,'ul'],
+      ]){
+        add(method,'h4',title);
+        const list=add(method,tag);
+        for(const item of items)add(list,'li',item);
+      }
+    }
     add(practice,'h3','Practical task');
     add(practice,'p',lesson.practical);
     if(packMode){
@@ -133,6 +149,13 @@ try{
     add(practice,'h3','Evidence to collect');
     add(practice,'p',activity.assessment_evidence);
     renderRubric(practice,activity.practical_rubric,lesson.title);
+    const script=presenter.get(lesson.title);
+    if(script){
+      const media=add(practice,'details');
+      add(media,'summary','Draft presenter script');
+      add(media,'p','Visual direction: '+script.visual);
+      add(media,'p',script.narration);
+    }
     if(packMode){
       add(practice,'h3','Reassessment');
       add(practice,'p',lesson.reassessment);

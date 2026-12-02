@@ -225,3 +225,58 @@ test('certificate PDF contains a clickable verification destination with valid o
   assert.equal(start, '0 7');
   for (let i=1;i<=6;i++) assert.ok(pdf.slice(Number(lines[i-1].slice(0,10))).startsWith(i+' 0 obj\n'));
 });
+
+test('advanced guided practice requires an approved published lesson and explicit feature enablement', async () => {
+  const id='12345678-1234-4234-8234-123456789abc';
+  for(const level of [2,3]){
+    const expected=require('../curriculum/level-'+level+'.json')[0];
+    for(const [flag,approved,visible,member,status,hasPractice] of [
+      ['true',true,true,true,200,true],
+      ['',true,true,true,200,false],
+      ['true',false,true,true,200,false],
+      ['true',true,false,true,404,false],
+      ['true',true,true,false,403,false],
+    ]){
+      const handler=load('academy-learning',{json,currentUser:async()=>({id:'student'}),db:async query=>{
+        if(query.startsWith('subscriptions?'))return member?[{}]:[];
+        if(query.startsWith('lessons?')){assert.ok(query.includes('id=eq.'+id)&&query.includes('status=eq.published'));return visible?[{id}]:[]}
+        assert.equal(query,'academy_curriculum_drafts?select=content&approved=eq.true&lesson_id=eq.'+id);
+        return approved?[{content:expected}]:[];
+      }},{},{ACADEMY_ENABLE_ADVANCED_PRACTICE:flag});
+      const response=await handler(event({action:'content',lesson_id:id}));
+      assert.equal(response.statusCode,status);
+      const document=JSON.parse(response.body);
+      assert.equal(Boolean(document.guidedPractice),hasPractice);
+      if(hasPractice)assert.deepEqual(Object.keys(document.guidedPractice),['scenario','feedback','evidence','safety','criteria']);
+    }
+  }
+});
+
+test('supervisor queue checks allocation for a filtered learner before fetching evidence', async()=>{
+  const id='12345678-1234-4234-8234-123456789abc';
+  const handler=load('academy-learning',{json,currentUser:async()=>({id:'supervisor'}),hasMfa:async()=>true,db:async query=>{
+    if(query.startsWith('academy_supervisors?'))return [{}];
+    assert.equal(query,'academy_supervisor_students?select=student_id&supervisor_id=eq.supervisor&student_id=eq.'+id+'&limit=1');
+    return [];
+  }});
+  const response=await handler(event({action:'supervisorQueue',student_id:id}));
+  assert.equal(response.statusCode,200);
+  assert.deepEqual(JSON.parse(response.body),{rows:[],hasMore:false,assignmentLimit:false});
+});
+
+test('supervisor marking validates the complete rubric and binds the decision to the authenticated account',async()=>{
+  const id='12345678-1234-4234-8234-123456789abc';
+  const calls=[];
+  const handler=load('academy-learning',{json,currentUser:async()=>({id:'supervisor'}),hasMfa:async()=>true,db:async(query,options)=>{
+    if(query.startsWith('academy_supervisors?'))return [{}];
+    assert.equal(query,'rpc/academy_mark_practical');
+    calls.push(JSON.parse(options.body));return false;
+  }});
+  const rubric={safety:1,preparation:2,technique:2,quality:3,organisation:2,reflection:2};
+  assert.equal((await handler(event({action:'mark',id,rubric:{...rubric,safety:'1'},feedback:'Revise'}))).statusCode,400);
+  assert.equal((await handler(event({action:'mark',id,rubric,feedback:'  '}))).statusCode,400);
+  const result=await handler(event({action:'mark',id,rubric,feedback:' Repeat safely ',actor:'another'}));
+  assert.equal(result.statusCode,200);
+  assert.deepEqual(calls,[{p_actor:'supervisor',p_id:id,p_rubric:rubric,p_feedback:'Repeat safely'}]);
+  assert.deepEqual(JSON.parse(result.body),{competent:false});
+});

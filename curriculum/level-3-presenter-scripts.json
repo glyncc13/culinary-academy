@@ -1,0 +1,107 @@
+[
+  {
+    "level": 3,
+    "lesson_title": "Controlled cooking and finishing",
+    "status": "draft",
+    "visual": "Show three equal portions and a labelled batch sheet.",
+    "narration": "We are comparing the finish of three equal portions. Agree a visible or measurable target first. Hold portion thickness and starting conditions steady, then change one variable, such as pan loading. Check each batch against the approved cooking control. Judge colour and texture separately, then decide which adjustment you could repeat."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Batch consistency and service timing",
+    "status": "draft",
+    "visual": "Show a three-row pickup sheet with planned and actual times.",
+    "narration": "Work backwards from pickup. Put tasks that have a safe holding window first and leave the short finishing steps until the end. Give every portion the same weight and check it against the brief. If one portion falls behind, tell the pass, revise the pickup and record what changed. A timing target never overrides a safety check."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Texture and flavour development",
+    "status": "draft",
+    "visual": "Show two labelled vegetable samples, separated for tasting.",
+    "narration": "Start with one vegetable, cut both samples to the same size and choose one change to test. Here we compare a plain finish with a measured amount of lemon. Use separate clean tasting utensils. Describe texture, acidity and aroma in each sample. Record how much you added so another cook can reproduce the comparison."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Advanced plating",
+    "status": "draft",
+    "visual": "Shoot the first and third plates side by side, with the same camera angle.",
+    "narration": "Read the plating specification before service. Mark the main component and agree where the sauce and garnish belong. Portion each element consistently and check the rim before handover. Compare the first and third plates from the guest’s viewpoint. If the garnish drifts across the plate, change the setup or tool and repeat the comparison."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Designing a balanced menu",
+    "status": "draft",
+    "visual": "Show a menu grid with course, intensity, texture, station and service demand.",
+    "narration": "Write the guest brief first. Compare neighbouring dishes for repeated textures, dominant flavours and cooking methods. Check that the dishes fit the equipment, staffing and peak demand. If two mains rely on the same small pan station, adapt one dish or adjust the service plan. Record the reason for the change."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Recipe specification development",
+    "status": "draft",
+    "visual": "Show a recipe card and a scale reading with matching units.",
+    "narration": "A specification should let another cook repeat the result. Record ingredients by weight, define the method, name the equipment and separate the purchase, prepared and finished yields. Set a portion tolerance and document the safety controls and allergen information. Ask a colleague to use the card, observe their questions and revise the ambiguous steps."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Seasonality and dietary adaptation",
+    "status": "draft",
+    "visual": "Show both ingredient specifications and an updated recipe version.",
+    "narration": "Start with the guest requirement and the function of the ingredient. An alternative may change flavour, moisture, cook time, yield and cost. Check the current specification and the venue’s allergen procedure before making any claim. Trial the replacement, record the result and brief the team using the updated recipe."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Menu engineering",
+    "status": "draft",
+    "visual": "Show a four-dish worksheet with units sold, selling price and food cost.",
+    "narration": "Choose a consistent period and comparable dishes. Calculate contribution per portion by subtracting the variable food cost on the same basis from the selling price. Compare that figure with popularity. A popular dish with weak contribution deserves a closer look. Check waste, yield and recipe consistency before testing a price or portion change."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Recipe costing and yield",
+    "status": "draft",
+    "visual": "Show two kilograms on the invoice, one and a half kilograms on a yield sheet and eight plates.",
+    "narration": "Two kilograms cost six pounds. After preparation, one and a half kilograms is usable, so the yield is seventy-five per cent and the ingredient costs four pounds per usable kilogram. One point two kilograms costs four pounds eighty. The other ingredients add four pounds eighty. The batch costs nine pounds sixty, or one pound twenty for each of eight saleable portions."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Gross profit and pricing",
+    "status": "draft",
+    "visual": "Show selling price, portion cost and gross profit on separate worksheet rows.",
+    "narration": "Use the same tax basis for both figures. If a portion sells for twelve pounds and food costs four pounds, the gross profit is eight pounds. Divide eight by twelve to express gross profit as a percentage of sales. Check rounding and portion yield before suggesting a change. The figure does not tell you what remains after labour and overheads."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Stock reconciliation and waste",
+    "status": "draft",
+    "visual": "Show a stock count and the delivery, sales and waste records for the same period.",
+    "narration": "Start with opening stock and add deliveries. Subtract expected usage and documented waste using consistent units. Compare the expected closing figure with the physical count. A difference is a reason to investigate, not proof of wrongdoing. Check dates, transfers, counts and yields before recording the cause and agreeing a follow-up."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Leading a kitchen service",
+    "status": "draft",
+    "visual": "Show a pre-service briefing board and an order returned to the pass.",
+    "narration": "Give the team a clear brief on section owners, timing, shortages and escalation. Ask each owner to confirm the part they will handle. When a dish cannot be verified, pause the pickup and keep the affected plate out of service. Agree the recovery with the pass and make sure everyone hears the revised cue."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Service planning and delegation",
+    "status": "draft",
+    "visual": "Show a preparation list with dependencies and named station owners.",
+    "narration": "Start with covers, equipment and the time you need each component. Prioritise tasks that unblock others, allow time for checks and assign every task to an owner. If demand rises, protect the critical work and reassign the rest. Ask the new owner to repeat the instruction and agree when you will check progress."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Food safety supervision",
+    "status": "draft",
+    "visual": "Show a training log with one reading outside the kitchen’s approved limit.",
+    "narration": "A missing or out-of-limit check needs action. Withhold the affected food, identify the batch and notify the responsible person. Use the approved corrective procedure and record the actual observation, timing and action. Release only after the required verification. A tidy log is no substitute for a verified result."
+  },
+  {
+    "level": 3,
+    "lesson_title": "Coaching and performance",
+    "status": "draft",
+    "visual": "Show the learner’s first and second attempt records with one observation highlighted.",
+    "narration": "Describe an observable action before offering feedback. Agree one improvement the learner can practise, demonstrate it and check that they understand. Observe another attempt under comparable conditions. Compare the result with the agreed criterion, record what changed and decide what support is still needed. Give the learner a chance to explain their next step."
+  }
+]

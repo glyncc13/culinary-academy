@@ -70,31 +70,41 @@
     "module": "advanced-techniques",
     "title": "Texture and flavour development",
     "objectives": [
-      "Evaluate browning, acidity and seasoning"
+      "Design a controlled two-sample finishing trial.",
+      "Record texture, acidity and aroma using consistent sensory terms and make a repeatable recommendation."
     ],
     "equipment": [
-      "Oven",
-      "steamer",
-      "scales",
-      "tasting spoons"
+      "Scales",
+      "Knife and board",
+      "Two labelled bowls",
+      "Oven and tray",
+      "Measuring spoons",
+      "Clean tasting utensils",
+      "Blind comparison sheet"
     ],
-    "ingredients": "Seasonal vegetables, oil, lemon",
+    "ingredients": [
+      "400 g prepared carrots cut to a consistent thickness",
+      "20 ml rapeseed oil",
+      "10 ml lemon juice for the test finish",
+      "Two sets of clean tasting utensils"
+    ],
     "method": [
-      "Prepare identical cuts",
-      "Steam and roast separate batches",
-      "Compare moisture and browning",
-      "Divide samples and add measured acid or seasoning",
-      "Taste using clean spoons",
-      "Record preferred balance"
+      "Agree the sample size and target texture. Weigh the prepared carrots and oil and record both amounts.",
+      "Roast the carrots in a single layer to the supervised recipe and check tenderness. Record the tray loading and finish.",
+      "Divide the cooked batch by weight into two comparable samples. Keep one as the control and mix the other with the measured lemon juice.",
+      "Taste at a comparable temperature using separate clean utensils. Record texture, acidity and aroma for each sample.",
+      "Recommend one finish and write the quantities and handling checks needed for the next cook to reproduce it."
     ],
     "commonMistakes": [
-      "Changing several variables together",
-      "excessive seasoning"
+      "Testing two changes in the same sample",
+      "Tasting one sample hot and the other cold",
+      "Using unmeasured additions",
+      "Writing a preference without describing the observed result"
     ],
-    "practical": "Run a controlled tasting trial",
+    "practical": "Run the carrot comparison as a supervised practice recipe. Submit the two measured formulations, sensory observations and a specific change to carry into a repeat trial.",
     "knowledgeChecks": [
-      "Why does dry heat promote browning?",
-      "How does acidity affect flavour?"
+      "What should stay constant when testing the effect of the lemon finish?",
+      "How would you tell another cook to reproduce your preferred finish?"
     ],
     "status": "draft"
   },

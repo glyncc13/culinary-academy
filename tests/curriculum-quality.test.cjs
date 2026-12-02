@@ -159,3 +159,13 @@ test('recipe costing keeps usable yield, batch cost and saleable portions separa
     assert.throws(() => recipeCosting({...input, ...invalid}), RangeError);
   }
 });
+
+test('every Level 3 lesson has one original draft script and a visual direction', () => {
+  const scripts = readCurriculum('level-3-presenter-scripts');
+  matchesLessons(scripts, 3);
+  assert.equal(new Set(scripts.map(row => row.narration)).size, 15);
+  for (const script of scripts) {
+    assert.equal(script.status, 'draft');
+    assert.ok(script.visual.trim() && script.narration.split(/\s+/).length >= 45, script.lesson_title);
+  }
+});

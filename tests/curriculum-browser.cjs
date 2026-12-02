@@ -57,6 +57,11 @@ async function run() {
         const selector = page.getByLabel('Lesson');
         await page.getByRole('heading', {name: 'Stocks and reduction sauces'}).waitFor();
         assert.equal(await selector.locator('option').count(), 18);
+        await selector.selectOption({label: 'Soup production and finishing'});
+        await page.getByText('Equipment, ingredients and method',{exact:true}).press('Enter');
+        await page.getByText('400 g prepared carrots',{exact:true}).waitFor();
+        await page.getByText(/Filling a blender above/).waitFor();
+        await selector.selectOption({label: 'Stocks and reduction sauces'});
         const response = page.getByLabel('Your response');
         await response.fill('Check the seasoning before reducing further.');
         await selector.selectOption({label: 'Roux and thickened sauces'});
@@ -88,12 +93,15 @@ async function run() {
           await selector.selectOption({label: lesson.title});
           const lessonHeading = page.locator('#practice h2');
           assert.equal(await lessonHeading.textContent(), lesson.title);
+          assert.equal(await page.getByText('Draft presenter script', {exact:true}).count(),1);
           assert.equal(await lessonHeading.evaluate(element => element === document.activeElement), true);
           await page.getByText('Practical observation rubric').press('Enter');
           assert.equal(await page.getByLabel(/^Safety check/).isVisible(), true);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         }
         await selector.selectOption({label: 'Recipe costing and yield'});
+        await page.getByText('Draft presenter script', {exact: true}).press('Enter');
+        await page.getByText(/The batch costs nine pounds sixty/).waitFor();
         const costing = page.getByRole('group', {name: 'Recipe costing calculator'});
         await costing.getByRole('button', {name: 'Calculate recipe cost'}).press('Enter');
         await costing.getByRole('status').getByText(/75.0%.*£4.00 per kg.*£9.60.*£1.20/).waitFor();

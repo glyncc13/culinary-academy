@@ -93,17 +93,95 @@ undo.onclick=()=>{remaining.unshift(chosen.pop());refresh(true)};
 reset.onclick=()=>{remaining=l.method.map((_,i)=>i).reverse();chosen=[];refresh(true)};
 refresh();
 }
-function renderStructured(content,target,id,practice=[],saved=null){target.replaceChildren();for(const [label,value] of [['Learning objectives',content.objectives],['Equipment',content.equipment],['Ingredients',content.ingredients],['Method',content.method],['Common mistakes',content.commonMistakes],['Practical exercise',content.practical]]){const h=document.createElement('h4');h.textContent=label;target.append(h);const list=document.createElement(label==='Method'?'ol':'ul');for(const v of Array.isArray(value)?value:[value]){const li=document.createElement('li');li.textContent=v;list.append(li)}target.append(list)}for(const q of content.knowledgeChecks){const label=document.createElement('label');label.textContent=q;const answer=document.createElement('textarea');answer.maxLength=2000;label.append(answer);const feedback=document.createElement('p');target.append(label,learningButton('Reflect on answer',async()=>{feedback.textContent=answer.value.trim()?'Compare your explanation with the lesson method and discuss any uncertainty with your supervisor. This is not graded.':'Write your answer first.'}),feedback)}if(Array.isArray(practice)&&practice.length===5){activity(content,target);simulation(content,target);const section=document.createElement('section'),heading=document.createElement('h4'),summary=document.createElement('p');heading.textContent='Formative practice — not a final assessment';heading.tabIndex=-1;heading.dataset.revisionHeading='';summary.setAttribute('role','status');summary.textContent='0 / '+practice.length+' correct';section.append(heading,summary);const answers=new Map();if(Array.isArray(saved?.answers))saved.answers.forEach((v,i)=>{if(v!==null)answers.set(i,v)});summary.textContent=practice.filter((v,k)=>answers.get(k)===v.correct_index).length+' / '+practice.length+' correct';practice.forEach((q,i)=>{const f=document.createElement('fieldset'),legend=document.createElement('legend'),feedback=document.createElement('p');legend.textContent=q.prompt;f.tabIndex=-1;f.dataset.question=q.prompt;
+function renderGuidedPractice(target,exercise){
+ const panel=node('section',undefined,target);
+ node('h4','Guided kitchen practice',panel);
+ node('p','Rehearse the decision, then compare your response. This reflection stays on this page and does not count towards an assessment.',panel);
+ const label=node('label',exercise.scenario,panel);
+ const answer=node('textarea',undefined,label);answer.maxLength=2000;
+ const status=node('p','',panel);status.setAttribute('role','status');
+ const feedback=node('details',undefined,panel);feedback.hidden=true;
+ node('summary','Suggested response',feedback);
+ node('p',exercise.feedback,feedback);
+ status.before(learningButton('Compare my response',async()=>{
+  if(!answer.value.trim()){status.textContent='Write your response before comparing it.';answer.focus();return}
+  feedback.hidden=false;feedback.open=true;
+  status.textContent='Suggested response available.';
+ }));
+ node('h5','What to demonstrate',panel);
+ const checks=node('ul',undefined,panel);
+ for(const criterion of exercise.criteria)node('li',criterion,checks);
+ node('p','Safety check: '+exercise.safety,panel);
+ node('p','Evidence to collect: '+exercise.evidence,panel);
+}
+function renderStructured(content,target,id,practice=[],saved=null,guidedPractice=null){target.replaceChildren();for(const [label,value] of [['Learning objectives',content.objectives],['Equipment',content.equipment],['Ingredients',content.ingredients],['Method',content.method],['Common mistakes',content.commonMistakes],['Practical exercise',content.practical]]){const h=document.createElement('h4');h.textContent=label;target.append(h);const list=document.createElement(label==='Method'?'ol':'ul');for(const v of Array.isArray(value)?value:[value]){const li=document.createElement('li');li.textContent=v;list.append(li)}target.append(list)}for(const q of content.knowledgeChecks){const label=document.createElement('label');label.textContent=q;const answer=document.createElement('textarea');answer.maxLength=2000;label.append(answer);const feedback=document.createElement('p');target.append(label,learningButton('Reflect on answer',async()=>{feedback.textContent=answer.value.trim()?'Compare your explanation with the lesson method and discuss any uncertainty with your supervisor. This is not graded.':'Write your answer first.'}),feedback)}if(Array.isArray(practice)&&practice.length===5){activity(content,target);simulation(content,target);const section=document.createElement('section'),heading=document.createElement('h4'),summary=document.createElement('p');heading.textContent='Formative practice — not a final assessment';heading.tabIndex=-1;heading.dataset.revisionHeading='';summary.setAttribute('role','status');summary.textContent='0 / '+practice.length+' correct';section.append(heading,summary);const answers=new Map();if(Array.isArray(saved?.answers))saved.answers.forEach((v,i)=>{if(v!==null)answers.set(i,v)});summary.textContent=practice.filter((v,k)=>answers.get(k)===v.correct_index).length+' / '+practice.length+' correct';practice.forEach((q,i)=>{const f=document.createElement('fieldset'),legend=document.createElement('legend'),feedback=document.createElement('p');legend.textContent=q.prompt;f.tabIndex=-1;f.dataset.question=q.prompt;
 if(answers.has(i)){
  f.dataset.revision=String(answers.get(i)!==q.correct_index);
  feedback.textContent=(answers.get(i)===q.correct_index?'Correct. ':'Try again. ')+q.feedback;
 }
-feedback.setAttribute('aria-live','polite');f.append(legend);q.options.forEach((option,j)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='formative-'+id+'-'+i;input.checked=answers.get(i)===j;input.addEventListener('change',()=>{answers.set(i,j);f.dataset.revision=String(j!==q.correct_index);feedback.textContent=(j===q.correct_index?'Correct. ':'Try again. ')+q.feedback;summary.textContent=practice.filter((v,k)=>answers.get(k)===v.correct_index).length+' / '+practice.length+' correct (session practice only)'});label.append(input,document.createTextNode(' '+option));f.append(label)});f.append(feedback);section.append(f)});const saveStatus=document.createElement('p');saveStatus.setAttribute('role','status');section.append(learningButton('Save formative progress',async()=>{const snapshot=practice.map((_,i)=>answers.get(i)??null);const d=await learningRequest('saveFormative',{lesson_id:id,answers:snapshot});saveStatus.textContent='Saved snapshot: '+d.score+' / '+practice.length+' correct';}),saveStatus);target.append(section);}const label=document.createElement('label');label.textContent='Practical evidence (method, observations and safety checks)';const evidence=document.createElement('textarea');evidence.maxLength=4000;label.append(evidence);const status=document.createElement('p'),media=document.createElement('div');target.append(label,learningButton('Submit practical assignment',async()=>{const d=await learningRequest('submit',{lesson_id:id,evidence:evidence.value});status.textContent='Submitted for supervisor review';evidence.value='';media.replaceChildren();evidenceControls({id:d.id,status:'pending'},media,true)}),status,learningButton('My practical feedback',async()=>{const d=await learningRequest('mine');const rows=d.rows.filter(r=>r.lesson_id===id);status.textContent=rows.map(r=>r.status+': '+(r.feedback||'Awaiting review')).join('\n')||'No submissions yet';media.replaceChildren();for(const row of rows)evidenceControls(row,media,true)}),media);}
+feedback.setAttribute('aria-live','polite');f.append(legend);q.options.forEach((option,j)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='formative-'+id+'-'+i;input.checked=answers.get(i)===j;input.addEventListener('change',()=>{answers.set(i,j);f.dataset.revision=String(j!==q.correct_index);feedback.textContent=(j===q.correct_index?'Correct. ':'Try again. ')+q.feedback;summary.textContent=practice.filter((v,k)=>answers.get(k)===v.correct_index).length+' / '+practice.length+' correct (session practice only)'});label.append(input,document.createTextNode(' '+option));f.append(label)});f.append(feedback);section.append(f)});const saveStatus=document.createElement('p');saveStatus.setAttribute('role','status');section.append(learningButton('Save formative progress',async()=>{const snapshot=practice.map((_,i)=>answers.get(i)??null);const d=await learningRequest('saveFormative',{lesson_id:id,answers:snapshot});saveStatus.textContent='Saved snapshot: '+d.score+' / '+practice.length+' correct';}),saveStatus);target.append(section);}if(guidedPractice)renderGuidedPractice(target,guidedPractice);const label=document.createElement('label');label.textContent='Practical evidence (method, observations and safety checks)';const evidence=document.createElement('textarea');evidence.maxLength=4000;label.append(evidence);const status=document.createElement('p'),media=document.createElement('div');target.append(label,learningButton('Submit practical assignment',async()=>{const d=await learningRequest('submit',{lesson_id:id,evidence:evidence.value});status.textContent='Submitted for supervisor review';evidence.value='';media.replaceChildren();evidenceControls({id:d.id,status:'pending'},media,true)}),status,learningButton('My practical feedback',async()=>{const d=await learningRequest('mine');const rows=d.rows.filter(r=>r.lesson_id===id);status.textContent=rows.map(r=>r.status+': '+(r.feedback||'Awaiting review')).join('\n')||'No submissions yet';media.replaceChildren();for(const row of rows)evidenceControls(row,media,true)}),media);}
 
 async function showSupervisor(n){
-try{await learningRequest('supervisorStatus');if(n!==epoch)return;
-const panel=document.createElement('section');panel.id='supervisorPortal';const h=document.createElement('h2');h.textContent='Supervisor portal';const body=document.createElement('div');panel.append(h,learningButton('Load assigned assessments',async()=>{const d=await learningRequest('supervisorQueue');if(n!==epoch)return;body.replaceChildren();if(!d.rows.length)body.textContent='No pending assigned assessments';for(const row of d.rows){const article=document.createElement('article'),p=document.createElement('p');p.textContent='Student '+row.user_id+' — '+row.evidence;article.append(p);evidenceControls(row,article);const inputs={};for(const key of ['safety','preparation','technique','quality','organisation','reflection']){const label=document.createElement('label');label.textContent=key;const select=document.createElement('select');for(const [v,t] of [['','Select score'],['0','0 — Not demonstrated'],['1','1 — Developing'],['2','2 — Competent'],['3','3 — Consistent']]){const option=document.createElement('option');option.value=v;option.textContent=t;select.append(option)}inputs[key]=select;label.append(select);article.append(label)}const feedback=document.createElement('textarea');feedback.placeholder='Required supervisor feedback';feedback.setAttribute('aria-label','Supervisor feedback');feedback.maxLength=4000;article.append(feedback,learningButton('Submit rubric',async()=>{if(n!==epoch||Object.values(inputs).some(i=>i.value==='')||!feedback.value.trim())throw Error('Complete every score and feedback');const rubric=Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,Number(i.value)]));const result=await learningRequest('mark',{id:row.id,rubric,feedback:feedback.value});article.remove();say(result.competent?'Competent assessment recorded':'Revision requested')}));body.append(article)}}),body);$('dashboard').append(panel);
-}catch{}}
+ try{await learningRequest('supervisorStatus')}catch{return}
+ if(n!==epoch)return;
+ const panel=node('section',undefined,$('dashboard'));panel.id='supervisorPortal';
+ node('h2','Supervisor portal',panel);
+ const filter=node('input',undefined,node('label','Learner account UUID (optional)',panel));
+ filter.maxLength=36;
+ let marking=false;
+ const body=document.createElement('div');
+ const status=document.createElement('p');status.setAttribute('role','status');
+ const load=learningButton('Load assigned assessments',async()=>{
+  load.disabled=true;body.replaceChildren();status.textContent='Loading assigned assessments…';
+  try{
+   const student=filter.value.trim();
+   const data=await learningRequest('supervisorQueue',student?{student_id:student}:{});
+   if(n!==epoch)return;
+   status.textContent=data.rows.length?'Showing '+data.rows.length+' pending assessments, oldest first.':'No pending assigned assessments';
+   if(data.assignmentLimit)node('p','Showing a subset of assigned learners. Enter a learner account UUID to check an individual queue.',body);
+   if(data.hasMore)node('p','More assessments are waiting. Reload the queue after reviewing these records.',body);
+   for(const row of data.rows){
+    const article=node('article',undefined,body);
+    node('h3',row.lessons?.title||'Practical submission',article);
+    node('p','Learner '+row.user_id+' · '+new Date(row.created_at).toLocaleDateString('en-GB'),article);
+    node('p',row.evidence,article);
+    evidenceControls(row,article);
+    const inputs={};
+    for(const key of ['safety','preparation','technique','quality','organisation','reflection']){
+     const label=node('label',key[0].toUpperCase()+key.slice(1),article);
+     const select=node('select',undefined,label);select.setAttribute('aria-label',label.textContent);
+     for(const [value,title] of [['','Select score'],['0','0 — Not demonstrated'],['1','1 — Developing'],['2','2 — Competent'],['3','3 — Consistent']]){
+      node('option',title,select).value=value;
+     }
+     inputs[key]=select;
+    }
+    const feedback=node('textarea',undefined,node('label','Supervisor feedback',article));feedback.maxLength=4000;
+    const submit=learningButton('Submit rubric',async()=>{
+     if(n!==epoch||!article.isConnected||marking)return;
+     const missing=Object.values(inputs).find(input=>input.value==='');
+     if(missing||!feedback.value.trim()){
+      status.textContent='Complete every score and enter feedback.';
+      (missing||feedback).focus();return;
+     }
+     marking=true;submit.disabled=true;load.disabled=true;
+     try{
+      const rubric=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,Number(input.value)]));
+      const result=await learningRequest('mark',{id:row.id,rubric,feedback:feedback.value});
+      if(n!==epoch||!article.isConnected)return;
+      article.remove();
+      status.textContent=result.competent?'Competent assessment recorded':'Reassessment requested';
+      load.disabled=false;
+      (body.querySelector('article button')||load).focus();
+     }catch(error){if(n===epoch)status.textContent='The review was not recorded. Check the evidence and try again.';}
+     finally{marking=false;submit.disabled=false;load.disabled=false;}
+    });
+    article.append(submit);
+   }
+  }catch(error){if(n===epoch)status.textContent='The queue could not load. Check the learner UUID and try again.';}
+  finally{load.disabled=false;}
+ });
+ panel.append(load,status,body);
+}
 function showFormativeDashboard(n, openRevision){
  const panel=document.createElement('section'), heading=document.createElement('h2'), body=document.createElement('div');
  panel.id='formativePortal';
@@ -145,7 +223,7 @@ function renderLesson(l,target){const a=document.createElement('article'),h=docu
 async function openStructured(){
  const d=await learningRequest('content',{lesson_id:l.id});
  if(!a.isConnected||n!==epoch)return;
- if(d.content){renderStructured(d.content,structured,l.id,d.practice,d.saved);loaded=true;}
+ if(d.content){renderStructured(d.content,structured,l.id,d.practice,d.saved,d.guidedPractice);loaded=true;}
  else structured.textContent='Reviewed structured content is not yet available.';
 }
 a.append(learningButton('Open structured lesson',openStructured),structured);target.append(a);

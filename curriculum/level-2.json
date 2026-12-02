@@ -100,30 +100,44 @@
     "module": "stocks-sauces",
     "title": "Soup production and finishing",
     "objectives": [
-      "Balance texture and garnish"
+      "Produce four portions of a blended carrot and potato soup to an agreed volume and texture.",
+      "Compare the base and finished soup and justify any changes in seasoning or consistency."
     ],
     "equipment": [
-      "Pan",
-      "ladle",
-      "suitable blender"
+      "Scales",
+      "Jugs",
+      "Saucepan and lid",
+      "Knife and board",
+      "Ladle",
+      "Blender suitable for hot liquids",
+      "Four portion containers"
     ],
-    "ingredients": "Vegetables, stock, herbs",
+    "ingredients": [
+      "400 g prepared carrots",
+      "160 g peeled potato",
+      "120 g prepared onion",
+      "15 ml rapeseed oil",
+      "700 ml approved low-salt vegetable stock, plus a measured amount if needed",
+      "10 ml lemon juice for the finishing trial",
+      "Black pepper and the approved garnish"
+    ],
     "method": [
-      "Prepare a clear vegetable soup",
-      "Reserve a separate batch for blending",
-      "Blend safely using equipment rated for hot liquids",
-      "Adjust consistency and seasoning",
-      "Choose garnish and portion",
-      "Record yield and safe service controls"
+      "Check the stock and garnish specifications for allergens. Cut the vegetables to a consistent size and weigh the prepared amounts.",
+      "Soften the onion in the oil without browning. Add the carrot, potato and stock and simmer until the vegetables are tender.",
+      "Follow the blender manufacturer’s instructions for hot liquid and the kitchen handling procedure. Blend a sample and assess its texture before adjusting the batch.",
+      "Measure the finished volume. Compare a small sample before and after adding a measured amount of lemon juice. Record any stock or seasoning added.",
+      "Divide into four equal saleable portions and record the actual yield. Serve or hold and store under the approved procedure."
     ],
     "commonMistakes": [
-      "Overfilling hot blender",
-      "excessive garnish"
+      "Using purchase weights for prepared vegetables",
+      "Filling a blender above its hot-liquid limit",
+      "Adding stock without recording the final volume",
+      "Adjusting the whole batch before tasting a measured sample"
     ],
-    "practical": "Present clear and blended soups side by side",
+    "practical": "Prepare the example batch in a supervised kitchen. Record starting liquid, finished volume, portion weights and the reason for one finishing choice.",
     "knowledgeChecks": [
-      "Why use a suitable hot-liquid blender?",
-      "What makes a garnish appropriate?"
+      "How would you thin this soup and keep the specification repeatable?",
+      "Why should you compare samples at a similar temperature before changing the seasoning?"
     ],
     "status": "draft"
   },

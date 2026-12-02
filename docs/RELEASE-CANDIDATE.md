@@ -64,3 +64,12 @@ In the MFA-gated administrator dashboard, open **Learner performance** and enter
 Local verification covers certificate eligibility and issuance, existing PDF download and the PDF verification link. The verifier distinguishes valid, revoked, missing and invalid numbers, and shows no recipient identity. Test the complete journey on the private V2 platform using a synthetic learner, including administrator revocation and a subsequent verification.
 
 Notification retry tests use a simulated transport. A hosted check still needs an approved sender and test recipient. Confirm the deployed test build can queue one certificate event, suppress an ineligible recipient and reconcile an ambiguous provider response without duplicate delivery.
+
+## Local acceptance evidence for the guided practice and supervisor increment
+
+- PostgreSQL 17.12 replayed all 19 migrations in a loopback-only cluster with synthetic Auth and Storage fixtures. The database integration suite and both checkout and subscription lease concurrency checks passed.
+- A custom-format dump containing a synthetic lesson restored into a second isolated database. The fixture was present and the database integration suite passed after restore. No hosted backup or restore was attempted.
+- Guided practice is off by default. Its API requires current membership and a matching approved, published catalogue lesson. The supervisor queue requires MFA and allocation. It can filter by learner UUID and loads the oldest pending work first.
+- The internal reviewer shows Level 2 and 3 recipe and method materials, plus all 15 draft Level 3 presenter scripts and visual directions. Two teaching recipes were expanded. Chef review and kitchen trials remain pending.
+
+Before hosted acceptance, verify signed-in playback, captions and accessibility for all 17 private videos and exercise the learner, supervisor and administrator journeys against the approved private test build. An approved test sender is needed for live transport acceptance. Review curriculum re-import before using it on approved content. The current import resets existing draft approvals. Keep the private question bank, commercial release and external qualification approvals gated.

@@ -37,3 +37,7 @@ The reviewer also includes **Producing hot and cold desserts for service** (713)
 The reviewer also includes **Preparing shortcrust and choux pastry for service** (714), with an observation rubric and a decision on whether to hold a failed batch.
 
 The qualification reviewer also includes **Producing and comparing fermented breads** (716), with a supervised lean roll and enriched bun comparison.
+
+The Level 2 and Level 3 reviewer also displays each lesson's equipment, ingredients, method and common mistakes. The Level 3 reviewer has draft presenter scripts and visual directions for all 15 lessons. Source scripts are in `level-3-presenter-scripts.json`. Review scripts and recipe trials with a chef before recording.
+
+Approved, published member lessons can show the corresponding Level 2 or Level 3 guided exercise when `ACADEMY_ENABLE_ADVANCED_PRACTICE=true` is explicitly enabled. The learner's reflection stays on the page and carries no assessment or certificate credit. Leave the flag off until the exercises are reviewed in the private test environment.

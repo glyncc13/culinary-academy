@@ -13,12 +13,22 @@ exports.handler=async event=>{
  if(!await hasMfa(event,u)||!(await db('academy_supervisors?select=user_id&user_id=eq.'+u.id)).length)return json(403,{error:'Supervisor MFA required'});
  if(x.action==='supervisorStatus')return json(200,{ok:true});
  if(x.action==='supervisorQueue'){
- const assignments=await db('academy_supervisor_students?select=student_id&supervisor_id=eq.'+u.id+'&limit=100');
- const ids=assignments.map(a=>a.student_id).filter(uuid);
- return json(200,{rows:ids.length?await db('academy_practical_submissions?select=*&status=eq.pending&user_id=in.('+ids.join(',')+')&limit=100'):[]});
+ const student=x.student_id;
+ if(student!==undefined&&!uuid(student))return json(400,{error:'Invalid learner account UUID'});
+ const assignments=await db('academy_supervisor_students?select=student_id&supervisor_id=eq.'+u.id+
+   (student?'&student_id=eq.'+student+'&limit=1':'&order=student_id.asc&limit=101'));
+ const ids=assignments.slice(0,100).map(a=>a.student_id).filter(uuid);
+ const limit=50;
+ const rows=ids.length?await db('academy_practical_submissions?select=id,user_id,lesson_id,evidence,created_at,lessons(title)&status=eq.pending&user_id=in.('+
+   ids.join(',')+')&order=created_at.asc,id.asc&limit='+(limit+1)):[];
+ return json(200,{rows:rows.slice(0,limit),hasMore:rows.length>limit,assignmentLimit:assignments.length>100});
  }
- if(!uuid(x.id)||!x.rubric||typeof x.feedback!=='string')return json(400,{error:'Invalid rubric'});
- return json(200,{competent:await rpc('academy_mark_practical',{p_actor:u.id,p_id:x.id,p_rubric:x.rubric,p_feedback:x.feedback.trim()})});
+ const keys=['safety','preparation','technique','quality','organisation','reflection'];
+ const feedback=typeof x.feedback==='string'?x.feedback.trim():'';
+ if(!uuid(x.id)||!x.rubric||Object.keys(x.rubric).length!==keys.length||
+   keys.some(key=>![0,1,2,3].includes(x.rubric[key]))||!feedback||feedback.length>4000)
+  return json(400,{error:'Complete all six ratings and supervisor feedback'});
+ return json(200,{competent:await rpc('academy_mark_practical',{p_actor:u.id,p_id:x.id,p_rubric:x.rubric,p_feedback:feedback})});
  }
  if(['preview','import','queue','review','drafts','approve','allocate','allocations','changeSupervisor'].includes(x.action)){
  if(!(await db('academy_admins?select=user_id&user_id=eq.'+u.id)).length||!await hasMfa(event,u))return json(403,{error:'Administrator MFA required'});
@@ -76,6 +86,19 @@ exports.handler=async event=>{
  const formative=require('../../curriculum/level-1-formative-bank.json');
  practice=formative.filter(q=>q.lesson_title===content.title).map(({prompt,options,correct_index,feedback})=>({prompt,options,correct_index,feedback}));
  }
+ let guidedPractice=null;
+ if(x.action==='content'&&process.env.ACADEMY_ENABLE_ADVANCED_PRACTICE==='true'&&[2,3].includes(content?.level)&&
+   bank.some(lesson=>lesson.level===content.level&&lesson.module===content.module&&lesson.title===content.title)){
+  const cases=content.level===2?require('../../curriculum/level-2-practice-bank.json'):require('../../curriculum/level-3-practice-bank.json');
+  const exercise=cases.find(item=>item.lesson_title===content.title);
+  if(exercise)guidedPractice={
+   scenario:exercise.scenario,
+   feedback:exercise.feedback,
+   evidence:exercise.assessment_evidence,
+   safety:exercise.practical_rubric.safety,
+   criteria:exercise.practical_rubric.criteria,
+  };
+ }
  if(x.action==='saveFormative'&&practice.length!==5)return json(403,{error:'Formative practice unavailable'});
  let saved=null;
  if(practice.length===5){
@@ -89,7 +112,7 @@ exports.handler=async event=>{
  }
  saved=(await db(filter))[0]||null;
  }
- return json(200,{content,practice,saved});
+ return json(200,{content,practice,saved,guidedPractice});
  }
  if(x.action==='competency'){
  const levels=await Promise.all([1,2,3].map(async level=>({level,practicalEligible:await rpc('academy_practical_eligible',{p_user:u.id,p_level:level})===true})));
