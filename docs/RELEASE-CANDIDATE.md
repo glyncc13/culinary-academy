@@ -10,6 +10,25 @@ Branch: v2-admin-development. Original main, original database and original Stri
 - Earlier separate V2 sandbox: registration, test checkout, active entitlement, lesson completion and immediate cancellation verified.
 - These results do not prove real media storage, production security, or full real student-to-certificate integration.
 
+## Level 1 local acceptance
+
+Use the repository's Node 22 and npm 10 versions, a local PostgreSQL 17 server and client on `PATH`, and a non-root shell. Install the locked app dependencies and the same Playwright version as CI. Use `CHROMIUM_PATH` if Chromium is already available.
+
+```bash
+npm ci --ignore-scripts
+npm install --prefix /tmp/academy-browser --no-save --ignore-scripts playwright@1.58.2
+/tmp/academy-browser/node_modules/.bin/playwright install chromium
+NODE_PATH=/tmp/academy-browser/node_modules bash tests/level-1-acceptance.sh
+```
+
+The runner uses port 55471 on loopback. Set `LEVEL1_ACCEPTANCE_PORT` if that port is occupied. It starts a new cluster with synthetic Auth and Storage fixtures, checks the database is the one it created, replays the migrations and removes the cluster on exit.
+
+- The video handler tests cover paid access, signed-out and unpaid denials, and caption replacement. The desktop and mobile browser tests exercise playback and a timed cue using a synthetic clip.
+- The database tests cover assignment changes, rubric persistence and competency in all four Level 1 modules. The application tests retain the published-lesson requirement. The browser follows issuance, repeat download, MFA-protected revocation, and public verification.
+- The database tests check one notice per persisted certificate, lease ownership, retry backoff, and terminal delivery state. The worker test simulates a provider accepting a message before losing its response and confirms that the retry uses the same delivery key and is accepted only once.
+
+Hosted playback and captions for the 17 presenter videos, plus live transport behaviour, require separate private acceptance.
+
 ## Gate A: engineering (before requesting deployment)
 - [ ] All jobs green on exact candidate SHA; record run URL.
 - [ ] Verify actual service_role grants, supervisor assignment locking, revoked permissions, cancellation/attachment races.

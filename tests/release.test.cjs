@@ -359,17 +359,56 @@ test('assessment eligibility and new issuance agree when practical work is outst
  }
 });
 
-test('existing unrevoked certificate can be downloaded without a fresh eligibility check',async()=>{
+test('repeat downloads work without a fresh eligibility check until an administrator revokes the certificate',async()=>{
  const issued={id:'22222222-2222-4222-8222-222222222222',level:1,issued_at:'2026-12-01',recipient_name:'Fixture Learner'};
+ const audit=[];
+ const db=async(query,options)=>{
+  if(query==='academy_certificates?user_id=eq.student&level=eq.1')return [issued];
+  if(query==='academy_certificates?select=id,level,issued_at,revoked_at&id=eq.'+issued.id)return [issued];
+  if(query==='academy_admins?select=user_id&user_id=eq.admin')return [{user_id:'admin'}];
+  if(query==='academy_admin_audit'){
+   assert.equal(options.method,'POST');
+   audit.push(JSON.parse(options.body));
+   return null;
+  }
+  assert.equal(query,'academy_certificates?id=eq.'+issued.id+'&revoked_at=is.null');
+  assert.equal(options.method,'PATCH');
+  assert.equal(options.headers.Prefer,'return=representation');
+  if(issued.revoked_at)return [];
+  issued.revoked_at=JSON.parse(options.body).revoked_at;
+  assert.ok(Number.isFinite(Date.parse(issued.revoked_at)));
+  return [issued];
+ };
  const handler=load('academy-certificate',{json,site:()=> 'https://example.test',currentUser:async()=>({id:'student'}),
-  db:async query=>{
-   assert.equal(query,'academy_certificates?user_id=eq.student&level=eq.1');
-   return [issued];
-  }});
+  db});
  const first=await handler(event({level:1}));
  const repeat=await handler(event({level:1}));
  assert.equal(first.statusCode,200);
+ assert.equal(repeat.statusCode,200);
  assert.equal(repeat.body,first.body);
+
+ const verify=()=>handler({httpMethod:'GET',queryStringParameters:{id:issued.id}});
+ assert.equal(JSON.parse((await verify()).body).status,'valid');
+ const revoke=event({action:'revokeCertificate',id:issued.id});
+ const unverified=load('academy-admin',{json,db,currentUser:async()=>({id:'admin'}),hasMfa:async()=>false});
+ assert.equal((await unverified(revoke)).statusCode,403);
+ assert.deepEqual(audit,[]);
+ const verified=load('academy-admin',{json,db,currentUser:async()=>({id:'admin'}),hasMfa:async()=>true});
+ assert.equal((await verified(revoke)).statusCode,200);
+ assert.equal((await verified(revoke)).statusCode,404);
+ assert.deepEqual(audit.map(row=>[row.actor,row.action,row.target,row.outcome]),[
+  ['admin','revokeCertificate',issued.id,'attempted'],
+  ['admin','revokeCertificate',issued.id,'succeeded'],
+  ['admin','revokeCertificate',issued.id,'attempted'],
+  ['admin','revokeCertificate',issued.id,'failed'],
+ ]);
+ const publicResult=JSON.parse((await verify()).body);
+ assert.equal(publicResult.status,'revoked');
+ assert.equal(publicResult.valid,false);
+ assert.ok(!Object.hasOwn(publicResult,'recipient_name'));
+ const blocked=await handler(event({level:1,name:'Fixture Learner',consent:true}));
+ assert.equal(blocked.statusCode,403);
+ assert.equal(JSON.parse(blocked.body).error,'Certificate unavailable');
 });
 
 test('the published lesson rule still requires a listed published lesson in each module',async()=>{

@@ -231,6 +231,108 @@ begin
     raise exception 'caption upload succeeded against a replaced video';
   end if;
 end $captions$;
+
+-- Complete the positive Level 1 practical journey with the previously unpaid synthetic learner.
+do $level_one$
+declare
+  learner constant uuid := '22222222-2222-4222-8222-222222222222';
+  admin constant uuid := '11111111-1111-4111-8111-111111111111';
+  supervisor constant uuid := '77777777-7777-4777-8777-777777777777';
+  passing_rubric constant jsonb := '{"safety":2,"preparation":2,"technique":2,"quality":2,"organisation":2,"reflection":2}';
+  module record;
+  lesson uuid;
+  submission uuid;
+  marked integer := 0;
+begin
+  insert into public.subscriptions(stripe_subscription_id,user_id,stripe_customer_id,status,current_period_end)
+  values ('ci-level-one',learner,'ci-level-one-customer','active',now()+interval '1 day');
+  perform public.academy_allocate_supervisor(admin,supervisor,learner);
+
+  for module in select slug from public.academy_modules where level=1 order by position loop
+    if public.academy_practical_eligible(learner,1::smallint) then
+      raise exception 'practical requirement cleared before every Level 1 module was marked';
+    end if;
+    lesson := public.academy_admin_create_lesson(module.slug,'CI practical '||module.slug,'Synthetic lesson','[]');
+    update public.lessons set status='published' where id=lesson;
+    submission := public.academy_submit_practical(learner,lesson,'Synthetic Level 1 observation record');
+    if public.academy_mark_practical(supervisor,submission,passing_rubric,'Meets the fixture rubric') is distinct from true then
+      raise exception 'allocated supervisor could not pass a competent rubric';
+    end if;
+    if not exists(select 1 from public.academy_practical_submissions
+      where id=submission and user_id=learner and reviewer=supervisor
+        and status='competent' and rubric=passing_rubric and reviewed_at is not null) then
+      raise exception 'competency result was not recorded';
+    end if;
+    if (select count(*) from public.academy_notification_outbox where user_id=learner
+      and kind='practical_reviewed' and event_key=submission::text) <> 1 then
+      raise exception 'expected one notification for the completed practical review';
+    end if;
+    marked := marked+1;
+  end loop;
+  if marked<>4 or public.academy_practical_eligible(learner,1::smallint) is distinct from true then
+    raise exception 'competent submissions in every Level 1 module did not meet the practical requirement';
+  end if;
+end $level_one$;
+
+do $notice_retry$
+declare
+  learner constant uuid := '22222222-2222-4222-8222-222222222222';
+  certificate constant uuid := '88888888-8888-4888-8888-888888888888';
+  first_lease constant uuid := '99999999-9999-4999-8999-999999999999';
+  retry_lease constant uuid := 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  notice_id uuid;
+  claimed public.academy_notification_outbox%rowtype;
+begin
+  -- Exercise certificate persistence and its trigger using the API's conflict policy.
+  insert into public.academy_certificates(id,user_id,level,recipient_name)
+  values (certificate,learner,1,'Fixture Learner') on conflict (user_id,level) do nothing;
+  insert into public.academy_certificates(user_id,level,recipient_name)
+  values (learner,1,'Duplicate Fixture') on conflict (user_id,level) do nothing;
+  select id into strict notice_id from public.academy_notification_outbox
+  where user_id=learner and kind='certificate_issued' and event_key=certificate::text;
+  if (select count(*) from public.academy_notification_outbox where user_id=learner and kind='certificate_issued') <> 1 then
+    raise exception 'retrying issuance enqueued another certificate notice';
+  end if;
+
+  -- Keep other synthetic events out of this worker batch.
+  update public.academy_notification_outbox set available_at=now()+interval '1 hour' where id<>notice_id;
+  select * into strict claimed from public.academy_claim_notifications(first_lease,1);
+  if claimed.id<>notice_id or claimed.attempts<>1 then raise exception 'wrong initial claim'; end if;
+  if exists(select 1 from public.academy_claim_notifications(retry_lease,1)) then
+    raise exception 'an active notice could be claimed twice';
+  end if;
+  if public.academy_finish_notification(notice_id,first_lease,'retry') is distinct from true then
+    raise exception 'retry was not recorded';
+  end if;
+  if not exists(select 1 from public.academy_notification_outbox
+      where id=notice_id and state='pending' and available_at=now()+interval '5 minutes' and lease_token is null)
+    or exists(select 1 from public.academy_claim_notifications(retry_lease,1)) then
+    raise exception 'notification became available before retry backoff';
+  end if;
+
+  update public.academy_notification_outbox set available_at=now() where id=notice_id;
+  select * into strict claimed from public.academy_claim_notifications(retry_lease,1);
+  if claimed.id<>notice_id or claimed.attempts<>2 or claimed.event_key<>certificate::text then
+    raise exception 'retry did not keep the original outbox identity';
+  end if;
+  if public.academy_finish_notification(notice_id,first_lease,'sent') is distinct from false then
+    raise exception 'a stale lease completed a retry';
+  end if;
+  if public.academy_finish_notification(notice_id,retry_lease,'sent') is distinct from true then
+    raise exception 'successful retry could not be recorded';
+  end if;
+  update public.academy_notification_outbox set available_at=now() where id=notice_id;
+  if not exists(select 1 from public.academy_notification_outbox where id=notice_id and state='sent' and attempts=2)
+    or exists(select 1 from public.academy_claim_notifications(first_lease,1)) then
+    raise exception 'sent notification was eligible for another delivery';
+  end if;
+
+  update public.academy_certificates set revoked_at=now() where id=certificate and revoked_at is null;
+  if not exists(select 1 from public.academy_certificates where id=certificate and revoked_at is not null
+    and recipient_name='Fixture Learner') then
+    raise exception 'certificate record was changed or lost during revocation';
+  end if;
+end $notice_retry$;
 reset role;
 do $$ begin
   if not exists(select 1 from public.academy_progress where lesson_id='44444444-4444-4444-8444-444444444444') then
