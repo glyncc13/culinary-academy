@@ -72,4 +72,10 @@ Notification retry tests use a simulated transport. A hosted check still needs a
 - Guided practice is off by default. Its API requires current membership and a matching approved, published catalogue lesson. The supervisor queue requires MFA and allocation. It can filter by learner UUID and loads the oldest pending work first.
 - The internal reviewer shows Level 2 and 3 recipe and method materials, plus all 15 draft Level 3 presenter scripts and visual directions. Two teaching recipes were expanded. Chef review and kitchen trials remain pending.
 
-Before hosted acceptance, verify signed-in playback, captions and accessibility for all 17 private videos and exercise the learner, supervisor and administrator journeys against the approved private test build. An approved test sender is needed for live transport acceptance. Review curriculum re-import before using it on approved content. The current import resets existing draft approvals. Keep the private question bank, commercial release and external qualification approvals gated.
+## Curriculum re-import
+
+The administrator preview groups new drafts, changes to unapproved drafts, differing approved versions that will be retained, and identical drafts. Re-import leaves approved versions and identical drafts intact. A proposed revision to approved content requires a separate, explicit review workflow. Apply the approval-preserving migration in the authorised test environment before enabling curriculum import there. The API checks for that migration before submitting an import.
+
+The PostgreSQL 17 fixture replayed all 20 migrations. Its re-import regression covered stable lesson IDs, published status, learner progress, a private video mapping, and the original approval and timestamp. The checkout and subscription lease concurrency checks also passed.
+
+Before hosted acceptance, verify signed-in playback, captions and accessibility for all 17 private videos and exercise the learner, supervisor and administrator journeys against the approved private test build. An approved test sender is needed for live transport acceptance. Keep the private question bank, commercial release and external qualification approvals gated.

@@ -135,4 +135,73 @@ begin perform public.academy_mark_practical('22222222-2222-4222-8222-22222222222
 if not denied then raise exception 'revoked supervisor can mark'; end if;
 if not exists(select 1 from public.academy_practical_submissions where reviewer='77777777-7777-4777-8777-777777777777' and status='revise') then raise exception 'historical assessment lost'; end if;
 end $practical$;
+
+insert into public.academy_lesson_videos values ('44444444-4444-4444-8444-444444444444','synthetic/fixture.mp4');
+set local role service_role;
+do $import$
+declare
+  actor constant uuid := '11111111-1111-4111-8111-111111111111';
+  published_id constant uuid := '44444444-4444-4444-8444-444444444444';
+  original_date constant timestamptz := '2026-01-01T00:00:00Z';
+  pack jsonb;
+  revised_pack jsonb;
+  preview jsonb;
+  applied jsonb;
+  unapproved_id uuid;
+  identical_id uuid;
+begin
+  if has_function_privilege('anon','public.academy_import_curriculum(uuid,jsonb,boolean)','execute')
+    or has_function_privilege('authenticated','public.academy_import_curriculum(uuid,jsonb,boolean)','execute') then
+    raise exception 'curriculum import RPC exposed';
+  end if;
+  select jsonb_agg(jsonb_build_object('title',case when i=1 then 'CI published' else 'CI curriculum '||i end,
+    'module','hygiene','level',1,'objectives',jsonb_build_array('Synthetic objective '||i)) order by i)
+  into pack from generate_series(1,50) as fixture(i);
+
+  preview := public.academy_import_curriculum(actor,pack,true);
+  if jsonb_array_length(preview) <> 50 or preview->0->>'lesson_id' is distinct from published_id::text
+    or exists(select 1 from jsonb_array_elements(preview) row where row->>'draft_action' is distinct from 'create')
+    or exists(select 1 from public.academy_curriculum_drafts) then
+    raise exception 'first curriculum preview did not classify new drafts without writes';
+  end if;
+  applied := public.academy_import_curriculum(actor,pack,false);
+  unapproved_id := (applied->1->>'lesson_id')::uuid;
+  identical_id := (applied->2->>'lesson_id')::uuid;
+  if applied->0->>'lesson_id' is distinct from published_id::text or unapproved_id is null or identical_id is null then
+    raise exception 'first curriculum import failed to resolve stable lesson IDs';
+  end if;
+  perform public.academy_approve_curriculum(actor,published_id);
+  update public.academy_curriculum_drafts set imported_at=original_date where lesson_id in (published_id,unapproved_id,identical_id);
+  revised_pack := jsonb_set(jsonb_set(pack,'{0,objectives,0}','"New approved lesson objective"'),
+    '{1,objectives,0}','"New unapproved lesson objective"');
+
+  preview := public.academy_import_curriculum(actor,revised_pack,true);
+  if preview->0->>'draft_action' is distinct from 'retain_approved'
+    or preview->1->>'draft_action' is distinct from 'update_unapproved'
+    or preview->2->>'draft_action' is distinct from 'unchanged'
+    or not exists(select 1 from public.academy_curriculum_drafts where lesson_id=unapproved_id and content=pack->1 and imported_at=original_date) then
+    raise exception 'repeat curriculum preview misclassified drafts or changed persisted content';
+  end if;
+  applied := public.academy_import_curriculum(actor,revised_pack,false);
+  if applied is distinct from preview or (select count(*) from public.academy_curriculum_drafts) <> 50 then
+    raise exception 'repeat curriculum import changed lesson IDs or created duplicate drafts';
+  end if;
+  if not exists(select 1 from public.academy_curriculum_drafts where lesson_id=published_id and approved and content=pack->0 and imported_at=original_date)
+    or not exists(select 1 from public.academy_curriculum_drafts where lesson_id=unapproved_id and not approved and content=revised_pack->1 and imported_at>original_date)
+    or not exists(select 1 from public.academy_curriculum_drafts where lesson_id=identical_id and content=pack->2 and imported_at=original_date) then
+    raise exception 'curriculum re-import lost approval, failed to update a draft or rewrote identical content';
+  end if;
+  applied := public.academy_import_curriculum(actor,revised_pack,false);
+  if applied->1->>'draft_action' is distinct from 'unchanged'
+    or (select status from public.lessons where id=published_id) is distinct from 'published'
+    or (select object_path from public.academy_lesson_videos where lesson_id=published_id) is distinct from 'synthetic/fixture.mp4' then
+    raise exception 'repeat curriculum import rewrote a draft, published status or private video mapping';
+  end if;
+end $import$;
+reset role;
+do $$ begin
+  if not exists(select 1 from public.academy_progress where lesson_id='44444444-4444-4444-8444-444444444444') then
+    raise exception 'curriculum import removed learner progress';
+  end if;
+end $$;
 rollback;

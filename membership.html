@@ -345,7 +345,58 @@ nav.append(learningButton('Learner performance',async()=>{
 nav.append(learningButton('Allocate supervisor',async()=>{++sequence;body.replaceChildren();const supervisor=document.createElement('input'),student=document.createElement('input');supervisor.placeholder='Supervisor account UUID';student.placeholder='Student account UUID';supervisor.setAttribute('aria-label','Supervisor account UUID');student.setAttribute('aria-label','Student account UUID');body.append(supervisor,student,learningButton('Confirm allocation',async()=>{if(!confirm('Grant supervisor access to this student?'))return;await learningRequest('allocate',{supervisor_id:supervisor.value.trim(),student_id:student.value.trim(),confirm:'ALLOCATE'});say('Supervisor allocated')}));}));
 nav.append(learningButton('Manage supervisor permissions',async()=>{const seq=++sequence;body.replaceChildren();const d=await learningRequest('allocations');if(n!==epoch||seq!==sequence)return;const change=async(operation,supervisor_id,student_id,replacement_id)=>{if(n!==epoch||seq!==sequence)return;if(!confirm('Confirm '+operation+' supervisor access?'))return;await learningRequest('changeSupervisor',{operation,supervisor_id,student_id,replacement_id,confirm:operation.toUpperCase()});if(n===epoch&&seq===sequence){body.replaceChildren();say('Permissions updated. Reopen Manage supervisor permissions to refresh.')}};for(const s of d.supervisors){const a=document.createElement('article'),h=document.createElement('h4');h.textContent='Supervisor '+s.user_id;a.append(h,learningButton('Revoke supervisor access',()=>change('revoke',s.user_id)));for(const row of d.rows.filter(r=>r.supervisor_id===s.user_id)){const p=document.createElement('p');p.textContent='Student '+row.student_id;const replacement=document.createElement('input');replacement.placeholder='Replacement supervisor UUID';replacement.setAttribute('aria-label','Replacement supervisor UUID');a.append(p,learningButton('Remove allocation',()=>change('remove',s.user_id,row.student_id)),replacement,learningButton('Reassign student',()=>change('reassign',s.user_id,row.student_id,replacement.value.trim())))}body.append(a)}if(!d.supervisors.length)body.textContent='No supervisors found';}));
 nav.append(learningButton('Review curriculum drafts',async()=>{++sequence;body.replaceChildren();const d=await learningRequest('drafts');for(const row of d.rows){const a=document.createElement('article'),pre=document.createElement('pre');pre.textContent=JSON.stringify(row.content,null,2);a.append(pre);if(!row.approved)a.append(learningButton('Approve reviewed content',async()=>{if(!confirm('Confirm professional content and food safety review is complete?'))return;await learningRequest('approve',{lesson_id:row.lesson_id,confirm:'REVIEWED'});say('Content approved; new lessons still require publication');}));body.append(a)}}));
-nav.append(learningButton('Curriculum import',async()=>{++sequence;body.replaceChildren();const d=await learningRequest('preview');const pre=document.createElement('pre');pre.textContent=JSON.stringify(d.rows,null,2);body.append(pre,learningButton('Import curriculum drafts',async()=>{if(!confirm('Import all 50 drafts without replacing existing lesson IDs?'))return;await learningRequest('import',{confirm:'IMPORT DRAFT CURRICULUM'});say('Draft import complete');}));}),learningButton('Supervisor assessments',async()=>{++sequence;body.replaceChildren();const d=await learningRequest('queue');for(const row of d.rows){const a=document.createElement('article'),p=document.createElement('p'),feedback=document.createElement('textarea');p.textContent='Student '+row.user_id+' / Lesson '+row.lesson_id+' — '+row.evidence;feedback.placeholder='Supervisor feedback';feedback.maxLength=4000;a.append(p,feedback);for(const status of ['competent','revise'])a.append(learningButton(status==='competent'?'Mark competent':'Request revision',async()=>{await learningRequest('review',{id:row.id,status,feedback:feedback.value});a.remove();}));body.append(a)}if(!d.rows.length)body.textContent='No pending assignments';}));
+nav.append(learningButton('Curriculum import',async()=>{
+ const seq=++sequence;
+ body.replaceChildren();
+ const status=node('p','Loading curriculum preview…',body);
+ status.setAttribute('role','status');
+ let rows;
+ try{
+  ({rows}=await learningRequest('preview'));
+ }catch(error){
+  if(n===epoch&&seq===sequence)status.textContent='Curriculum preview could not load. '+error.message;
+  return;
+ }
+ if(n!==epoch||seq!==sequence)return;
+ status.textContent='Review the proposed draft changes before importing.';
+ const result=node('div',undefined,body);
+ const groups=[
+  ['create','New drafts'],
+  ['update_unapproved','Updates to unapproved drafts'],
+  ['retain_approved','Approved content retained'],
+  ['unchanged','Identical drafts'],
+ ];
+ const showRows=items=>{
+  result.replaceChildren();
+  for(const [action,label] of groups){
+   const matches=items.filter(row=>row.draft_action===action);
+   node('h4',label+' ('+matches.length+')',result);
+   if(matches.length){
+    const list=node('ul',undefined,result);
+    for(const row of matches)node('li',row.title,list);
+   }
+  }
+ };
+ showRows(rows);
+ const apply=learningButton('Import curriculum drafts',async()=>{
+  if(n!==epoch||seq!==sequence||!confirm('Apply the curriculum import and keep all approved content?'))return;
+  apply.disabled=true;
+  status.textContent='Importing curriculum drafts…';
+  try{
+   const {rows:applied}=await learningRequest('import',{confirm:'IMPORT DRAFT CURRICULUM'});
+   if(n!==epoch||seq!==sequence)return;
+   showRows(applied);
+   status.textContent='Curriculum import complete.';
+   apply.remove();
+  }catch(error){
+   if(n!==epoch||seq!==sequence)return;
+   status.textContent=error.message;
+   apply.disabled=false;
+  }
+ });
+ body.append(apply);
+}));
+nav.append(learningButton('Supervisor assessments',async()=>{++sequence;body.replaceChildren();const d=await learningRequest('queue');for(const row of d.rows){const a=document.createElement('article'),p=document.createElement('p'),feedback=document.createElement('textarea');p.textContent='Student '+row.user_id+' / Lesson '+row.lesson_id+' — '+row.evidence;feedback.placeholder='Supervisor feedback';feedback.maxLength=4000;a.append(p,feedback);for(const status of ['competent','revise'])a.append(learningButton(status==='competent'?'Mark competent':'Request revision',async()=>{await learningRequest('review',{id:row.id,status,feedback:feedback.value});a.remove();}));body.append(a)}if(!d.rows.length)body.textContent='No pending assignments';}));
 
 const importButton=document.createElement('button');importButton.textContent='Replace question bank';nav.append(importButton);
 importButton.onclick=()=>{++sequence;body.replaceChildren();const form=document.createElement('form');const warning=document.createElement('p');warning.textContent='Replace all levels. Unused assessment sessions will be invalidated; completed attempts and certificates remain. Use a private JSON file, never GitHub.';const file=document.createElement('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Private question bank JSON');const confirmInput=document.createElement('input');confirmInput.placeholder='REPLACE ALL QUESTIONS';confirmInput.setAttribute('aria-label','Replacement confirmation');confirmInput.autocomplete='off';const submit=document.createElement('button');submit.textContent='Replace all questions';const result=document.createElement('p');result.setAttribute('role','status');form.append(warning,file,confirmInput,submit,result);body.append(form);form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{if(confirmInput.value!=='REPLACE ALL QUESTIONS'||!file.files[0]||file.files[0].size>900000)throw Error('Choose a JSON file under 900 KB and enter the exact confirmation.');const questions=JSON.parse(await file.files[0].text());if(!Array.isArray(questions)||questions.length<15||questions.length>300)throw Error('Expected 15–300 questions.');const {data:{session}}=await client.auth.getSession();if(!session||n!==epoch)throw Error('Sign in again');const response=await fetch('/.netlify/functions/academy-rotate-questions',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({confirm:confirmInput.value,questions})});if(!response.ok)throw Error('Replacement rejected or unavailable.');const data=await response.json();result.textContent='Replaced '+data.count+' questions.';file.value='';confirmInput.value='';}catch(e){result.textContent=e instanceof SyntaxError?'Invalid JSON file.':e.message;}finally{submit.disabled=false;}};};

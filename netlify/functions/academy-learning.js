@@ -1,6 +1,7 @@
 const {db,json,currentUser,hasMfa}=require('./_shared');
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const bank=[...require('../../curriculum/level-1.json'),...require('../../curriculum/level-2.json'),...require('../../curriculum/level-3.json')];
+const draftActions=['create','update_unapproved','unchanged','retain_approved'];
 exports.handler=async event=>{
  if(event.httpMethod!=='POST')return json(405,{error:'POST required'});
  let u;try{u=await currentUser(event)}catch{return json(401,{error:'Sign in required'})}
@@ -44,7 +45,12 @@ exports.handler=async event=>{
  }
  if(x.action==='preview'||x.action==='import'){
  if(x.action==='import'&&x.confirm!=='IMPORT DRAFT CURRICULUM')return json(400,{error:'Confirmation required'});
- return json(200,{rows:await rpc('academy_import_curriculum',{p_actor:u.id,p_rows:bank,p_preview:x.action==='preview'})});
+ const args={p_actor:u.id,p_rows:bank};
+ const preview=await rpc('academy_import_curriculum',{...args,p_preview:true});
+ if(!Array.isArray(preview)||preview.length!==bank.length||preview.some(row=>!draftActions.includes(row?.draft_action)))
+  return json(409,{error:'Curriculum import requires the approval-preserving database migration'});
+ const rows=x.action==='preview'?preview:await rpc('academy_import_curriculum',{...args,p_preview:false});
+ return json(200,{rows});
  }
  if(x.action==='drafts')return json(200,{rows:await db('academy_curriculum_drafts?select=lesson_id,content,approved&limit=100')});
  if(x.action==='approve'&&uuid(x.lesson_id)&&x.confirm==='REVIEWED')return json(200,{ok:await rpc('academy_approve_curriculum',{p_actor:u.id,p_lesson:x.lesson_id})});

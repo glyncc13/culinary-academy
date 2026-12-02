@@ -18,6 +18,39 @@ test('question rotation requires MFA and explicit confirmation',async()=>{for(co
 
 test('curriculum contains 50 unique structured lessons',()=>{const rows=[1,2,3].flatMap(n=>require('../curriculum/level-'+n+'.json'));assert.equal(rows.length,50);assert.equal(new Set(rows.map(r=>r.title)).size,50);for(const r of rows){assert.equal(r.status,'draft');assert.ok(r.method.length>=4);assert.equal(r.knowledgeChecks.length,2);assert.ok(r.practical&&r.objectives.length&&r.equipment.length)}});
 test('learning admin operations require MFA',async()=>{const handler=load('academy-learning',{json,currentUser:async()=>({id:'u'}),hasMfa:async()=>false,db:async()=>[{}]});for(const action of ['preview','import','queue','review','drafts','approve'])assert.equal((await handler(event({action}))).statusCode,403)});
+test('curriculum import fails closed on a database with the legacy import RPC',async()=>{
+ const previewFlags=[];
+ const handler=load('academy-learning',{json,currentUser:async()=>({id:'admin'}),hasMfa:async()=>true,db:async(path,options)=>{
+  if(path.startsWith('academy_admins?'))return [{}];
+  assert.equal(path,'rpc/academy_import_curriculum');
+  const {p_actor,p_rows,p_preview}=JSON.parse(options.body);
+  assert.equal(p_actor,'admin');
+  previewFlags.push(p_preview);
+  return p_rows.map(lesson=>({title:lesson.title,action:'preserve existing ID'}));
+ }});
+ const response=await handler(event({action:'import',confirm:'IMPORT DRAFT CURRICULUM'}));
+ assert.equal(response.statusCode,409);
+ assert.match(JSON.parse(response.body).error,/approval-preserving database migration/);
+ assert.deepEqual(previewFlags,[true]);
+});
+test('curriculum import requires explicit confirmation and reports applied draft actions',async()=>{
+ const previewFlags=[];
+ const handler=load('academy-learning',{json,currentUser:async()=>({id:'admin'}),hasMfa:async()=>true,db:async(path,options)=>{
+  if(path.startsWith('academy_admins?'))return [{}];
+  assert.equal(path,'rpc/academy_import_curriculum');
+  const {p_actor,p_rows,p_preview}=JSON.parse(options.body);
+  assert.equal(p_actor,'admin');
+  assert.equal(p_rows.length,50);
+  previewFlags.push(p_preview);
+  return p_rows.map((lesson,index)=>({title:lesson.title,draft_action:index?'unchanged':p_preview?'update_unapproved':'retain_approved'}));
+ }});
+ assert.equal((await handler(event({action:'import'}))).statusCode,400);
+ assert.deepEqual(previewFlags,[]);
+ const response=await handler(event({action:'import',confirm:'IMPORT DRAFT CURRICULUM',p_actor:'other'}));
+ assert.equal(response.statusCode,200);
+ assert.equal(JSON.parse(response.body).rows[0].draft_action,'retain_approved');
+ assert.deepEqual(previewFlags,[true,false]);
+});
 test('learning content denies unpaid student',async()=>{const handler=load('academy-learning',{json,currentUser:async()=>({id:'u'}),db:async()=>[]});assert.equal((await handler(event({action:'content',lesson_id:'12345678-1234-1234-1234-123456789abc'}))).statusCode,403)});
 test('practical submission derives student identity from authenticated user',async()=>{const handler=load('academy-learning',{json,currentUser:async()=>({id:'u'}),db:async(p,o)=>{assert.equal(p,'rpc/academy_submit_practical');assert.equal(JSON.parse(o.body).p_user,'u');return 'fixture'}});assert.equal((await handler(event({action:'submit',user_id:'other',lesson_id:'12345678-1234-1234-1234-123456789abc',evidence:'Synthetic evidence for supervised exercise'}))).statusCode,200)});
 
