@@ -188,7 +188,22 @@ showFormativeDashboard(n,async id=>{
 async function renderAssessment(level,target){
 const n=epoch;let runId;
 async function request(action,answers){const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sign in first');const r=await fetch('/.netlify/functions/academy-assessment',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action,level,answers,runId})});const d=await r.json();if(!r.ok)throw Error(d.error||'Assessment unavailable');return d;}
-function display(d){if(n!==epoch||!target.isConnected)return;runId=d.runId;target.replaceChildren();const h=document.createElement('h3');h.textContent='Level '+level+' assessment — 80% pass mark';target.append(h);const status=document.createElement('p');status.textContent=d.eligible?'Eligible for an internal completion certificate':'Certificate requires all level lessons and a pass';target.append(status);if(d.eligible){const name=document.createElement('input');name.placeholder='Name for certificate';name.maxLength=80;const b=document.createElement('button');b.textContent='Issue and download PDF';b.onclick=run(async()=>{if(!confirm('Issue a test certificate in this name? Verification displays level and issue date, not your name.'))return;await downloadCertificate(level,name.value,true);await showCertificates(n)});target.append(name,b);}for(const a of d.attempts){const p=document.createElement('p');p.textContent=new Date(a.submitted_at).toLocaleString()+' · '+a.score+'% · '+(a.passed?'Passed':'Not passed');target.append(p);}
+function display(d){if(n!==epoch||!target.isConnected)return;runId=d.runId;target.replaceChildren();const h=document.createElement('h3');h.textContent='Level '+level+' assessment — 80% pass mark';target.append(h);const status=node('p',d.eligible?'Eligible for an internal completion certificate':'Certificate requirements',target);
+status.setAttribute('role','status');
+const requirements=node('ul',undefined,target);
+const format=(met,label,outstanding)=>label+': '+(met?'Met':outstanding);
+node('li',format(d.requirements.theory,'Theory','Pass the level theory assessment'),requirements);
+node('li',format(d.requirements.lessons,'Lessons',d.lessonsAvailable?'Complete all required published lessons':'A module has no available required lessons. Contact support.'),requirements);
+node('li',format(d.requirements.practical,'Practical','Complete a competent practical assignment in every module'),requirements);
+if(d.eligible){
+ const name=node('input',undefined,node('label','Name for certificate',target));name.maxLength=80;
+ const issue=learningButton('Issue and download PDF',async()=>{
+  if(!confirm('Issue a test certificate in this name? Verification displays level and issue date, not your name.'))return;
+  await downloadCertificate(level,name.value,true);await showCertificates(n);
+ });
+ target.append(issue);
+}
+for(const a of d.attempts){const p=document.createElement('p');p.textContent=new Date(a.submitted_at).toLocaleString()+' · '+a.score+'% · '+(a.passed?'Passed':'Not passed');target.append(p);}
 if(!d.runId){const retry=document.createElement('button');retry.textContent='Start another attempt';retry.onclick=run(async()=>display(await request('load')));target.append(retry);return;}const form=document.createElement('form');for(const q of d.questions){const field=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=q.prompt;field.append(legend);q.options.forEach((option,i)=>{const label=document.createElement('label'),radio=document.createElement('input');radio.type='radio';radio.name=q.id;radio.value=String(i);radio.required=true;label.append(radio,document.createTextNode(option));field.append(label)});form.append(field);}const submit=document.createElement('button');submit.textContent='Submit assessment';form.append(submit);form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{const answers=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));display(await request('submit',answers));}catch(e){say(e.message);submit.disabled=false;}};target.append(form);}
 display(await request('load'));
 }
