@@ -1,9 +1,24 @@
-Culinary Academy Netlify deployment
+Culinary Academy release candidate
 
-1. Upload THIS FOLDER using https://app.netlify.com/drop (not the ZIP file).
-2. Do not upload the Supabase SQL schema, database credentials or private documentation.
-3. Configure Supabase Authentication URL Configuration: Site URL = https://YOUR-SITE.netlify.app ; Redirect URLs include https://YOUR-SITE.netlify.app/** if email redirects are used.
-4. Open the site, enter Supabase Project URL and publishable/anon key, sign in with the existing Owner account. Do NOT use secret/service_role keys.
-5. Test in Chrome on Android; menu > Install app / Add to Home screen.
-6. This is a PWA, not a native Android Play Store package. Internet is required for sign-in and training data. Supabase sessions are not persisted.
-7. IMPORTANT: Release candidate only. Live integration, role-based permissions and security have not been independently verified.
+This repository is the invitation-only, organisation-based training portal.
+Use the matching Culinary Academy Supabase project. The Culinary Academy V2
+Test project has a different schema and cannot run this portal.
+
+1. In the matching Supabase project, review and run
+   sql/002_training_data_api_grants.sql. It restores the authenticated Data API
+   privileges required by the portal. The existing RLS policies govern which
+   rows each account can access. Administrators provision invited accounts and
+   organisation memberships.
+2. Connect the repository to Netlify. The included netlify.toml runs
+   npm run build, publishes dist, and bundles netlify/functions separately.
+   For local verification use npm ci and npm run build.
+3. In Supabase Auth, configure the site URL and any invitation redirect URLs
+   for the intended deployment. Open the deployed app and connect using the
+   project URL and a publishable or legacy anon key.
+4. Before release, sign in with an Owner, Instructor, and Learner. Verify their
+   dashboards, access boundaries across organisations, lesson completion, quiz
+   submission, certificate issuance, and report printing. Check Android Chrome
+   installation and sign-out on a shared device.
+5. Leave ENABLE_TEST_BILLING unset for the training release. See
+   SETUP_TEST_MODE.md for an isolated Stripe sandbox. A public paid launch
+   requires learner onboarding and server-side paid lesson access.

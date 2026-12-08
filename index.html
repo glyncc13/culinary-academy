@@ -1,20 +1,29 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Culinary Academy · Kitchen Training Platform</title><style>
-:root{font-family:system-ui,sans-serif;color:#f3e9d4;background:#15191d}body{max-width:850px;margin:30px auto;padding:18px}h1{color:#e2bc6b}section{background:#222a30;border:1px solid #495057;border-radius:12px;padding:20px;margin:18px 0}label{display:block;margin:12px 0 5px}input,select,textarea,button{font:inherit;padding:10px;border-radius:7px;box-sizing:border-box}input,select,textarea{width:100%;background:#11191e;color:white;border:1px solid #637078}button{background:#dfb866;color:#181818;border:0;cursor:pointer;margin:12px 8px 0 0}button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#b5b5b5}article{padding:12px;border-bottom:1px solid #566}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#e2bc6b}@media print{body>section:not(#reportsPanel),body>h1,body>p{display:none!important}#reportsPanel{display:block!important;background:white;color:black;border:0}#reportsPanel button,#reportsPanel input,#reportsPanel select{display:none!important}#reportTable{overflow:visible!important}#reportTable table{font-size:10px}#reportTable td,#reportTable th{color:black!important}}
+:root{font-family:system-ui,sans-serif;color:#f3e9d4;background:#15191d}body{max-width:850px;margin:30px auto;padding:18px}h1{color:#e2bc6b}section{background:#222a30;border:1px solid #495057;border-radius:12px;padding:20px;margin:18px 0}label{display:block;margin:12px 0 5px}input,select,textarea,button{font:inherit;padding:10px;border-radius:7px;box-sizing:border-box}input,select,textarea{width:100%;background:#11191e;color:white;border:1px solid #637078}button{background:#dfb866;color:#181818;border:0;cursor:pointer;margin:12px 8px 0 0}button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#b5b5b5}article{padding:12px;border-bottom:1px solid #566}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#e2bc6b}@media print{body[data-print-panel="reportsPanel"] #reportsPanel:not([hidden]){background:white;color:black;border:0}#reportsPanel button,#reportsPanel input,#reportsPanel select{display:none!important}#reportTable{overflow:visible!important}#reportTable table{font-size:10px}#reportTable td,#reportTable th{color:black!important}}
 
 .analytics-bars{display:grid;gap:9px;margin:12px 0 20px}.analytics-line{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,3fr) 65px;gap:12px;align-items:center}.analytics-track{height:17px;background:#131a1e;border:1px solid #56616a;border-radius:6px;overflow:hidden}.analytics-fill{height:100%;background:#dfb866}.analytics-note{font-size:.86rem;color:#c1c9ce}.analytics-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.analytics-metric{background:#182025;border:1px solid #4d5860;padding:12px;border-radius:8px}.analytics-metric strong{font-size:1.4rem;display:block;color:#e2bc6b}
 
 /* Build 44: role pathway cards */
-.pathway-ladder{display:grid;gap:12px;margin:16px 0}.pathway-card{background:#182128;border:1px solid #5d6871;border-radius:10px;padding:14px}.pathway-card.selected{border:2px solid #dfb866}.pathway-card h3{margin:0 0 8px}.pathway-track{height:12px;border-radius:8px;background:#47515a;overflow:hidden}.pathway-fill{height:100%;background:#dfb866}.pathway-card button{margin-top:8px}.pathway-card p{margin:7px 0}.pathway-card ul{padding-left:24px}.pathway-card li{margin:5px 0}@media print{body>section:not(#pathwayDashboard),body>h1,body>p{display:none!important}#pathwayDashboard{display:block!important;background:white!important;color:black!important;border:0!important}#pathwayDashboard button,#pathwayDashboard select{display:none!important}.pathway-card{color:black!important;background:white!important;border:1px solid #888!important}.pathway-fill{background:#666!important}}
-@media print{body.print-management-summary>section:not(#managementSummaryPanel),body.print-management-summary>h1,body.print-management-summary>p{display:none!important}body.print-management-summary #managementSummaryPanel{display:block!important;background:white!important;color:black!important;border:0!important}body.print-management-summary #managementSummaryPanel button,body.print-management-summary #managementSummaryPanel select,body.print-management-summary #managementSummaryPanel label{display:none!important}body.print-management-summary #managementSummaryPanel *{color:black!important}}
+.pathway-ladder{display:grid;gap:12px;margin:16px 0}.pathway-card{background:#182128;border:1px solid #5d6871;border-radius:10px;padding:14px}.pathway-card.selected{border:2px solid #dfb866}.pathway-card h3{margin:0 0 8px}.pathway-track{height:12px;border-radius:8px;background:#47515a;overflow:hidden}.pathway-fill{height:100%;background:#dfb866}.pathway-card button{margin-top:8px}.pathway-card p{margin:7px 0}.pathway-card ul{padding-left:24px}.pathway-card li{margin:5px 0}@media print{body[data-print-panel="pathwayDashboard"] #pathwayDashboard:not([hidden]){background:white;color:black;border:0}#pathwayDashboard button,#pathwayDashboard select{display:none!important}.pathway-card{color:black!important;background:white!important;border:1px solid #888!important}.pathway-fill{background:#666!important}}
+@media print{body[data-print-panel="managementSummaryPanel"] #managementSummaryPanel{background:white!important;color:black!important;border:0!important}body[data-print-panel="managementSummaryPanel"] #managementSummaryPanel button,body[data-print-panel="managementSummaryPanel"] #managementSummaryPanel select,body[data-print-panel="managementSummaryPanel"] #managementSummaryPanel label{display:none!important}body[data-print-panel="managementSummaryPanel"] #managementSummaryPanel *{color:black!important}}
 
-@media print{body.print-weekly-brief>section:not(#weeklyBriefPanel),body.print-weekly-brief>h1,body.print-weekly-brief>p{display:none!important}body.print-weekly-brief #weeklyBriefPanel{display:block!important;background:white!important;color:black!important;border:0!important}body.print-weekly-brief #weeklyBriefPanel button,body.print-weekly-brief #weeklyBriefPanel select,body.print-weekly-brief #weeklyBriefPanel label{display:none!important}body.print-weekly-brief #weeklyBriefPanel *{color:black!important}}
+@media print{body[data-print-panel="weeklyBriefPanel"] #weeklyBriefPanel{background:white!important;color:black!important;border:0!important}body[data-print-panel="weeklyBriefPanel"] #weeklyBriefPanel button,body[data-print-panel="weeklyBriefPanel"] #weeklyBriefPanel select,body[data-print-panel="weeklyBriefPanel"] #weeklyBriefPanel label{display:none!important}body[data-print-panel="weeklyBriefPanel"] #weeklyBriefPanel *{color:black!important}}
 
 /* Release candidate: navigation, mobile layout, focus and reduced-motion support */
 :root{color-scheme:dark}html{scroll-behavior:smooth}body{max-width:1120px;margin:0 auto;padding:clamp(12px,3vw,28px);line-height:1.55}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0}h2{line-height:1.25}section{scroll-margin-top:12px}button{min-height:44px;max-width:100%;overflow-wrap:anywhere}input,select,textarea{min-height:44px}textarea{min-height:100px}a,button,input,select,textarea{outline-offset:3px}:focus-visible{outline:3px solid #f9d78e!important}a:hover{text-decoration-thickness:2px}.academy-header{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid #495057;padding-bottom:20px}.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;color:#e2bc6b}.release-label{border:1px solid #8b7651;border-radius:30px;padding:8px 12px;white-space:nowrap;color:#f5d38d}.quick-nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px}.quick-nav a{display:inline-block;white-space:nowrap;background:#263038;border:1px solid #495057;border-radius:20px;padding:8px 13px;text-decoration:none}.quick-nav a:hover{background:#34434e}table{max-width:100%}section{overflow-wrap:anywhere}section>div{max-width:100%}@media(max-width:600px){.academy-header{align-items:flex-start;flex-direction:column}.release-label{font-size:.8rem}section{padding:14px;margin:12px 0}button{margin:8px 5px 0 0}.analytics-line{grid-template-columns:1fr 2fr 45px;gap:5px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.quick-nav,.release-label{display:none!important}}
+[hidden]{display:none!important}
+body.loading-records>section[data-training-panel],body.loading-records #records{display:none!important}
+@media print{
+ body[data-print-panel]>:not(.print-target){display:none!important}
+ body[data-print-panel]>.print-target:not([hidden]){background:white;color:black;border:0}
+ body[data-print-panel]>.print-target :is(button,input,select,textarea){display:none!important}
+ body[data-print-panel]>.print-target *{color:black!important}
+}
 </style><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#15191d"><link rel="apple-touch-icon" href="./icon-192.png"></head><body>
-<header class="academy-header"><div><p class="eyebrow">KITCHEN TRAINING PLATFORM</p><h1>Culinary Academy</h1><p class="muted">Training, skills development and kitchen management in one place.</p></div><span class="release-label">Release candidate 1</span></header><nav class="quick-nav" aria-label="Page navigation"><a href="#setup">Connection</a><a href="#billingPanel">Membership</a><a href="#auth">Account</a><a href="#dashboard">Training</a><a href="#managementSummaryPanel">Management</a><a href="#weeklyBriefPanel">Weekly briefing</a></nav><p class="muted">Cloud records require your configured Supabase project. The standalone legacy training prototype remains separate and does not sync with this portal.</p>
+<header class="academy-header"><div><p class="eyebrow">KITCHEN TRAINING PLATFORM</p><h1>Culinary Academy</h1><p class="muted">Training, skills development and kitchen management in one place.</p></div><span class="release-label">Release candidate 1</span></header><nav class="quick-nav" aria-label="Page navigation"><a href="#setup">Connection</a><a href="#billingPanel" id="billingLink" hidden>Membership</a><a href="#auth" hidden>Account</a><a href="#dashboard" hidden>Training</a><a href="#managementSummaryPanel" hidden>Management</a><a href="#weeklyBriefPanel" hidden>Weekly briefing</a></nav><p class="muted">Cloud records require a connected Supabase project and an invited account.</p>
 <section id="setup"><h2>Connect your Supabase project</h2><label>Project URL</label><input id="url" type="url" placeholder="https://your-project.supabase.co"><label>Publishable / anon key (never service_role)</label><input id="key" type="password" placeholder="sb_publishable_..."><button id="connect">Connect</button><p class="muted">Credentials stay in this page's memory and are not saved. Serve this page over HTTPS or localhost; avoid opening as file://.</p></section>
-<section id="billingPanel"><h2>Culinary Academy Membership — £14.99/month</h2><p>Test-mode integration preview. Sign in to start a Stripe test checkout or manage your subscription. Official City & Guilds assessment and certification are not included.</p><button id="startSubscription">Subscribe — £14.99/month (test)</button> <button id="manageSubscription">Manage billing (test)</button><button id="refreshSubscription">Check membership</button><p id="billingStatus" role="status">Sign in to view membership status.</p></section><section id="auth" hidden><h2>Account</h2><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button id="login">Sign in</button><button id="logout" hidden>Sign out</button><p class="muted">Account invitations and organisation memberships must be provisioned by an administrator. Public signup is intentionally not provided.</p></section>
+<section id="billingPanel" hidden><h2>Culinary Academy Membership — £14.99/month</h2><p>Test-mode integration preview. Sign in to start a Stripe test checkout or manage your subscription. Official City & Guilds assessment and certification are not included.</p><button id="startSubscription">Subscribe — £14.99/month (test)</button> <button id="manageSubscription">Manage billing (test)</button><button id="refreshSubscription">Check membership</button><p id="billingStatus" role="status">Sign in to view membership status.</p></section><section id="auth" hidden><h2>Account</h2><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button id="login">Sign in</button><button id="logout" hidden>Sign out</button><p class="muted">Account invitations and organisation memberships must be provisioned by an administrator. Public signup is intentionally not provided.</p></section>
+<section><h2>Status</h2><p id="status" role="status">Not connected.</p></section>
 <section id="dashboard" hidden><h2>Training records</h2><p id="identity"></p><label>Organisation</label><select id="org"></select><button id="refresh">Refresh records</button><div id="records"></div></section>
 <section id="competencyPanel" hidden><h2>Chef Competency Dashboard</h2><p class="muted">Training evidence overview, not a certification or automatic declaration of competence. Practical outcomes and sign-offs are instructor-entered records.</p><label>Chef</label><select id="competencyLearner"></select><button id="competencyRefresh">Update dashboard</button><div id="competencySummary" aria-live="polite"></div><h3>Knowledge assessment history</h3><div id="competencyQuizzes"></div><h3>Practical assessment and sign-off evidence</h3><div id="competencyEvidence"></div><button id="competencyExport">Export selected chef summary (CSV)</button></section>
 <section id="passportPanel" hidden><h2>Digital Chef Skills Passport</h2><p class="muted">A portable summary of training evidence, not an accredited qualification or verified certificate. Only explicit approved supervisor decisions count as sign-offs.</p><label>Chef</label><select id="passportLearner"></select><label>Target development role</label><select id="passportRole"><option>Kitchen Porter</option><option>Commis Chef</option><option>Chef de Partie</option><option>Sous Chef</option><option>Head Chef</option></select><button id="passportRefresh">Update passport</button><button id="passportPrint">Print passport</button><button id="passportJSON">Export passport (JSON)</button><div id="passportContent" aria-live="polite"></div></section>
@@ -53,16 +62,133 @@
 <section id="certPanel" hidden><h2>Internal Training Certificates</h2><p class="muted">Certificates confirm a recorded lesson completion and passed online quiz. They are not accredited qualifications, statutory food-safety certificates, or independent verification of practical competence.</p><div id="certList"></div></section>
 <section id="certIssuer" hidden><h2>Issue training certificate (instructors)</h2><label>Chef</label><select id="certLearner"></select><label>Published lesson</label><select id="certLesson"></select><button id="issueCert">Issue after checking evidence</button><p class="muted">The database verifies both the lesson completion and a passing quiz result before issuance.</p></section>
 <section id="create" hidden><h2>Add a training record (instructors only)</h2><label>Learner</label><select id="learner"></select><label>Type</label><select id="kind"><option value="lesson_completion">Lesson completion</option><option value="quiz_attempt">Quiz attempt</option><option value="practical_assessment">Practical assessment</option><option value="training_assignment">Training assignment</option><option value="signoff">Supervisor sign-off</option><option value="quality_review">Quality review</option></select><label>Title</label><input id="title" maxlength="200"><label>Notes</label><textarea id="notes" rows="3"></textarea><button id="save">Save record</button></section>
-<section><h2>Status</h2><p id="status" role="status">Not connected.</p><p><a href="legacy_training_app.html">Open the original local training app</a></p></section>
 <script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 let client=null,user=null,memberships=[],cloudLessonRows=[],completionRows=[],competencyRecords=[],competencyAttempts=[],competencyTeam=[];
-const $=id=>document.getElementById(id),say=message=>$('status').textContent=message;
-$('connect').onclick=async()=>{try{const url=$('url').value.trim(),key=$('key').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url)||!key)throw Error('Enter a valid Supabase project URL and publishable key.');client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});$('auth').hidden=false;say('Connected. Sign in with an invited account.')}catch(e){say(e.message)}};
-$('login').onclick=async()=>{try{if(!client)throw Error('Connect first.');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;user=data.user;$('logout').hidden=false;$('login').hidden=true;await loadMemberships();say('Signed in.')}catch(e){say('Sign-in failed: '+e.message)}};
-$('logout').onclick=async()=>{$('complianceActionsPanel').hidden=true;$('managementSummaryPanel').hidden=true;$('managementMeetingsPanel').hidden=true;$('meetingDashboardPanel').hidden=true;$('managementNotificationsPanel').hidden=true;$('weeklyBriefPanel').hidden=true;if(client)await client.auth.signOut();user=null;memberships=[];$('dashboard').hidden=true;$('competencyPanel').hidden=true;$('passportPanel').hidden=true;$('careerPanel').hidden=true;$('gapPanel').hidden=true;$('planPanel').hidden=true;$('planTrackerPanel').hidden=true;$('milestonesPanel').hidden=true;$('portfolioPanel').hidden=true;$('pathwayDashboard').hidden=true;$('promotionPanel').hidden=true;$('historyPanel').hidden=true;$('teamOverviewPanel').hidden=true;$('priorityPlannerPanel').hidden=true;$('sessionPlannerPanel').hidden=true;$('attendancePanel').hidden=true;$('effectivenessPanel').hidden=true;$('improvementPanel').hidden=true;$('accountabilityPanel').hidden=true;$('followupSchedulerPanel').hidden=true;$('followupTrackerPanel').hidden=true;$('resolutionPanel').hidden=true;$('auditPanel').hidden=true;$('qaPanel').hidden=true;$('create').hidden=true;$('certPanel').hidden=true;$('reportsPanel').hidden=true;$('analyticsPanel').hidden=true;$('scorecardPanel').hidden=true;$('performancePanel').hidden=true;$('actionPanel').hidden=true;$('actionEditor').hidden=true;$('performanceEditor').hidden=true;$('scorecardEditor').hidden=true;$('certIssuer').hidden=true;$('calendarPanel').hidden=true;$('calendarEditor').hidden=true;$('assignmentsPanel').hidden=true;$('reminderPanel').hidden=true;$('compliancePanel').hidden=true;$('assignmentEditor').hidden=true;$('quizPanel').hidden=true;$('quizEditor').hidden=true;$('lessonsPanel').hidden=true;$('lessonEditor').hidden=true;$('logout').hidden=true;completionRows=[];$('logout').hidden=true;$('login').hidden=false;say('Signed out.')};
-async function loadMemberships(){const {data,error}=await client.from('memberships').select('organisation_id,role,organisations(name)').eq('user_id',user.id);if(error)throw error;memberships=data||[];const sel=$('org');sel.replaceChildren();memberships.forEach(m=>sel.add(new Option((m.organisations?.name||'Organisation')+' · '+m.role,m.organisation_id)));$('dashboard').hidden=!memberships.length;$('identity').textContent=user.email+' · '+memberships.length+' organisation(s)';if(memberships.length)await refresh();else say('No organisation membership found. Ask an administrator to invite you.')};
-async function refresh(){try{const org=$('org').value,member=memberships.find(m=>m.organisation_id===org);if(!member)return;const staff=['owner','instructor'].includes(member.role);$('create').hidden=!staff;$('lessonEditor').hidden=!staff;$('quizEditor').hidden=!staff;$('quizPanel').hidden=false;$('competencyPanel').hidden=false;$('passportPanel').hidden=false;$('careerPanel').hidden=false;$('gapPanel').hidden=!staff;$('planPanel').hidden=!staff;$('planTrackerPanel').hidden=false;$('milestonesPanel').hidden=false;$('portfolioPanel').hidden=false;$('pathwayDashboard').hidden=false;$('promotionPanel').hidden=false;$('historyPanel').hidden=false;$('teamOverviewPanel').hidden=!staff;$('priorityPlannerPanel').hidden=!staff;$('sessionPlannerPanel').hidden=!staff;$('attendancePanel').hidden=false;$('effectivenessPanel').hidden=false;$('improvementPanel').hidden=!staff;$('accountabilityPanel').hidden=!staff;$('followupSchedulerPanel').hidden=!staff;$('followupTrackerPanel').hidden=!staff;$('resolutionPanel').hidden=!staff;$('auditPanel').hidden=!staff;$('qaPanel').hidden=!staff;$('qualityTasksPanel').hidden=!staff;$('complianceReviewPanel').hidden=!staff;$('complianceActionsPanel').hidden=!staff;$('complianceProgressPanel').hidden=!staff;$('managementSummaryPanel').hidden=!staff;$('managementMeetingsPanel').hidden=!staff;$('meetingDashboardPanel').hidden=!staff;$('managementNotificationsPanel').hidden=!staff;$('weeklyBriefPanel').hidden=!staff;$('promotionEditor').hidden=!staff;$('assignmentsPanel').hidden=false;$('reminderPanel').hidden=false;$('compliancePanel').hidden=false;$('assignmentEditor').hidden=!staff;$('calendarPanel').hidden=false;$('calendarEditor').hidden=!staff;$('lessonsPanel').hidden=false;$('certPanel').hidden=false;$('reportsPanel').hidden=false;$('analyticsPanel').hidden=false;$('scorecardPanel').hidden=false;$('performancePanel').hidden=false;$('actionPanel').hidden=false;$('actionEditor').hidden=!staff;$('performanceEditor').hidden=!staff;$('scorecardEditor').hidden=!staff;$('certIssuer').hidden=!staff;await loadCloudLessons(org,staff);refreshQuizLessonChoices(staff);await loadCompetency(org,staff);await loadAssignments(org,staff);await loadReminders(org,staff);await loadCalendar(org,staff);renderCompliance(org,staff);await loadCertificates(org,staff);renderManagementReport();renderTrainingAnalytics();refreshScorecardPeople();renderScorecard();refreshGapPeople();refreshPlanPeople();refreshTrackerPeople();renderPlanTracker();refreshMilestonePeople();renderMilestones();refreshPortfolioPeople();renderPortfolio();refreshPathwayPeople();renderPathwayDashboard();await loadPerformanceReviews(org,staff);await loadDevelopmentActions(org,staff);await loadPromotionReviews(org,staff);refreshHistoryPeople(staff);renderHistory();renderTeamOverview();refreshPriorityPeople();renderPriorityPlanner();refreshSessionPriorityChoices();await loadSessionPlanner(org,staff);await loadAttendance(org,staff);await loadEffectiveness(org,staff);if(staff){await loadImprovementPlans(org);await loadAccountability(org);refreshFollowupChoices();await loadFollowupSessions(org);if(staff)await loadFollowupTracker(org);await loadResolutions(org);await loadAuditHistory(org);await loadQualityAssurance(org);await loadQualityTasks(org);await loadComplianceReviews(org);await loadComplianceActions(org);renderComplianceProgress();renderManagementSummary();await loadManagementMeetings(org);}const {data,error}=await client.from('training_records').select('id,learner_id,kind,title,payload,created_at').eq('organisation_id',org).order('created_at',{ascending:false}).limit(100);if(error)throw error;const host=$('records');host.replaceChildren();if(!data.length)host.textContent='No records yet.';data.forEach(r=>{const a=document.createElement('article');const heading=document.createElement('strong');heading.textContent=r.title+' · '+r.kind;const body=document.createElement('p');body.textContent=new Date(r.created_at).toLocaleString()+' · Learner ID: '+r.learner_id;const note=document.createElement('p');note.textContent=String(r.payload?.notes||'');a.append(heading,body,note);host.append(a)});if(staff){const {data:team,error:teamError}=await client.from('memberships').select('user_id,role').eq('organisation_id',org);if(teamError)throw teamError;$('learner').replaceChildren();(team||[]).forEach(m=>$('learner').add(new Option(m.user_id+' · '+m.role,m.user_id)))}say('Records refreshed.')}catch(e){say('Could not load records: '+e.message)}}
+const $=id=>document.getElementById(id);
+const say=message=>{if(!signingOut)$('status').textContent=message;};
+const trainingPanels = [...document.querySelectorAll('body > section[hidden]')]
+ .filter(panel => !['auth','billingPanel','dashboard'].includes(panel.id));
+for (const panel of trainingPanels) panel.dataset.trainingPanel = '';
+const setNav = (id, visible) => {
+ document.querySelector(`.quick-nav a[href="#${id}"]`).hidden = !visible;
+};
+
+function isPublicKey(key){
+ if (/^sb_publishable_[a-zA-Z0-9_-]+$/.test(key)) return true;
+ try {
+  const parts = key.split('.');
+  if (parts.length !== 3) return false;
+  return JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/'))).role === 'anon';
+ } catch { return false; }
+}
+
+$('connect').onclick=()=>{
+ try {
+  const url=$('url').value.trim(), key=$('key').value.trim();
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(url) || !isPublicKey(key)) {
+   throw Error('Enter a Supabase project URL and a publishable or legacy anon key.');
+  }
+  client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:true}});
+  $('auth').hidden=false;
+  setNav('auth',true);
+  say('Connected. Sign in with an invited account.');
+  $('email').focus();
+ } catch(e) { say(e.message); }
+};
+
+$('login').onclick=async()=>{
+ $('login').disabled=true;
+ $('connect').disabled=true;
+ try {
+  if (!client) throw Error('Connect first.');
+  const {data,error}=await client.auth.signInWithPassword({
+   email:$('email').value.trim(), password:$('password').value
+  });
+  if (error) throw error;
+  user=data.user;
+  $('password').value='';
+  $('logout').hidden=false;
+  $('login').hidden=true;
+  $('setup').hidden=true;
+  setNav('setup',false);
+  void showTestBilling();
+  try { await loadMemberships(); }
+  catch(e) { say('Signed in, but could not load organisation memberships: '+e.message); }
+ } catch(e) { say('Sign-in failed: '+e.message); }
+ finally {
+  $('login').disabled=false;
+  $('connect').disabled=Boolean(user);
+ }
+};
+
+$('logout').onclick=async()=>{
+ signingOut=true;
+ $('logout').disabled=true;
+ $('billingPanel').hidden=true;
+ for(const id of ['billingPanel','dashboard','managementSummaryPanel','weeklyBriefPanel'])setNav(id,false);
+ $('dashboard').hidden=true;
+ document.body.classList.add('loading-records');
+ $('status').textContent='Signing out…';
+ try { await client.auth.signOut({scope:'local'}); }
+ finally { window.location.replace(window.location.pathname+window.location.search); }
+};
+
+async function loadMemberships(){
+ const {data,error}=await client.from('memberships').select('organisation_id,role,organisations(name)').eq('user_id',user.id);
+ if(error)throw error;
+ memberships=data||[];
+ const sel=$('org');
+ sel.replaceChildren();
+ memberships.forEach(m=>sel.add(new Option((m.organisations?.name||'Organisation')+' · '+m.role,m.organisation_id)));
+ $('dashboard').hidden=!memberships.length;
+ setNav('dashboard',Boolean(memberships.length));
+ $('identity').textContent=user.email+' · '+memberships.length+' organisation(s)';
+ if(memberships.length)await refresh();
+ else say('Signed in. No organisation membership found. Ask an administrator to invite you.');
+}
+
+let loadingRecords=false, loadedOrg=null, signingOut=false;
+async function refresh(){
+ const org=$('org').value;
+ if(loadingRecords || signingOut || !user || !memberships.some(m=>m.organisation_id===org)) return;
+ loadingRecords=true;
+ $('org').disabled=true;
+ $('refresh').disabled=true;
+ document.body.classList.add('loading-records');
+ say('Loading organisation records…');
+ try {
+  if(loadedOrg!==org){
+   for(const panel of trainingPanels){
+    for(const field of panel.querySelectorAll('input, textarea, select')){
+     if(field.type==='radio'||field.type==='checkbox')field.checked=field.defaultChecked;
+     else if(field.tagName==='SELECT')field.selectedIndex=Math.max(0,[...field.options].findIndex(option=>option.defaultSelected));
+     else field.value=field.defaultValue;
+    }
+   }
+   clearCloudLesson();
+   clearPlan('Select a chef and role to draft a plan.');
+   $('records').replaceChildren();
+  }
+  await loadRecords(org);
+  loadedOrg=org;
+  say('Records refreshed.');
+ } catch(e) {
+  trainingPanels.forEach(panel=>panel.hidden=true);
+  $('records').replaceChildren();
+  say('Could not load organisation records: '+e.message);
+ } finally {
+  if(!signingOut){
+   setNav('managementSummaryPanel',!$('managementSummaryPanel').hidden);
+   setNav('weeklyBriefPanel',!$('weeklyBriefPanel').hidden);
+   document.body.classList.remove('loading-records');
+  }
+  $('org').disabled=false;
+  $('refresh').disabled=false;
+  loadingRecords=false;
+ }
+}
+async function loadRecords(org){const member=memberships.find(m=>m.organisation_id===org);if(!member)return;const staff=['owner','instructor'].includes(member.role);$('create').hidden=!staff;$('lessonEditor').hidden=!staff;$('quizEditor').hidden=!staff;$('quizPanel').hidden=false;$('competencyPanel').hidden=false;$('passportPanel').hidden=false;$('careerPanel').hidden=false;$('gapPanel').hidden=!staff;$('planPanel').hidden=!staff;$('planTrackerPanel').hidden=false;$('milestonesPanel').hidden=false;$('portfolioPanel').hidden=false;$('pathwayDashboard').hidden=false;$('promotionPanel').hidden=false;$('historyPanel').hidden=false;$('teamOverviewPanel').hidden=!staff;$('priorityPlannerPanel').hidden=!staff;$('sessionPlannerPanel').hidden=!staff;$('attendancePanel').hidden=false;$('effectivenessPanel').hidden=false;$('improvementPanel').hidden=!staff;$('accountabilityPanel').hidden=!staff;$('followupSchedulerPanel').hidden=!staff;$('followupTrackerPanel').hidden=!staff;$('resolutionPanel').hidden=!staff;$('auditPanel').hidden=!staff;$('qaPanel').hidden=!staff;$('qualityTasksPanel').hidden=!staff;$('complianceReviewPanel').hidden=!staff;$('complianceActionsPanel').hidden=!staff;$('complianceProgressPanel').hidden=!staff;$('managementSummaryPanel').hidden=!staff;$('managementMeetingsPanel').hidden=!staff;$('meetingDashboardPanel').hidden=!staff;$('managementNotificationsPanel').hidden=!staff;$('weeklyBriefPanel').hidden=!staff;$('promotionEditor').hidden=!staff;$('assignmentsPanel').hidden=false;$('reminderPanel').hidden=false;$('compliancePanel').hidden=false;$('assignmentEditor').hidden=!staff;$('calendarPanel').hidden=false;$('calendarEditor').hidden=!staff;$('lessonsPanel').hidden=false;$('certPanel').hidden=false;$('reportsPanel').hidden=false;$('analyticsPanel').hidden=false;$('scorecardPanel').hidden=false;$('performancePanel').hidden=false;$('actionPanel').hidden=false;$('actionEditor').hidden=!staff;$('performanceEditor').hidden=!staff;$('scorecardEditor').hidden=!staff;$('certIssuer').hidden=!staff;await loadCloudLessons(org,staff);refreshQuizLessonChoices(staff);await loadCompetency(org,staff);await loadAssignments(org,staff);await loadReminders(org,staff);await loadCalendar(org,staff);renderCompliance(org,staff);await loadCertificates(org,staff);renderManagementReport();renderTrainingAnalytics();refreshScorecardPeople();renderScorecard();refreshGapPeople();refreshPlanPeople();refreshTrackerPeople();renderPlanTracker();refreshMilestonePeople();renderMilestones();refreshPortfolioPeople();renderPortfolio();refreshPathwayPeople();renderPathwayDashboard();await loadPerformanceReviews(org,staff);await loadDevelopmentActions(org,staff);await loadPromotionReviews(org,staff);refreshHistoryPeople(staff);renderHistory();renderTeamOverview();refreshPriorityPeople();renderPriorityPlanner();refreshSessionPriorityChoices();await loadSessionPlanner(org,staff);await loadAttendance(org,staff);await loadEffectiveness(org,staff);if(staff){await loadImprovementPlans(org);await loadAccountability(org);refreshFollowupChoices();await loadFollowupSessions(org);if(staff)await loadFollowupTracker(org);await loadResolutions(org);await loadAuditHistory(org);await loadQualityAssurance(org);await loadQualityTasks(org);await loadComplianceReviews(org);await loadComplianceActions(org);renderComplianceProgress();renderManagementSummary();await loadManagementMeetings(org);}const {data,error}=await client.from('training_records').select('id,learner_id,kind,title,payload,created_at').eq('organisation_id',org).order('created_at',{ascending:false}).limit(100);if(error)throw error;const host=$('records');host.replaceChildren();if(!data.length)host.textContent='No records yet.';data.forEach(r=>{const a=document.createElement('article');const heading=document.createElement('strong');heading.textContent=r.title+' · '+r.kind;const body=document.createElement('p');body.textContent=new Date(r.created_at).toLocaleString()+' · Learner ID: '+r.learner_id;const note=document.createElement('p');note.textContent=String(r.payload?.notes||'');a.append(heading,body,note);host.append(a)});if(staff){const {data:team,error:teamError}=await client.from('memberships').select('user_id,role').eq('organisation_id',org);if(teamError)throw teamError;$('learner').replaceChildren();(team||[]).forEach(m=>$('learner').add(new Option(m.user_id+' · '+m.role,m.user_id)))}}
 
 async function loadCloudLessons(org,staff){
  const {data,error}=await client.from('lessons').select('id,title,category,description,steps,status,created_at').eq('organisation_id',org).order('created_at',{ascending:false}).limit(200);
@@ -128,15 +254,24 @@ function refreshQuizLessonChoices(staff){
  learner.replaceChildren();editor.replaceChildren();
  cloudLessonRows.filter(l=>l.status==='published').forEach(l=>learner.add(new Option(l.title,l.id)));
  if(staff)cloudLessonRows.forEach(l=>editor.add(new Option(l.title+' · '+l.status,l.id)));
- activeQuiz=null;$('quizQuestions').replaceChildren();$('quizResult').textContent='';
+ clearOpenQuiz();
 }
+function clearOpenQuiz(){
+ $('quizQuestions').replaceChildren();
+ $('quizResult').textContent='';
+}
+$('quizLesson').onchange=clearOpenQuiz;
 $('loadQuiz').onclick=async()=>{
  try{
-  const lesson=$('quizLesson').value;if(!lesson)throw Error('No published lesson available.');
+  const lesson=$('quizLesson').value, org=$('org').value;
+  if(!lesson)throw Error('No published lesson available.');
+  $('loadQuiz').disabled=true;
+  clearOpenQuiz();
   const {data,error}=await client.rpc('get_published_quiz',{p_lesson:lesson});
-  if(error)throw error;activeQuiz=data;
+  if(error)throw error;
+  if(org!==$('org').value||lesson!==$('quizLesson').value||loadingRecords)return;
   const host=$('quizQuestions');host.replaceChildren();$('quizResult').textContent='';
-  if(!data.questions.length){host.textContent='This quiz has no questions yet.';return}
+  if(!data?.questions?.length){host.textContent='This quiz has no questions yet.';return}
   data.questions.forEach((q,index)=>{
    const fieldset=document.createElement('fieldset'),legend=document.createElement('legend');
    legend.textContent=(index+1)+'. '+q.prompt;fieldset.append(legend);
@@ -149,18 +284,20 @@ $('loadQuiz').onclick=async()=>{
   const button=document.createElement('button');button.textContent='Submit answers';button.onclick=async()=>{
    try{
     button.disabled=true;const answers={};
-    for(const q of activeQuiz.questions){
+    for(const q of data.questions){
      const chosen=[...host.querySelectorAll('input[type=radio]')].find(x=>x.name==='quiz_'+q.id&&x.checked);
      if(!chosen)throw Error('Answer every question before submitting.');
      answers[q.id]=Number(chosen.value);
     }
-    const {data:result,error:submitError}=await client.rpc('submit_quiz',{p_quiz:activeQuiz.quiz_id,p_answers:answers});
+    const {data:result,error:submitError}=await client.rpc('submit_quiz',{p_quiz:data.quiz_id,p_answers:answers});
     if(submitError)throw submitError;
+    if(!button.isConnected)return;
     $('quizResult').textContent='Score: '+result.score_percent+'% ('+result.correct+'/'+result.total+'). '+(result.passed?'Passed':'Not yet passed')+'. Pass mark: '+result.pass_percent+'%.';
     say('Assessment result saved in the cloud.');button.remove();
    }catch(e){button.disabled=false;say('Quiz submission failed: '+e.message)}
   };host.append(button);
  }catch(e){say('Could not open quiz: '+e.message)}
+ finally{$('loadQuiz').disabled=false;}
 };
 $('saveQuiz').onclick=async()=>{
  try{
@@ -226,7 +363,7 @@ $('competencyRefresh').onclick=()=>refresh();
 $('competencyExport').onclick=()=>{
  const d=competencyView();if(!d){say('Choose a chef.');return}
  const rows=[['Metric','Value'],['Learner ID',d.id],['Published lessons completed',d.completed],['Published lessons available',d.lessonTotal],['Quiz attempts',d.attempts.length],['Quiz passes',d.attempts.filter(a=>a.passed).length],['Practical assessment records',d.practicals.length],['Sign-off records',d.signoffs.length],['Explicitly approved sign-offs',d.approved.length]];
- const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='chef-competency-summary.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -295,7 +432,7 @@ async function loadAssignments(org,staff){
  }
  const completions=completionRows||[];
  const completed=new Set(completions.map(r=>r.learner_id+'|'+r.lesson_id));
- const today=new Date().toISOString().slice(0,10),host=$('assignmentRows'),summary=$('assignmentSummary');
+ const today=localDate(),host=$('assignmentRows'),summary=$('assignmentSummary');
  host.replaceChildren();
  let overdue=0,done=0;
  assignmentCache.forEach(r=>{
@@ -341,7 +478,7 @@ $('assignLesson').onclick=async()=>{
 // Build 30: calendar and assignment deadlines; timestamps stored in UTC.
 let calendarCache=[];
 function calendarWindow(){
- const input=$('calendarMonth');if(!input.value)input.value=new Date().toISOString().slice(0,7);
+ const input=$('calendarMonth');if(!input.value)input.value=localDate().slice(0,7);
  if(!/^\d{4}-\d{2}$/.test(input.value))throw Error('Select a valid month.');
  const [year,month]=input.value.split('-').map(Number);
  if(month<1||month>12)throw Error('Select a valid month.');
@@ -418,7 +555,7 @@ async function loadReminders(org,staff){
 }
 $('reminderRefresh').onclick=async()=>{try{const org=$('org').value;await loadReminders(org,['owner','instructor'].includes(memberships.find(m=>m.organisation_id===org)?.role));say('Reminders refreshed.')}catch(e){say('Reminder refresh failed: '+e.message)}};
 $('reminderDays').onchange=()=>$('reminderRefresh').click();
-$('reminderCSV').onclick=()=>{if(!user)return;const dismissed=reminderDismissed($('org').value),rows=[['Type','Title','Due date or start','Chef ID'],...reminderItems.filter(r=>!dismissed.has(r.key)).map(r=>[r.kind,r.title,r.when,r.chef])];const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='culinary-training-reminders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('reminderCSV').onclick=()=>{if(!user)return;const dismissed=reminderDismissed($('org').value),rows=[['Type','Title','Due date or start','Chef ID'],...reminderItems.filter(r=>!dismissed.has(r.key)).map(r=>[r.kind,r.title,r.when,r.chef])];const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='culinary-training-reminders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 
 let certRows=[];
@@ -471,7 +608,10 @@ function printCertificate(cert,lessonTitle){
 // Build 52: instructor-reviewed improvement actions from recorded session outcomes.
 let improvementCandidates=[],improvementExisting=[];
 const improvementMarker=id=>'[Session improvement: '+id+']';
-function improvementCsvEscape(value){return '"'+String(value??'').replaceAll('"','""')+'"'}
+function csvCell(value){
+ const text=String(value??'').replace(/^(?:[\t\r\n]|\s*[=+@-])/,"'$&");
+ return '"'+text.replaceAll('"','""')+'"';
+}
 async function loadImprovementPlans(org){
  const member=memberships.find(m=>m.organisation_id===org);
  if(!member||!['owner','instructor'].includes(member.role))return;
@@ -525,14 +665,14 @@ $('improvementCsv').onclick=()=>{
  const rows=[['Record','Chef ID','Session or objective','Status','Due date','Session date']];
  improvementCandidates.forEach(e=>rows.push(['Session needing attention',e.learner_id,e.title,e.record.attendance+' / '+e.record.outcome,e.record.follow_up_date||'',e.starts_at]));
  improvementExisting.forEach(a=>rows.push(['Improvement action',a.learner_id,a.title,a.status,a.due_date||'',a.created_at]));
- const csv=rows.map(r=>r.map(improvementCsvEscape).join(',')).join('\r\n');
+ const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='kitchen_training_improvement_plans.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
 
 // Build 53 — instructor-only accountability snapshot. No automatic status changes.
 let accountabilityItems=[];
-const accountabilityDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const accountabilityDate=localDate;
 async function loadAccountability(org){
  const member=memberships.find(m=>m.organisation_id===org);
  if(!member||!['owner','instructor'].includes(member.role))return;
@@ -574,8 +714,7 @@ $('accountabilityWindow').onchange=$('accountabilityRefresh').onclick;
 $('accountabilityChef').onchange=renderAccountability;
 $('accountabilityCsv').onclick=()=>{
  const chef=$('accountabilityChef').value,rows=accountabilityItems.filter(r=>chef==='all'||r.chef===chef);
- const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';
- const csv=[['Chef','Priority','Issue','Activity','Date','Detail'],...rows.map(r=>[r.chef,r.priority,r.kind,r.title,r.date,r.detail])].map(r=>r.map(esc).join(',')).join('\r\n');
+ const csv=[['Chef','Priority','Issue','Activity','Date','Detail'],...rows.map(r=>[r.chef,r.priority,r.kind,r.title,r.date,r.detail])].map(r=>r.map(csvCell).join(',')).join('\r\n');
  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kitchen_training_accountability.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -599,7 +738,7 @@ async function loadComplianceActions(org){
 }
 function filteredComplianceActions(){const f=$('caFilter').value;return complianceActions.filter(a=>f==='all'||(f==='active'?['open','in_progress'].includes(a.status):a.status==='resolved'))}
 function renderComplianceActions(){
- const rows=filteredComplianceActions(),host=$('caRows');host.replaceChildren();const today=new Date().toISOString().slice(0,10);
+ const rows=filteredComplianceActions(),host=$('caRows');host.replaceChildren();const today=localDate();
  const overdue=rows.filter(a=>['open','in_progress'].includes(a.status)&&a.due_date<today).length;
  $('caStatus').textContent=`${rows.length} actions shown · ${overdue} overdue · ${complianceActions.length} loaded (maximum 1,000).`;
  if(!rows.length){host.textContent='No corrective actions in this view.';return}
@@ -658,7 +797,7 @@ function renderComplianceProgress(){
  for(const [id,group] of groups){const r=complianceReviews.find(x=>x.id===id),done=group.filter(a=>a.status==='resolved').length,article=document.createElement('article'),heading=document.createElement('strong'),detail=document.createElement('p'),bar=document.createElement('progress');heading.textContent=(r?new Date(r.created_at).toLocaleDateString()+' · '+r.rating.replaceAll('_',' '):'Review')+' ('+id.slice(0,8)+')';detail.textContent=done+' of '+group.length+' actions resolved · '+group.filter(a=>a.status!=='resolved'&&a.due_date<today).length+' overdue';bar.max=group.length;bar.value=done;bar.style.width='100%';article.append(heading,detail,bar);reviews.append(article)}
  $('cpStatus').textContent=`${actions.length} actions shown from ${complianceActions.length} loaded (maximum 1,000); ${complianceReviews.length} reviews loaded (maximum 200). Actions are grouped by creation date.`;
 }
-function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function localDate(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 $('cpWindow').onchange=renderComplianceProgress;$('cpReview').onchange=renderComplianceProgress;
 $('cpRefresh').onclick=async()=>{try{const org=$('org').value;await loadComplianceReviews(org);await loadComplianceActions(org);renderComplianceProgress()}catch(e){$('cpStatus').textContent='Refresh failed: '+e.message}};
 $('cpCsv').onclick=()=>effectivenessCsv(cpExport);
@@ -681,7 +820,7 @@ function renderComplianceRows(){
  if(!user||!member)return;
  const staff=['owner','instructor'].includes(member.role),id=$('complianceLearner').value;
  const team=competencyTeam.filter(m=>staff&&(id==='all'||id===m.user_id)||!staff&&m.user_id===user.id);
- const published=cloudLessonRows.filter(l=>l.status==='published'),today=new Date().toISOString().slice(0,10);
+ const published=cloudLessonRows.filter(l=>l.status==='published'),today=localDate();
  const rows=team.map(m=>{
   const uid=m.user_id,completions=new Set(completionRows.filter(x=>x.learner_id===uid).map(x=>x.lesson_id));
   const attempts=competencyAttempts.filter(x=>x.learner_id===uid),practicals=competencyRecords.filter(x=>x.learner_id===uid&&x.kind==='practical_assessment');
@@ -703,7 +842,7 @@ $('complianceLearner').onchange=renderComplianceRows;
 $('complianceRefresh').onclick=()=>refresh();
 $('complianceCSV').onclick=()=>{
  if(!complianceExportRows.length)return;
- const csv='\ufeff'+complianceExportRows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+complianceExportRows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='culinary-training-evidence.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -752,7 +891,7 @@ $('careerLearner').onchange=renderCareer;$('careerRole').onchange=renderCareer;$
 $('careerExport').onclick=()=>{
  const d=careerSnapshot();if(!d){say('Choose a chef.');return}
  const rows=[['Chef ID','Target role','Requirement','Recorded','Required','Met'],...d.requirements.map(r=>[d.learnerId,d.role,r.label,r.count,r.required,r.met?'Yes':'No'])];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='chef-career-pathway.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -776,7 +915,7 @@ function updateManagementReport(){
  const from=$('reportFrom').value,to=$('reportTo').value;
  if(from&&to&&from>to){$('reportStats').textContent='The start date must not be after the end date.';$('reportTable').replaceChildren();managementReportRows=[];return}
  const team=competencyTeam.filter(m=>staff&&(selected==='all'||m.user_id===selected)||!staff&&m.user_id===user.id);
- const today=new Date().toISOString().slice(0,10),published=cloudLessonRows.filter(l=>l.status==='published');
+ const today=localDate(),published=cloudLessonRows.filter(l=>l.status==='published');
  managementReportRows=team.map(m=>{
   const uid=m.user_id;
   const completions=completionRows.filter(x=>x.learner_id===uid&&reportWithin(x.completed_at||x.created_at,from,to));
@@ -802,14 +941,13 @@ function exportManagementReportCSV(){
  updateManagementReport();if(!managementReportRows.length){say('No report rows to export.');return}
  const keys=['chef','lessons','published','quizAttempts','quizPasses','practicals','approvals','certificates','revoked','assignments','overdue'];
  const rows=[['Chef account','Lessons completed in period','Published lessons visible','Quiz attempts in period','Quiz passes in period','Practical records in period','Approved sign-offs in period','Active certificates issued in period','Revoked certificates issued in period','Current assignments','Overdue assignments'],...managementReportRows.map(r=>keys.map(k=>r[k]))];
- const escapeCell=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
- const csv='\ufeff'+rows.map(r=>r.map(escapeCell).join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='culinary-academy-management-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $('reportRefresh').onclick=updateManagementReport;
 $('reportLearner').onchange=updateManagementReport;
 $('reportCSV').onclick=exportManagementReportCSV;
-$('reportPrint').onclick=()=>{updateManagementReport();window.print()};
+$('reportPrint').onclick=()=>{updateManagementReport();printPanel('reportsPanel')};
 
 
 // Build 35: local visualisations of already-authorised, already-loaded cloud records.
@@ -835,7 +973,7 @@ function analyticsSnapshot(){
  const months=analyticsMonths(Number($('analyticsWindow').value)||6),monthSet=new Set(months),stats=months.map(month=>({month,completions:0,quizAttempts:0,quizPasses:0})),byMonth=new Map(stats.map(r=>[r.month,r]));
  completionRows.filter(include).forEach(r=>{const month=analyticsMonthKey(r.completed_at||r.created_at);if(monthSet.has(month))byMonth.get(month).completions++});
  competencyAttempts.filter(include).forEach(r=>{const month=analyticsMonthKey(r.submitted_at);if(monthSet.has(month)){const item=byMonth.get(month);item.quizAttempts++;if(r.passed)item.quizPasses++}});
- const done=new Set(completionRows.filter(include).map(r=>r.learner_id+'|'+r.lesson_id)),today=new Date().toISOString().slice(0,10),assignments={completed:0,overdue:0,pending:0,cancelled:0};
+ const done=new Set(completionRows.filter(include).map(r=>r.learner_id+'|'+r.lesson_id)),today=localDate(),assignments={completed:0,overdue:0,pending:0,cancelled:0};
  assignmentCache.filter(include).forEach(r=>{if(r.status==='cancelled')assignments.cancelled++;else if(done.has(r.learner_id+'|'+r.lesson_id)||r.status==='completed')assignments.completed++;else if(r.status==='assigned'&&r.due_date<today)assignments.overdue++;else assignments.pending++});
  return {stats,assignments,selected,learners:selected==='all'?allowed.size:1};
 }
@@ -856,14 +994,14 @@ function renderTrainingAnalytics(){
 $('analyticsRefresh').onclick=renderTrainingAnalytics;
 $('analyticsLearner').onchange=renderTrainingAnalytics;
 $('analyticsWindow').onchange=renderTrainingAnalytics;
-$('analyticsCSV').onclick=()=>{renderTrainingAnalytics();if(!analyticsExportRows.length){say('No analytics to export.');return}const csv='\ufeff'+analyticsExportRows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='culinary-training-analytics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('analyticsCSV').onclick=()=>{renderTrainingAnalytics();if(!analyticsExportRows.length){say('No analytics to export.');return}const csv='\ufeff'+analyticsExportRows.map(row=>row.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='culinary-training-analytics.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 
 // Build 36: local coaching targets + cloud-record scorecard, no automatic staff rating.
 const scorecardStoreKey='culinaryAcademyScorecards36';
 function scorecardStore(){try{const obj=JSON.parse(localStorage.getItem(scorecardStoreKey)||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{}}catch{return {}}}
 function scorecardKey(){return [$('org').value,$('scorecardLearner').value,$('scorecardMonth').value].join('|')}
-function refreshScorecardPeople(){const select=$('scorecardLearner');if(!select)return;const old=select.value;select.replaceChildren();competencyTeam.forEach(m=>select.add(new Option(m.user_id===user.id?'My account · '+m.role:m.user_id+' · '+m.role,m.user_id)));if(competencyTeam.some(m=>m.user_id===old))select.value=old;else select.value=user.id;if(!$('scorecardMonth').value)$('scorecardMonth').value=new Date().toISOString().slice(0,7)}
+function refreshScorecardPeople(){const select=$('scorecardLearner');if(!select)return;const old=select.value;select.replaceChildren();competencyTeam.forEach(m=>select.add(new Option(m.user_id===user.id?'My account · '+m.role:m.user_id+' · '+m.role,m.user_id)));if(competencyTeam.some(m=>m.user_id===old))select.value=old;else select.value=user.id;if(!$('scorecardMonth').value)$('scorecardMonth').value=localDate().slice(0,7)}
 function scorecardSnapshot(){const id=$('scorecardLearner').value,month=$('scorecardMonth').value,org=$('org').value;
  if(!competencyTeam.some(m=>m.user_id===id)||!/^\d{4}-\d{2}$/.test(month))return null;
  const same=(date)=>String(date||'').slice(0,7)===month;
@@ -874,7 +1012,7 @@ function scorecardSnapshot(){const id=$('scorecardLearner').value,month=$('score
  const approvals=competencyRecords.filter(r=>r.learner_id===id&&r.kind==='signoff'&&same(r.created_at)&&(r.payload?.decision==='approved'||r.payload?.status==='approved')).length;
  const assigned=assignmentCache.filter(r=>r.learner_id===id&&r.status!=='cancelled'&&String(r.due_date).slice(0,7)===month);
  const completionIds=new Set(completionRows.filter(r=>r.learner_id===id).map(r=>r.lesson_id));
- const overdue=assigned.filter(r=>r.due_date<new Date().toISOString().slice(0,10)&&!completionIds.has(r.lesson_id)).length;
+ const overdue=assigned.filter(r=>r.due_date<localDate()&&!completionIds.has(r.lesson_id)).length;
  return {org,id,month,lessons:lessons.size,quizzes:quizzes.length,quizPasses:quizzes.filter(r=>r.passed).length,practicals:practicals.length,practicalPasses:passedPracticals,approvals,assignmentsDue:assigned.length,overdue};
 }
 function renderScorecard(){const panel=$('scorecardPanel');if(!panel||panel.hidden)return;const d=scorecardSnapshot();if(!d)return;const stored=scorecardStore()[scorecardKey()]||{},stats=$('scorecardStats');stats.replaceChildren();
@@ -886,13 +1024,13 @@ function renderScorecard(){const panel=$('scorecardPanel');if(!panel||panel.hidd
 }
 $('scorecardLearner').onchange=renderScorecard;$('scorecardMonth').onchange=renderScorecard;$('scorecardRefresh').onclick=renderScorecard;
 $('scorecardSave').onclick=()=>{try{const d=scorecardSnapshot(),member=memberships.find(m=>m.organisation_id===d?.org);if(!d||!member||!['owner','instructor'].includes(member.role))throw Error('Instructor access required');const nums=['scorecardTargetLessons','scorecardTargetQuizzes','scorecardTargetPracticals'].map(k=>Number($(k).value));if(nums.some(n=>!Number.isInteger(n)||n<0||n>1000))throw Error('Targets must be whole numbers between 0 and 1000');const store=scorecardStore();store[scorecardKey()]={lessons:nums[0],quizzes:nums[1],practicals:nums[2],notes:$('scorecardNotes').value.trim(),savedAt:new Date().toISOString()};localStorage.setItem(scorecardStoreKey,JSON.stringify(store));renderScorecard();say('Monthly coaching targets saved on this device.')}catch(e){say('Unable to save targets: '+e.message)}};
-$('scorecardCSV').onclick=()=>{const d=scorecardSnapshot();if(!d)return;const target=scorecardStore()[scorecardKey()]||{};const rows=[['Organisation','Learner','Month','Lessons completed','Quiz attempts','Quiz passes','Practical attempts','Practical passes','Supervisor approvals','Assignments due','Overdue assignments','Target lessons','Target quizzes','Target practicals','Coaching notes'],[d.org,d.id,d.month,d.lessons,d.quizzes,d.quizPasses,d.practicals,d.practicalPasses,d.approvals,d.assignmentsDue,d.overdue,target.lessons??'',target.quizzes??'',target.practicals??'',target.notes||'']];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='culinary-scorecard-'+d.month+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('scorecardCSV').onclick=()=>{const d=scorecardSnapshot();if(!d)return;const target=scorecardStore()[scorecardKey()]||{};const rows=[['Organisation','Learner','Month','Lessons completed','Quiz attempts','Quiz passes','Practical attempts','Practical passes','Supervisor approvals','Assignments due','Overdue assignments','Target lessons','Target quizzes','Target practicals','Coaching notes'],[d.org,d.id,d.month,d.lessons,d.quizzes,d.quizPasses,d.practicals,d.practicalPasses,d.approvals,d.assignmentsDue,d.overdue,target.lessons??'',target.quizzes??'',target.practicals??'',target.notes||'']];const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='culinary-scorecard-'+d.month+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 
 // Build 37: cloud-saved structured development reviews; staff writes, learners read own.
 let performanceReviews=[];
 function performancePeriodStart(){
- const raw=$('performanceDate').value||new Date().toISOString().slice(0,10);
+ const raw=$('performanceDate').value||localDate();
  const d=new Date(raw+'T12:00:00Z');if(Number.isNaN(d.getTime()))throw Error('Invalid review date');
  if($('performancePeriod').value==='quarterly')d.setUTCMonth(Math.floor(d.getUTCMonth()/3)*3,1);
  else d.setUTCDate(1);
@@ -904,7 +1042,7 @@ function performancePopulatePeople(staff){
  const people=staff?competencyTeam.filter(m=>m.role==='learner'||m.role==='instructor'||m.role==='owner'):competencyTeam.filter(m=>m.user_id===user.id);
  people.forEach(m=>el.add(new Option(m.user_id===user.id?'My account · '+m.role:m.user_id+' · '+m.role,m.user_id)));
  if(people.some(m=>m.user_id===previous))el.value=previous;else if(people.some(m=>m.user_id===user.id))el.value=user.id;
- if(!$('performanceDate').value)$('performanceDate').value=new Date().toISOString().slice(0,10);
+ if(!$('performanceDate').value)$('performanceDate').value=localDate();
 }
 async function loadPerformanceReviews(org,staff){
  performancePopulatePeople(staff);
@@ -943,7 +1081,7 @@ $('performanceSave').onclick=async()=>{try{
 
 // Build 38: cloud-saved development actions, scoped to the organisation and learner.
 let actionRows=[],actionReviews=[],actionStaff=false;
-const actionToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const actionToday=localDate;
 function actionStatusLabel(a){return a.status==='completed'?'Completed':a.status==='cancelled'?'Cancelled':a.due_date&&a.due_date<actionToday()?'Overdue':a.status==='in_progress'?'In progress':'Not started'}
 function actionSelectOptions(){
  const select=$('actionLearner'),previous=select.value;select.replaceChildren();
@@ -1024,7 +1162,7 @@ $('gapRefresh').onclick=renderSkillsGap;
 $('gapCSV').onclick=()=>{
  const d=skillsGapSnapshot();if(!d){say('Choose a chef first.');return}
  const rows=[['Chef ID','Target role','Example benchmark','Recorded','Target','Remaining','Suggested lessons'],...d.requirements.map(r=>[d.learner,d.role,r.label,r.count,r.required,r.missing,r.suggestions.join('; ')])];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='chef-skills-gap-analysis.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1115,7 +1253,7 @@ function refreshTrackerRoles(){
  sel.value=[...sel.options].some(o=>o.value===old)?old:'all';
 }
 function trackerSnapshot(){
- const learner=$('trackerLearner').value,role=$('trackerRole').value,today=new Date().toISOString().slice(0,10);
+ const learner=$('trackerLearner').value,role=$('trackerRole').value,today=localDate();
  const done=new Set((completionRows||[]).filter(c=>c.learner_id===learner).map(c=>c.lesson_id));
  const lessons=new Map(cloudLessonRows.map(l=>[l.id,l.title]));
  const rows=assignmentCache.filter(a=>a.learner_id===learner&&trackerPlanRole(a.notes)&&(role==='all'||trackerPlanRole(a.notes)===role)).map(a=>{
@@ -1141,7 +1279,7 @@ $('trackerRefresh').onclick=async()=>{try{const org=$('org').value,staff=['owner
 $('trackerCSV').onclick=()=>{
  const d=trackerSnapshot();if(!d.learner){say('No chef selected.');return}
  const rows=[['Chef ID','Target role','Lesson','Due date','Progress status'],...d.rows.map(r=>[d.learner,r.role,r.title,r.due,r.state])];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='chef-training-plan-progress.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1164,7 +1302,7 @@ function refreshMilestoneRoles(){
 function milestoneSnapshot(){
  const learner=$('milestoneLearner').value,role=$('milestoneRole').value;
  const done=new Set((completionRows||[]).filter(c=>c.learner_id===learner).map(c=>c.lesson_id));
- const today=new Date().toISOString().slice(0,10);
+ const today=localDate();
  const rows=assignmentCache.filter(a=>a.learner_id===learner&&trackerPlanRole(a.notes)&&(role==='all'||trackerPlanRole(a.notes)===role)&&a.status!=='cancelled');
  const completed=rows.filter(a=>a.status==='completed'||done.has(a.lesson_id)).length;
  const overdue=rows.filter(a=>a.status!=='completed'&&!done.has(a.lesson_id)&&a.due_date<today).length;
@@ -1188,7 +1326,7 @@ $('milestoneRefresh').onclick=async()=>{try{const org=$('org').value,staff=['own
 $('milestoneCSV').onclick=()=>{
  const d=milestoneSnapshot();if(!d.learner||!d.total){say('No active development plan to export.');return}
  const rows=[['Chef ID','Target role','Active lessons','Completed lessons','Completion percent','Overdue lessons','Milestone percent','Reached'],...[25,50,75,100].map(level=>[d.learner,d.role,d.total,d.completed,d.percent,d.overdue,level,d.reached.includes(level)?'Yes':'No'])];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='chef-training-milestones.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1237,7 +1375,7 @@ function renderPortfolio(){
  if(d.limited){const warn=document.createElement('p');warn.textContent='Some queries reached record limits; this portfolio may be incomplete.';host.append(warn)}
 }
 $('portfolioLearner').onchange=renderPortfolio;
-$('portfolioRefresh').onclick=async()=>{await refresh();say('Portfolio refreshed from available cloud records.')};
+$('portfolioRefresh').onclick=refresh;
 $('portfolioJSON').onclick=()=>{const d=portfolioSnapshot();if(!d){say('Choose a chef first.');return}const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='chef-achievement-portfolio.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('portfolioPrint').onclick=()=>{const d=portfolioSnapshot();if(!d){say('Choose a chef first.');return}const w=window.open('','_blank');if(!w){say('Allow pop-ups to print this portfolio.');return}const doc=w.document;doc.title='Chef Achievement Portfolio';const h=doc.createElement('h1');h.textContent='Chef Achievement Portfolio';doc.body.append(h);const pre=doc.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.fontFamily='system-ui,sans-serif';pre.textContent=JSON.stringify(d,null,2);doc.body.append(pre);w.focus();w.print()};
 
@@ -1274,11 +1412,11 @@ function renderPathwayDashboard(){
 }
 $('pathwayChef').onchange=renderPathwayDashboard;
 $('pathwayUpdate').onclick=()=>refresh();
-$('pathwayPrint').onclick=()=>{if(!pathwaySnapshots().length){say('Choose a chef first.');return}window.print()};
+$('pathwayPrint').onclick=()=>{if(!pathwaySnapshots().length){say('Choose a chef first.');return}printPanel('pathwayDashboard')};
 $('pathwayCSV').onclick=()=>{
  const snapshots=pathwaySnapshots();if(!snapshots.length){say('Choose a chef first.');return}
  const rows=[['Chef ID','Role','Requirement','Recorded','Required','Met'],...snapshots.flatMap(s=>s.requirements.map(r=>[s.learnerId,s.role,r.label,r.count,r.required,r.met?'Yes':'No']))];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='chef-career-progression.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1363,17 +1501,17 @@ function renderHistory(){
 $('historyChef').onchange=renderHistory;$('historyType').onchange=renderHistory;$('historyFrom').onchange=renderHistory;$('historyTo').onchange=renderHistory;$('historyRefresh').onclick=renderHistory;
 $('historyCSV').onclick=()=>{try{
  const rows=[['Date','Chef ID','Category','Event','Details'],...filteredHistory().map(x=>[x.date,$('historyChef').value,x.type,x.title,x.detail])];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='chef-development-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }catch(e){say('Could not export history: '+e.message)}};
-$('historyPrint').onclick=()=>{renderHistory();window.print()};
+$('historyPrint').onclick=()=>{renderHistory();printPanel('historyPanel')};
 
 // Build 47: management-only overview using existing, organisation-scoped data.
 function teamOverviewSnapshot(){
  const org=$('org').value,member=memberships.find(m=>m.organisation_id===org);
  if(!member||!['owner','instructor'].includes(member.role))return [];
  const ids=Array.from(new Set((competencyTeam||[]).map(x=>x.user_id).filter(Boolean)));
- const today=new Date().toISOString().slice(0,10),published=cloudLessonRows.filter(l=>l.status==='published');
+ const today=localDate(),published=cloudLessonRows.filter(l=>l.status==='published');
  return ids.map(id=>{
   const completed=new Set(completionRows.filter(x=>x.learner_id===id).map(x=>x.lesson_id));
   const reviews=performanceReviews.filter(x=>x.learner_id===id).sort((a,b)=>String(b.period_start).localeCompare(String(a.period_start)));
@@ -1406,7 +1544,7 @@ $('teamOverviewSearch').oninput=renderTeamOverview;$('teamOverviewSort').onchang
 $('teamOverviewCSV').onclick=()=>{
  if($('teamOverviewPanel').hidden){say('Team overview is restricted to instructors.');return}
  const fields=[['Chef ID','Completed lessons','Published lessons','Development reviews','Latest review period','Latest promotion discussion','Open coaching actions','Overdue coaching actions','Coaching actions due in 14 days','Open assignments','Overdue assignments'],...filteredTeamOverview().map(r=>[r.id,r.completed,r.total,r.reviewCount,r.lastReview,r.lastPromotion,r.openActions,r.overdueActions,r.upcomingActions,r.openAssignments,r.overdueAssignments])];
- const csv='\ufeff'+fields.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+fields.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='kitchen-team-development-overview.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1446,11 +1584,11 @@ function renderPriorityPlanner(){
  }
 }
 $('priorityWindow').onchange=renderPriorityPlanner;$('priorityType').onchange=renderPriorityPlanner;$('priorityChef').onchange=renderPriorityPlanner;$('priorityUpdate').onclick=()=>refresh();
-$('priorityPrint').onclick=()=>{if($('priorityPlannerPanel').hidden)return;renderPriorityPlanner();window.print()};
+$('priorityPrint').onclick=()=>{if($('priorityPlannerPanel').hidden)return;renderPriorityPlanner();printPanel('priorityPlannerPanel')};
 $('priorityCSV').onclick=()=>{
  if($('priorityPlannerPanel').hidden){say('Priority planning is restricted to instructors.');return}
  const rows=[['Priority','Week group','Type','Chef account ID','Training / coaching','Deadline','Notes'],...prioritySnapshot().map(x=>[x.priority,x.group,x.kind,x.chef,x.title,x.due,x.detail])];
- const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='weekly-kitchen-training-priorities.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1557,7 +1695,7 @@ $('attendanceWindow').onchange=$('attendanceRefresh').onclick;
 $('attendanceCsv').onclick=()=>{
  const rows=[['Date','Chef ID','Session','Attendance','Outcome','Feedback','Follow-up date']];
  attendanceRows.forEach(e=>rows.push([e.starts_at,e.learner_id,e.title,e.record?.attendance||'',e.record?.outcome||'',e.record?.instructor_feedback||'',e.record?.follow_up_date||'']));
- const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='kitchen_training_attendance.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
@@ -1566,7 +1704,7 @@ $('attendanceCsv').onclick=()=>{
 let effectivenessRows=[];
 function effectivenessMetric(label,value){const el=document.createElement('div');el.className='analytics-metric';const strong=document.createElement('strong');strong.textContent=String(value);const small=document.createElement('span');small.textContent=label;el.append(strong,small);return el}
 function effectivenessBar(host,label,count,total){const row=document.createElement('div');row.className='analytics-line';const name=document.createElement('span');name.textContent=label;const track=document.createElement('div');track.className='analytics-track';const fill=document.createElement('div');fill.className='analytics-fill';fill.style.width=(total?Math.round(100*count/total):0)+'%';track.append(fill);const value=document.createElement('span');value.textContent=String(count);row.append(name,track,value);host.append(row)}
-function effectivenessCsv(rows){const csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='kitchen_training_effectiveness.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function effectivenessCsv(rows){const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='kitchen_training_effectiveness.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function loadEffectiveness(org,staff){
  const days=Number($('effectivenessWindow').value)||90;
  const since=new Date(Date.now()-days*86400000).toISOString(),now=new Date().toISOString();
@@ -1589,7 +1727,7 @@ function renderEffectiveness(){
  const stats=$('effectivenessStats');stats.replaceChildren(effectivenessMetric('Past sessions',total),effectivenessMetric('Attendance recorded',recorded.length),effectivenessMetric('Attended / recorded',recorded.length?Math.round(attended.length*100/recorded.length)+'%':'N/A'),effectivenessMetric('Session completed / recorded',recorded.length?Math.round(completed.length*100/recorded.length)+'%':'N/A'),effectivenessMetric('Missed sessions',absent.length),effectivenessMetric('Follow-up outcomes',follow.length));
  const attendance=$('effectivenessAttendance');attendance.replaceChildren();[['Attended',attended.length],['Absent',absent.length],['Excused',excused.length],['Not recorded',unrecorded.length]].forEach(([label,n])=>effectivenessBar(attendance,label,n,total));
  const outcomes=$('effectivenessOutcomes');outcomes.replaceChildren();[['Session completed',completed.length],['Follow-up required',follow.length],['Not assessed',unassessed.length],['No outcome recorded',unrecorded.length]].forEach(([label,n])=>effectivenessBar(outcomes,label,n,total));
- const host=$('effectivenessFollowups');host.replaceChildren();const attention=rows.filter(e=>e.record?.attendance==='absent'||e.record?.outcome==='follow_up'||(e.record?.follow_up_date&&e.record.follow_up_date<new Date().toISOString().slice(0,10)));
+ const host=$('effectivenessFollowups');host.replaceChildren();const attention=rows.filter(e=>e.record?.attendance==='absent'||e.record?.outcome==='follow_up'||(e.record?.follow_up_date&&e.record.follow_up_date<localDate()));
  if(!attention.length){host.textContent='No recorded absences or follow-up outcomes in this period.';return}
  attention.forEach(e=>{const a=document.createElement('article'),strong=document.createElement('strong'),p=document.createElement('p');strong.textContent=e.title;p.textContent=new Date(e.starts_at).toLocaleDateString()+' · Chef: '+e.learner_id+' · '+(e.record?.attendance||'Not recorded')+' · '+(e.record?.outcome||'No outcome')+(e.record?.follow_up_date?' · Follow-up: '+e.record.follow_up_date:'');a.append(strong,p);host.append(a)})
 }
@@ -1827,7 +1965,7 @@ async function loadQualityTasks(org){
  renderQualityTasks();
 }
 function filteredQualityTasks(){const f=$('qualityTaskFilter').value;return qualityTasks.filter(t=>f==='all'||(f==='active'?['open','in_progress'].includes(t.status):t.status==='resolved'))}
-function renderQualityTasks(){const host=$('qualityTaskRows');host.replaceChildren();const rows=filteredQualityTasks(),overdue=rows.filter(t=>['open','in_progress'].includes(t.status)&&t.due_date<new Date().toISOString().slice(0,10)).length;
+function renderQualityTasks(){const host=$('qualityTaskRows');host.replaceChildren();const rows=filteredQualityTasks(),overdue=rows.filter(t=>['open','in_progress'].includes(t.status)&&t.due_date<localDate()).length;
  $('qualityTaskStatus').textContent=qualityTasks.length+' tracked quality issues · '+overdue+' overdue in selected view · '+rows.length+' shown. Maximum 1,000 records retrieved.';
  if(!rows.length){host.textContent='No tasks match this filter.';return}
  rows.forEach(t=>{const article=document.createElement('article'),head=document.createElement('strong'),info=document.createElement('p'),notes=document.createElement('p'),sel=document.createElement('select'),resolution=document.createElement('textarea'),btn=document.createElement('button');
@@ -1851,7 +1989,7 @@ $('qualityTaskCsv').onclick=()=>effectivenessCsv([['Issue','Chef ID','Type','Ass
 // Build 60: internal training documentation review with a persisted evidence snapshot.
 let complianceReviews=[];
 function complianceReviewMetrics(){
- const today=new Date().toISOString().slice(0,10),days=Number($('complianceReviewPeriod').value),cutoff=new Date(Date.now()-days*86400000).toISOString().slice(0,10);
+ const today=localDate(),days=Number($('complianceReviewPeriod').value),cutoff=new Date(Date.now()-days*86400000).toISOString().slice(0,10);
  const issues=(typeof qaIssues!=='undefined'?qaIssues:[]).filter(x=>!x.date||x.date>=cutoff);
  const tasks=(typeof qualityTasks!=='undefined'?qualityTasks:[]);
  return {period_days:days,qa_findings:issues.length,open_corrections:tasks.filter(x=>['open','in_progress'].includes(x.status)).length,overdue_corrections:tasks.filter(x=>['open','in_progress'].includes(x.status)&&x.due_date<today).length,resolved_corrections:tasks.filter(x=>x.status==='resolved').length,generated_at:new Date().toISOString(),limitations:'Advisory checks; query caps may omit records; resolved tasks do not verify source evidence.'};
@@ -1912,14 +2050,13 @@ function renderManagementSummary(){
 $('msRefresh').onclick=async()=>{try{const org=$('org').value;await loadAttendance(org,true);await loadQualityAssurance(org);await loadQualityTasks(org);await loadComplianceReviews(org);await loadComplianceActions(org);renderManagementSummary()}catch(e){$('msStatus').textContent='Could not refresh: '+e.message}};
 $('msPeriod').onchange=renderManagementSummary;
 $('msCsv').onclick=()=>effectivenessCsv(msExport);
-$('msPrint').onclick=()=>{document.body.classList.add('print-management-summary');window.print()};
-window.addEventListener('afterprint',()=>document.body.classList.remove('print-management-summary'));
+$('msPrint').onclick=()=>printPanel('managementSummaryPanel');
 
 
 // Build 64 — management meetings and assigned follow-up actions.
 let managementMeetings=[],managementMeetingActions=[],managementMeetingExport=[];
 const mmCell=(text,tag='p')=>{const n=document.createElement(tag);n.textContent=String(text??'');return n};
-const mmDateToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const mmDateToday=localDate;
 $('mmDate').value=mmDateToday();
 async function loadManagementMeetings(org){
  const [mr,ar,owners]=await Promise.all([
@@ -1969,7 +2106,7 @@ $('mmExport').onclick=()=>effectivenessCsv(managementMeetingExport);
 
 
 // Build 65 — read-only management action and review dashboard.
-const mdToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const mdToday=localDate;
 const mdFuture=(days)=>{const d=new Date();d.setDate(d.getDate()+days);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 function mdActionKind(a,today,soon){if(a.status==='resolved')return 'resolved';if(a.due_date<today)return 'overdue';if(a.due_date<=soon)return 'due_soon';return 'outstanding'}
 function mdVisibleActions(){const today=mdToday(),soon=mdFuture(14),owner=$('mdOwner').value,filter=$('mdFilter').value;return managementMeetingActions.filter(a=>{
@@ -2058,21 +2195,51 @@ function renderWeeklyBriefing(){
 $('wbScope').onchange=renderWeeklyBriefing;
 $('wbRefresh').onclick=async()=>{if(!user||!$('org').value)return;try{await loadManagementMeetings($('org').value);if($('wbScope').value==='all'){await loadQualityAssurance($('org').value);await loadQualityTasks($('org').value)}renderWeeklyBriefing()}catch(e){$('wbStatus').textContent='Could not refresh briefing: '+e.message}};
 $('wbCsv').onclick=()=>effectivenessCsv(wbRows);
-$('wbPrint').onclick=()=>{document.body.classList.add('print-weekly-brief');window.print()};
-window.addEventListener('afterprint',()=>document.body.classList.remove('print-weekly-brief'));
+$('wbPrint').onclick=()=>printPanel('weeklyBriefPanel');
 
+
+function printPanel(id){
+ const panel=$(id);
+ if(panel.hidden||loadingRecords||signingOut)return;
+ panel.classList.add('print-target');
+ document.body.dataset.printPanel=id;
+ try { window.print(); }
+ finally {
+  delete document.body.dataset.printPanel;
+  panel.classList.remove('print-target');
+ }
+}
+
+async function showTestBilling(){
+ try {
+  const response=await fetch('/.netlify/functions/create-checkout-session');
+  if(!response.ok||!(await response.json()).enabled||$('logout').disabled)return;
+  $('billingPanel').hidden=false;
+  setNav('billingPanel',true);
+ } catch { /* Billing is optional. */ }
+}
 
 // Stripe test billing integration; same authenticated Supabase client as the existing portal.
 async function billingRequest(endpoint){
  const token=(await client?.auth.getSession())?.data?.session?.access_token;
  if(!token)throw Error('Connect Supabase and sign in before using billing.');
  const response=await fetch('/.netlify/functions/'+endpoint,{method:'POST',headers:{Authorization:'Bearer '+token}});
- const result=await response.json();if(!response.ok)throw Error(result.error||'Billing request failed');
+ const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(result.error||'Billing is temporarily unavailable.');
  if(!result.url || !/^https:\/\/checkout\.stripe\.com\/|^https:\/\/billing\.stripe\.com\//.test(result.url))throw Error('Unexpected checkout address');
  window.location.assign(result.url);
 }
-$('startSubscription').onclick=()=>billingRequest('create-checkout-session').catch(e=>$('billingStatus').textContent=e.message);
-$('manageSubscription').onclick=()=>billingRequest('create-billing-portal-session').catch(e=>$('billingStatus').textContent=e.message);
+async function openBilling(endpoint){
+ $('startSubscription').disabled=true;
+ $('manageSubscription').disabled=true;
+ try { await billingRequest(endpoint); }
+ catch(e) { $('billingStatus').textContent=e.message; }
+ finally {
+  $('startSubscription').disabled=false;
+  $('manageSubscription').disabled=false;
+ }
+}
+$('startSubscription').onclick=()=>openBilling('create-checkout-session');
+$('manageSubscription').onclick=()=>openBilling('create-billing-portal-session');
 $('refreshSubscription').onclick=async()=>{try{
  if(!client||!user)throw Error('Sign in first.');
  const {data,error}=await client.from('subscriptions').select('status,current_period_end,cancel_at_period_end').eq('user_id',user.id).order('updated_at',{ascending:false}).limit(1);
