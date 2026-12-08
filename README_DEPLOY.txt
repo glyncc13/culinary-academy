@@ -7,8 +7,11 @@ Test project has a different schema and cannot run this portal.
 1. In the matching Supabase project, review and run
    sql/002_training_data_api_grants.sql. It restores the authenticated Data API
    privileges required by the portal. The existing RLS policies govern which
-   rows each account can access. Administrators provision invited accounts and
-   organisation memberships.
+   rows each account can access. Then apply sql/003_fix_quiz_row_assignment.sql
+   to fix quiz retrieval and submission. Administrators provision invited
+   accounts and organisation memberships. On staging, run
+   sql/checks/training_workflow.sql to verify the database workflow with
+   synthetic accounts in a transaction that rolls back.
 2. Connect the repository to Netlify. The included netlify.toml runs
    npm run build, publishes dist, and bundles netlify/functions separately.
    For local verification use npm ci and npm run build.
