@@ -63,7 +63,7 @@ body.loading-records>section[data-training-panel],body.loading-records #records{
 <section id="certIssuer" hidden><h2>Issue training certificate (instructors)</h2><label>Chef</label><select id="certLearner"></select><label>Published lesson</label><select id="certLesson"></select><button id="issueCert">Issue after checking evidence</button><p class="muted">The database verifies both the lesson completion and a passing quiz result before issuance.</p></section>
 <section id="create" hidden><h2>Add a training record (instructors only)</h2><label>Learner</label><select id="learner"></select><label>Type</label><select id="kind"><option value="lesson_completion">Lesson completion</option><option value="quiz_attempt">Quiz attempt</option><option value="practical_assessment">Practical assessment</option><option value="training_assignment">Training assignment</option><option value="signoff">Supervisor sign-off</option><option value="quality_review">Quality review</option></select><label>Title</label><input id="title" maxlength="200"><label>Notes</label><textarea id="notes" rows="3"></textarea><button id="save">Save record</button></section>
 <script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+import {createClient} from './supabase-client.js';
 let client=null,user=null,memberships=[],cloudLessonRows=[],completionRows=[],competencyRecords=[],competencyAttempts=[],competencyTeam=[];
 const $=id=>document.getElementById(id);
 const say=message=>{if(!signingOut)$('status').textContent=message;};
@@ -102,6 +102,7 @@ $('login').onclick=async()=>{
  $('connect').disabled=true;
  try {
   if (!client) throw Error('Connect first.');
+  if (!navigator.onLine) throw Error('Reconnect to the internet to sign in.');
   const {data,error}=await client.auth.signInWithPassword({
    email:$('email').value.trim(), password:$('password').value
   });

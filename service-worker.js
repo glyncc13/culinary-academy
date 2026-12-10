@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'culinary-academy-shell-';
-const CACHE = CACHE_PREFIX + 'v2';
-const SHELL = ['./', './index.html', './cloud_portal.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = CACHE_PREFIX + 'v3';
+const SHELL = ['./', './index.html', './cloud_portal.html', './supabase-client.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const shellPaths = new Map(SHELL.map(path => {
   const url = new URL(path, self.registration.scope);
   return [url.pathname, url.href];
