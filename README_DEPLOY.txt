@@ -4,6 +4,10 @@ This repository is the invitation-only, organisation-based training portal.
 Use the matching Culinary Academy Supabase project. The Culinary Academy V2
 Test project has a different schema and cannot run this portal.
 
+For a fresh Supabase staging project, run sql/staging/training_schema.sql
+before step 1. It creates the invitation-only training schema without
+importing production records. Use a separate staging project.
+
 1. In the matching Supabase project, review and run
    sql/002_training_data_api_grants.sql. It restores the authenticated Data API
    privileges required by the portal. The existing RLS policies govern which
