@@ -8,11 +8,14 @@ For a fresh Supabase staging project, run sql/staging/training_schema.sql
 before step 1. It creates the invitation-only training schema without
 importing production records. Use a separate staging project.
 
-1. In the matching Supabase project, review and run
+1. In the matching Supabase project, run sql/checks/release_preflight.sql
+   before applying the migrations. Investigate missing tables, missing
+   functions, or disabled row-level security before proceeding. Review and run
    sql/002_training_data_api_grants.sql. It restores the authenticated Data API
    privileges required by the portal. The existing RLS policies govern which
    rows each account can access. Then apply sql/003_fix_quiz_row_assignment.sql
-   to fix quiz retrieval and submission. Administrators provision invited
+   to fix quiz retrieval and submission. Rerun the preflight after both
+   migrations and confirm it returns no findings. Administrators provision invited
    accounts and organisation memberships. On staging, run
    sql/checks/training_workflow.sql to verify the database workflow with
    synthetic accounts in a transaction that rolls back.
