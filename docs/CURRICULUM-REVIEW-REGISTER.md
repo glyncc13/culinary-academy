@@ -84,6 +84,7 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-10 Mise en place (HeyGen `1b0af2dbc77be386e3052bca6266f622`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-11 Planning a preparation list (HeyGen `95dfc5dcb43d601e6184e4c520eb97a2`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-12 Weighing and recipe scaling (HeyGen `da994219fa51604d48a1a6d7e69775af`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
+| L1-13 Receiving and storing ingredients (HeyGen `d851b307edf7c33b3ffb2a4544320a1d`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 
 The proposed 20-second hold at 75°C needs separate validation for the intended food and cooking process. The general draft uses the published 30-second combination. [Food Standards Agency cooking guidance](https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business)
 
