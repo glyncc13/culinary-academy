@@ -86,6 +86,7 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-12 Weighing and recipe scaling (HeyGen `da994219fa51604d48a1a6d7e69775af`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-13 Receiving and storing ingredients (HeyGen `d851b307edf7c33b3ffb2a4544320a1d`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-14 Essential cooking methods (HeyGen `9266330c4578697f200fb295304b1bc6`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Explain how boiling, steaming and roasting cook food before asking learners to compare the three methods. |
+| L1-14 Essential cooking methods, revised review copy (HeyGen `1166b831087158933def2eae485d5dff`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off for the introduction and explanations of boiling, steaming and roasting. |
 
 The proposed 20-second hold at 75°C needs separate validation for the intended food and cooking process. The general draft uses the published 30-second combination. [Food Standards Agency cooking guidance](https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business)
 
