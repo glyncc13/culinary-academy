@@ -72,6 +72,7 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-01 Kitchen hygiene fundamentals (HeyGen `f6575f9fd03f3ddfcc63450bdaf3e902`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Name both thumbs and wrists in the handwashing narration and captions, alongside fingertips. Review the revised clip before sign-off. |
 | L1-01 Kitchen hygiene fundamentals, revised review copy (HeyGen `0e8a8e4c127c62f997eecb2da8642518`) | 29 December 2026 | Glyn Chapman (Kitchen Manager / Head Chef) and Natasha Anderson (Kitchen Administrator / Sous Chef), as reported in the review chat | Reviewed | Presenter video sign-off for the revised handwashing narration and captions. |
 | L1-02 Preventing cross-contamination (HeyGen `37acec34f7d03866a7dac23a7e44ada8`) | 29 December 2026 | Glyn Chapman (Kitchen Manager / Head Chef) and Natasha Anderson (Kitchen Administrator / Sous Chef), as reported in the review chat | Reviewed | Presenter video sign-off. |
+| L1-03 Personal hygiene and illness reporting (HeyGen `430e1614339ed425ee07b741beedf2d4`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | At 0:07, say “before entering the kitchen”. At 0:19, explain when to use hairnets and beard nets. Update narration and captions. |
 
 Approved L1-01 replacement narration for the next render. “Wash your hands thoroughly with soap and running water. Include both thumbs, fingertips, and wrists, then rinse and dry thoroughly.”
 
