@@ -89,7 +89,6 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-14 Essential cooking methods, revised review copy (HeyGen `1166b831087158933def2eae485d5dff`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off for the introduction and explanations of boiling, steaming and roasting. |
 | L1-15 Egg cookery (HeyGen `d9e76b73fc9ccada3fc9ad496bb1b51e`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Explain the difference between boiled, poached, fried and scrambled eggs and compare the finished textures. |
 | L1-15 Egg cookery, revised review copy (HeyGen `0feabfe99d57e958d3ad8e465fd65367`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off for the explanations of boiled, poached, fried and scrambled eggs. |
-| L1-15 Egg cookery, revised review copy (HeyGen `0feabfe99d57e958d3ad8e465fd65367`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off for the four egg cooking methods. |
 
 The proposed 20-second hold at 75°C needs separate validation for the intended food and cooking process. The general draft uses the published 30-second combination. [Food Standards Agency cooking guidance](https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business)
 
