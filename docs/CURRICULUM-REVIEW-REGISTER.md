@@ -91,7 +91,7 @@ The proposed 20-second hold at 75°C needs separate validation for the intended 
 
 Approved L1-01 replacement narration for the next render. “Wash your hands thoroughly with soap and running water. Include both thumbs, fingertips, and wrists, then rinse and dry thoroughly.”
 
-Draft L1-14 replacement narration for review. “Welcome to Culinary Academy. Today we’ll compare boiling, steaming and roasting. Boiling cooks food in bubbling water. Steaming cooks food above the water, where rising steam heats it. Both use moist heat. Roasting uses dry heat in a hot oven to brown the surface. For your supervised task, cut the same vegetable into evenly sized pieces. Boil one portion, steam another and roast the third with a little oil. Check for tenderness, then compare the colour, moisture and flavour.”
+Draft L1-14 replacement narration for review. “Welcome to Culinary Academy. In this lesson on essential cooking methods, we’ll look at how the way you cook a vegetable changes its colour, texture and flavour. We’ll use three methods: boiling, steaming and roasting. Boiling cooks food in bubbling water. Steaming cooks food above the water, where rising steam heats it. Both use moist heat. Roasting uses dry heat in a hot oven to brown the surface. For your supervised task, cut the same vegetable into evenly sized pieces. Boil one portion, steam another and roast the third with a little oil. Check for tenderness, then compare the colour, moisture and flavour.”
 
 The development membership portal links saved Level 1 revision entries to the relevant lesson and focuses the first missed question. It restores feedback for saved answers and supports keyboard undo in method-order practice. These formative activities carry no certificate credit.
 
