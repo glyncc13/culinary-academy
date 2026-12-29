@@ -77,6 +77,7 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-04 Temperature monitoring (HeyGen `d783f76e5599f9049ae5f93bfcabe686`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Explain that the probe goes into the centre of the thickest part of bone-in or boneless meat, without touching bone. For the general 75°C example, use the Food Standards Agency’s published 30-second hold. Update narration and captions. |
 | L1-04 Temperature monitoring, revised review copy (HeyGen `7122f2254e72f1eaaa9c8bad8c2ad898`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off for the revised probe placement and the 75°C for 30 seconds example. |
 | L1-05 Cleaning and disinfection (HeyGen `da23efd190004b7d94a3af2f23e90624`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
+| L1-06 Knife skills and safety (HeyGen `396d66c6faf01c78143b6940d1a6aa99`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 
 The proposed 20-second hold at 75°C needs separate validation for the intended food and cooking process. The general draft uses the published 30-second combination. [Food Standards Agency cooking guidance](https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business)
 
