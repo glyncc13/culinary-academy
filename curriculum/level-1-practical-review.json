@@ -173,7 +173,7 @@
     "status": "draft",
     "observe": [
       "Check eggs and control shell cross-contact",
-      "Observe texture and recipe compliance",
+      "Observe the boiling, poaching, frying and scrambling techniques, check the cooking controls and compare textures",
       "Check clean-down and service timing"
     ],
     "stop": "Raw egg contaminates a ready-to-eat item or the approved cooking control is missed",

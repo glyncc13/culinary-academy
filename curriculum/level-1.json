@@ -451,26 +451,30 @@
     "module": "cooking-methods",
     "title": "Egg cookery",
     "objectives": [
-      "Control coagulation and texture"
+      "Compare boiled, poached, fried and scrambled eggs and explain how each method affects texture"
     ],
     "equipment": [
       "Saucepan",
       "frying pan",
-      "spatula"
+      "spatula",
+      "slotted spoon",
+      "whisk",
+      "mixing bowl"
     ],
     "ingredients": "4 eggs, butter, seasoning",
     "method": [
       "Check egg condition and approved source",
-      "Boil two eggs until fully cooked",
-      "Whisk remaining eggs",
-      "Cook gently while stirring until fully set",
+      "Boil one egg in its shell in water until fully cooked",
+      "Poach one egg by cracking it into a cup, then sliding it into gently simmering water and cooking until the white and yolk are set",
+      "Fry one egg in a little butter or oil in a frying pan. Use moderate heat and cook until the white and yolk are set",
+      "For scrambled egg, beat the remaining egg and stir it gently over low heat until soft curds form and the egg is fully set",
       "Serve promptly and clean equipment"
     ],
     "commonMistakes": [
       "Excess heat",
       "raw egg contamination"
     ],
-    "practical": "Compare boiled and scrambled textures",
+    "practical": "Prepare one boiled, poached, fried and scrambled egg under supervision. Compare the textures",
     "knowledgeChecks": [
       "Why does high heat toughen eggs?",
       "How is raw egg contamination prevented?"
