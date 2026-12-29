@@ -108,14 +108,14 @@
     "lesson_title": "Rice and pasta",
     "level": 1,
     "video_id": "db72b495d24904c84c3b5510c810b7e9",
-    "status": "rendered_review_pending",
+    "status": "needs_changes",
     "storage_path": null
   },
   {
     "lesson_title": "Soups and simple dishes",
     "level": 1,
     "video_id": "21619964db98758c5564d67770ec1dd6",
-    "status": "rendered_review_pending",
+    "status": "reviewed",
     "storage_path": null
   }
 ]
