@@ -79,6 +79,7 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-05 Cleaning and disinfection (HeyGen `da23efd190004b7d94a3af2f23e90624`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-06 Knife skills and safety (HeyGen `396d66c6faf01c78143b6940d1a6aa99`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-07 Precision vegetable cuts (HeyGen `2f77ed5999651c6f5e73ed9c6a933b8c`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
+| L1-08 Knife selection and maintenance (HeyGen `a3f950625b03b5047d844ae1516fe3aa`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 
 The proposed 20-second hold at 75°C needs separate validation for the intended food and cooking process. The general draft uses the published 30-second combination. [Food Standards Agency cooking guidance](https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business)
 
