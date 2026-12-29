@@ -71,6 +71,8 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 |---|---|---|---|---|
 | L1-01 Kitchen hygiene fundamentals (HeyGen `f6575f9fd03f3ddfcc63450bdaf3e902`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Name both thumbs and wrists in the handwashing narration and captions, alongside fingertips. Review the revised clip before sign-off. |
 
+Approved L1-01 replacement narration for the next render. “Wash your hands thoroughly with soap and running water. Include both thumbs, fingertips, and wrists, then rinse and dry thoroughly.”
+
 The development membership portal links saved Level 1 revision entries to the relevant lesson and focuses the first missed question. It restores feedback for saved answers and supports keyboard undo in method-order practice. These formative activities carry no certificate credit.
 
 Level 1 membership simulations now provide a keyboard-operable reset and a single live progress announcement. Level 3 recipe costing includes an interactive worked example and a draft presenter script. The example uses fictional invoices and is scoped to internal review.
