@@ -67,6 +67,10 @@ The development player supports private English WebVTT captions. An MFA-verified
 
 For each of the 17 clips, play the video as an authorised learner and compare timed cues to the spoken words and relevant sounds. Check caption readability, seeking and toggling on desktop and a mobile device. Include corrections, reviewer and review date in the evidence. Actual presenter playback and caption review are pending.
 
+| Clip | Review date | Feedback source | Decision | Required change |
+|---|---|---|---|---|
+| L1-01 Kitchen hygiene fundamentals (HeyGen `f6575f9fd03f3ddfcc63450bdaf3e902`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Name both thumbs and wrists in the handwashing narration and captions, alongside fingertips. Review the revised clip before sign-off. |
+
 The development membership portal links saved Level 1 revision entries to the relevant lesson and focuses the first missed question. It restores feedback for saved answers and supports keyboard undo in method-order practice. These formative activities carry no certificate credit.
 
 Level 1 membership simulations now provide a keyboard-operable reset and a single live progress announcement. Level 3 recipe costing includes an interactive worked example and a draft presenter script. The example uses fictional invoices and is scoped to internal review.
