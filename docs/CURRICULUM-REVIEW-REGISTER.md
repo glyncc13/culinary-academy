@@ -85,10 +85,13 @@ For each of the 17 clips, play the video as an authorised learner and compare ti
 | L1-11 Planning a preparation list (HeyGen `95dfc5dcb43d601e6184e4c520eb97a2`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-12 Weighing and recipe scaling (HeyGen `da994219fa51604d48a1a6d7e69775af`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
 | L1-13 Receiving and storing ingredients (HeyGen `d851b307edf7c33b3ffb2a4544320a1d`) | 29 December 2026 | Sign-off in Culinary Academy review chat | Reviewed | Presenter video sign-off. |
+| L1-14 Essential cooking methods (HeyGen `9266330c4578697f200fb295304b1bc6`) | 29 December 2026 | Feedback in Culinary Academy review chat | Needs changes | Explain how boiling, steaming and roasting cook food before asking learners to compare the three methods. |
 
 The proposed 20-second hold at 75°C needs separate validation for the intended food and cooking process. The general draft uses the published 30-second combination. [Food Standards Agency cooking guidance](https://www.food.gov.uk/business-guidance/cooking-safely-in-your-business)
 
 Approved L1-01 replacement narration for the next render. “Wash your hands thoroughly with soap and running water. Include both thumbs, fingertips, and wrists, then rinse and dry thoroughly.”
+
+Draft L1-14 replacement narration for review. “Welcome to Culinary Academy. Today we’ll compare boiling, steaming and roasting. Boiling cooks food in bubbling water. Steaming cooks food above the water, where rising steam heats it. Both use moist heat. Roasting uses dry heat in a hot oven to brown the surface. For your supervised task, cut the same vegetable into evenly sized pieces. Boil one portion, steam another and roast the third with a little oil. Check for tenderness, then compare the colour, moisture and flavour.”
 
 The development membership portal links saved Level 1 revision entries to the relevant lesson and focuses the first missed question. It restores feedback for saved answers and supports keyboard undo in method-order practice. These formative activities carry no certificate credit.
 
