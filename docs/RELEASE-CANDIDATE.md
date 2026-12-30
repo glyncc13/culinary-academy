@@ -36,6 +36,13 @@ Hosted playback and captions for the 17 presenter videos, plus live transport be
 - The separate connected Culinary Academy Staging project (`yvpbkhhxwtmkxskhzvtx`) has zero lessons and lacks the video mapping table and private video bucket. The hosted lesson mappings and learner playback remain unverified.
 - The local candidate `5e307bd` passed all 82 application tests, the build with Node 22.16.0 and npm 10.9.2, and the portal and curriculum browser suites in Desktop Chrome and a Pixel 5 emulation. Browser playback and captions used a synthetic clip. An isolated PostgreSQL 17 instance replayed all 21 migrations and passed the integration and checkout and subscription concurrency checks.
 
+### V2 Test cutover preflight after reconnect
+
+- Read access to `wltgzehmwwxsmtquuyzl` is confirmed. The current deploy at `40d4600` still returns HTTP 404 for the video endpoint. The hosted database has the first 10 migrations ending at `20261126141512`; the tested candidate has 11 more. The caption migration depends on the audit columns introduced by `20261126151000`.
+- All 17 Level 1 mappings point to objects in the private bucket. Seven lessons are published. L1-01, L1-03, L1-04, L1-14, L1-15 and L1-16 still point to their original uploads.
+- The six approved MP4s were prepared for upload. L1-01, L1-03, L1-04, L1-14 and L1-15 have separate WebVTT files. L1-16 uses the approved copy with burned-in captions.
+- Before cutover, confirm a recoverable V2 Test database backup. After deploying the tested code and reviewed migrations, upload the six files as new private objects and attach them to their existing lesson IDs. Keep the earlier objects available for recovery. Verify the published lessons with a test learner and check the draft clips with an administrator. Publishing the draft lessons is a separate editorial step.
+
 ## Gate A: engineering (before requesting deployment)
 - [ ] All jobs green on exact candidate SHA; record run URL.
 - [ ] Verify actual service_role grants, supervisor assignment locking, revoked permissions, cancellation/attachment races.
