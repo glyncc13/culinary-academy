@@ -29,6 +29,13 @@ The runner uses port 55471 on loopback. Set `LEVEL1_ACCEPTANCE_PORT` if that por
 
 Hosted playback and captions for the 17 presenter videos, plus live transport behaviour, require separate private acceptance.
 
+## Hosted Level 1 preflight, 30 December 2026
+
+- All 17 signed-off videos were available in HeyGen. The 16 generated clips have a separate subtitle file. The approved L1-16 edit has captions in the picture and is saved as HeyGen Library item `c8204fd3-e6a0-4d9e-a01e-210d2fb07d4b`, revision 1.
+- The current V2 Test Netlify deploy is `6b083db6099cf3e8155b7a99`. Its public configuration points to Supabase project `wltgzehmwwxsmtquuyzl`. A POST to the private video function returned HTTP 404. Neither connected Supabase account could access that project.
+- The separate connected Culinary Academy Staging project (`yvpbkhhxwtmkxskhzvtx`) has zero lessons and lacks the video mapping table and private video bucket. The hosted lesson mappings and learner playback remain unverified.
+- The local candidate `5e307bd` passed all 82 application tests, the build with Node 22.16.0 and npm 10.9.2, and the portal and curriculum browser suites in Desktop Chrome and a Pixel 5 emulation. Browser playback and captions used a synthetic clip. An isolated PostgreSQL 17 instance replayed all 21 migrations and passed the integration and checkout and subscription concurrency checks.
+
 ## Gate A: engineering (before requesting deployment)
 - [ ] All jobs green on exact candidate SHA; record run URL.
 - [ ] Verify actual service_role grants, supervisor assignment locking, revoked permissions, cancellation/attachment races.
