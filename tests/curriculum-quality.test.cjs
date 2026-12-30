@@ -36,8 +36,15 @@ function matchesLessons(records, level) {
 test('every Level 1 lesson maps to a distinct presenter video', () => {
   const videos = readCurriculum('level-1-video-review-manifest');
   matchesLessons(videos, 1);
-  assert.equal(new Set(videos.map(row => row.video_id)).size, 17);
-  for (const row of videos) assert.match(row.video_id, /^[a-f0-9]{32}$/);
+  assert.equal(new Set(videos.map(row => row.heygen_item_id ?? row.video_id)).size, 17);
+  for (const row of videos) {
+    if (row.heygen_item_id) {
+      assert.match(row.heygen_item_id, /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+      assert.ok(row.heygen_item_name?.trim());
+    } else {
+      assert.match(row.video_id, /^[a-f0-9]{32}$/);
+    }
+  }
 });
 
 test('draft practice resources cover every Level 1 and Level 2 lesson', () => {

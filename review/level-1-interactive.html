@@ -64,7 +64,9 @@ undo.onclick=()=>{remaining.unshift(chosen.pop());refresh(true)};reset.onclick=(
 }
 function dashboard(){const a=$('lesson');a.replaceChildren();const heading=node('h2','Your learning dashboard',a);heading.tabIndex=-1;heading.focus();node('p',done.size+' of 17 mastered • '+done.size*50+' XP (practice session only)',a);const badges=[['First lesson',done.size>=1],['Five lessons',done.size>=5],['Halfway',done.size>=9],['Foundation practice mastery',done.size===17]];for(const [label,earned] of badges)node('p',(earned?'✓ ':'○ ')+label,a);node('h3','Revision centre',a);let count=0;lessons.forEach((l,i)=>{const missed=l.questions.filter((q,k)=>attempts[i].has(k)&&attempts[i].get(k)!==q.correct_index);if(missed.length){count+=missed.length;const b=node('button',l.title+' — '+missed.length+' to revisit',a);b.onclick=()=>{index=i;render(true)};node('p',missed.map(q=>q.prompt).join(' • '),a)}});if(!count)node('p','No incorrect answers currently saved in this session.',a);const b=node('button','Return to lesson',a);b.onclick=()=>render(true);}
 function render(moveFocus=false){menu();const a=$('lesson');a.replaceChildren();const l=lessons[index];const heading=node('h2',l.title,a);heading.tabIndex=-1;if(moveFocus)heading.focus();
-if(l.video&&/^[a-f0-9]{32}$/.test(l.video.video_id)){
+if(l.video?.heygen_item_name){
+ node('p','Approved video in HeyGen Library: '+l.video.heygen_item_name,a);
+}else if(l.video&&/^[a-f0-9]{32}$/.test(l.video.video_id)){
  const link=node('a','Review presenter video in HeyGen (opens in new tab)',a);
  link.href='https://app.heygen.com/videos/'+l.video.video_id;link.target='_blank';link.rel='noopener noreferrer';
 }node('h3','Learning objectives',a);for(const t of l.objectives)node('p',t,a);node('h3','Learn the method',a);const ol=node('ol',undefined,a);for(const t of l.method)node('li',t,ol);node('h3','Practice challenge',a);node('aside',l.practical,a);

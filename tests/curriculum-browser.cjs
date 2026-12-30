@@ -35,8 +35,14 @@ async function run() {
           await menu.nth(i).press('Enter');
           assert.equal(await heading.textContent(), lesson.title);
           assert.equal(await heading.evaluate(element => element === document.activeElement), true);
-          assert.equal(await page.getByRole('link', {name: /Review presenter video/}).getAttribute('href'),
-            'https://app.heygen.com/videos/' + videos.find(video => video.lesson_title === lesson.title).video_id);
+          const video = videos.find(video => video.lesson_title === lesson.title);
+          const presenterLink = page.getByRole('link', {name: /Review presenter video/});
+          if (video.heygen_item_id) {
+            assert.equal(await page.getByText('Approved video in HeyGen Library: ' + video.heygen_item_name, {exact: true}).isVisible(), true);
+            assert.equal(await presenterLink.count(), 0);
+          } else {
+            assert.equal(await presenterLink.getAttribute('href'), 'https://app.heygen.com/videos/' + video.video_id);
+          }
           assert.equal(await page.locator('#lesson input[type=radio]').count(), 15);
           assert.equal(await page.getByText('Practical observation and feedback').isVisible(), true);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
